@@ -1,10 +1,9 @@
 //! A small Unity mesh + material viewer.
 //!
-//! Pick a `.asset` or `.obj` mesh from `../assets/meshes` and a PNG material
-//! (from `../assets/images` or `../output/*`, or any file via "Open…") and
-//! the viewer
-//! renders it with
-//! a fixed camera: left-drag grabs and rotates the *asset* (a trackball —
+//! Pick a `.asset` or `.obj` mesh (from `../assets/meshes`, or any file via
+//! "Open…") and a PNG material (from `../assets/images` or `../output/*`, or
+//! any file via "Open…") and the viewer renders it with a fixed camera:
+//! left-drag grabs and rotates the *asset* (a trackball —
 //! the drag spins it about the screen's up/right axes, which are fixed to
 //! the view, not to the model's own rotation), so the fixed world-space
 //! lights sweep across the model as you aim it; scroll to zoom, right-drag
@@ -98,6 +97,8 @@ enum Message {
     ),
     MeshSelected(usize),
     MeshLoaded(usize, Result<Arc<Mesh>, String>),
+    OpenMesh,
+    MeshPicked(Option<PathBuf>),
     MaterialSelected(usize),
     MaterialLoaded(usize, Result<Arc<Material>, String>),
     OpenMaterial,
@@ -368,6 +369,47 @@ impl App {
             Message::MeshLoaded(i, res) => {
                 self.loading = false;
                 self.apply_mesh_load(i, res.map(Some));
+                Task::none()
+            }
+
+            Message::OpenMesh => {
+                self.loading = true;
+                Task::perform(
+                    async {
+                        tokio::task::spawn_blocking(|| {
+                            rfd::FileDialog::new()
+                                .set_title("Select a mesh")
+                                .add_filter("Mesh files", &["asset", "obj"])
+                                .pick_file()
+                        })
+                        .await
+                        .ok()
+                        .flatten()
+                    },
+                    Message::MeshPicked,
+                )
+            }
+
+            Message::MeshPicked(Some(path)) => {
+                self.loading = false;
+                let label = path
+                    .file_name()
+                    .map(|s| s.to_string_lossy().into_owned())
+                    .unwrap_or_else(|| path.display().to_string());
+                self.mesh_entries.push(MeshEntry {
+                    label,
+                    path: path.clone(),
+                    geometry: None,
+                });
+                let i = self.mesh_entries.len() - 1;
+                self.selected_mesh = Some(i);
+                self.error = None;
+                self.loading = true;
+                Task::perform(load_mesh(path), move |res| Message::MeshLoaded(i, res))
+            }
+
+            Message::MeshPicked(None) => {
+                self.loading = false;
                 Task::none()
             }
 
@@ -683,23 +725,27 @@ impl App {
 
         let selector = column![
             text("Mesh").size(12),
-            combo_box(
-                &self.mesh_state,
-                "select a mesh…",
-                self.selected_mesh
-                    .and_then(|i| self.mesh_entries.get(i))
-                    .map(|e| &e.label),
-                |label| {
-                    let i = self
-                        .mesh_entries
-                        .iter()
-                        .position(|e| e.label == label)
-                        .unwrap_or_default();
-                    Message::MeshSelected(i)
-                },
-            )
-            .width(Fill)
-            .size(12),
+            row![
+                combo_box(
+                    &self.mesh_state,
+                    "select a mesh…",
+                    self.selected_mesh
+                        .and_then(|i| self.mesh_entries.get(i))
+                        .map(|e| &e.label),
+                    |label| {
+                        let i = self
+                            .mesh_entries
+                            .iter()
+                            .position(|e| e.label == label)
+                            .unwrap_or_default();
+                        Message::MeshSelected(i)
+                    },
+                )
+                .width(Fill)
+                .size(12),
+                button(text("Open").size(12)).on_press(Message::OpenMesh),
+            ]
+            .spacing(4),
             text("Material").size(12),
             row![
                 combo_box(
