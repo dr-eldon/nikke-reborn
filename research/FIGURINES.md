@@ -451,15 +451,17 @@ is a one‑time editor tool (menu **NIKKE → Extract Chibi (Idle Frame 0)**, al
 runnable headless via `-executeMethod ChibiPosedExtractor.Extract`). Per bundle
 it instantiates the `SDCharacter`, sets the `Animator` to `AlwaysAnimate`,
 drives to the default (idle) state's frame 0 (`Play(stateHash, 0, 0)` +
-`Update(0)`), reads each bone's posed `localToWorldMatrix`, and bakes posed
-vertices/normals with ordinary linear‑blend skinning:
-
-    posed(v) = Σᵢ wᵢ · poseᵢ · bindᵢ⁻¹ · bindWorld · v
-
-**in world space** (the raw mesh is Z‑up in mesh‑local space; baking to world
-space puts the character in the engine's Y‑up world frame). `bindWorld` is the
-SMR's `localToWorldMatrix`; `bindᵢ` / `poseᵢ` are the bone's bind / posed
-`localToWorldMatrix`. Output, per character, to
+`Update(0)`), and reads the posed vertices/normals **verbatim** from the
+engine: `SkinnedMeshRenderer.BakeMesh` runs the engine's own skinning and
+hands back the part in the SMR's local space (no re‑implemented blend math).
+Each part is then moved to **world space** by the SMR's **rigid** transform —
+`TRS(position, rotation, 1)`, i.e. the SMR's `localToWorldMatrix` **with the
+scale dropped** (the raw mesh is Z‑up in mesh‑local space; baking to world
+space puts the character in the engine's Y‑up world frame). The scale is
+excluded on purpose: some weapon SMRs carry a non‑uniform authoring scale
+(c810_00's sword SMR is scaled ×1.734 in z and its carrier sits at y≈2.75)
+and applying it shears the baked part — the rigid part alone is what lands
+every weapon in the hand across all 193 characters. Output, per character, to
 `research/figurines/extracted/<bundle_id>/` (the extractor's `CHIBI_OUT_DIR`,
 with `ASSETS_DIR` supplying the bundle dir — both set by
 `research/figurines/extract.py`, which also runs the texture and bake
@@ -510,8 +512,6 @@ boundaries excluded, where the pixel pick is inherent to the coordinate).
 
 **Self‑checks (in `research/figurines/extracted/extract.log.txt`, per
 character):**
-- `LBS no-op max-err … (ok)` — binding each bone to itself reproduces the input
-  mesh, so the skinning math/spaces are correct. `FAIL` = stop.
 - `bones moved max … (ok)` — the `Animator` actually moved the bones off the
   bind pose. `NOT MOVED -> output==bind` would mean the edit‑mode `Animator`
   didn't pose (fix: a Play‑mode harness).
@@ -546,6 +546,10 @@ assemblies):**
 - `AnimatorController` / `AnimatorState` / `AnimatorStateMachine` don't resolve
   via `Assembly.LoadFrom` in a minimal .NET host (base‑type deps), so the idle
   state is reported as a hash rather than walked from the controller.
+- `SkinnedMeshRenderer.BakeMesh` is `void BakeMesh(Mesh)` in this version —
+  no zero‑arg overload; pass a destination `Mesh`, read `vertices`/`normals`,
+  then `DestroyImmediate` it. The result is in the SMR's **local** space —
+  transform it out with the SMR's rigid transform (see above).
 
 ## Character IDs
 

@@ -9,7 +9,6 @@ public static class ChibiPosedExtractor
 {
     static readonly string BundleDir = Path.Combine(Required("ASSETS_DIR"), "chibi", "StreamingAssets", "aa", "WebGL");
     static readonly string OutDir = Required("CHIBI_OUT_DIR");
-    static readonly float NoopEpsilon = 1e-3f;
     static readonly float MovedEpsilon = 1e-4f;
 
     static string Required(string name)
@@ -175,17 +174,6 @@ public static class ChibiPosedExtractor
             Log(log, "  " + id + ": WARNING no boneWeights found, output will be unskinned (bind)");
         }
 
-        float noopMax = 0f;
-        foreach (var part in parts)
-        {
-            var baked = BakePositions(part, part.bindMat);
-            var raw = new Vector3[baked.Length];
-            for (int i = 0; i < baked.Length; i++) raw[i] = part.bindWorld.MultiplyPoint(part.mesh.vertices[i]);
-            noopMax = Mathf.Max(noopMax, MaxDelta(baked, raw));
-        }
-        bool noopOk = noopMax <= NoopEpsilon;
-        Log(log, string.Format("  {0}: LBS no-op max-err {1:E3} ({2})", id, noopMax, noopOk ? "ok" : "FAIL"));
-
         string idleState = DriveToIdleFrame0(animator);
         Log(log, "  " + id + ": state=" + idleState);
 
@@ -209,18 +197,17 @@ public static class ChibiPosedExtractor
         var worldNor = new List<Vector3[]>();
         foreach (var part in parts)
         {
-            var pos = BakePositions(part, part.poseMat);
-            var nor = BakeNormals(part, part.poseMat);
+            Vector3[] pos, nor;
+            BakeMeshWorld(part, out pos, out nor);
             worldPos.Add(pos);
             worldNor.Add(nor);
             Log(log, "  " + id + ": " + part.mesh.name + " " + pos.Length + " v");
         }
         WriteCombinedObj(outDir, id, parts, worldPos, worldNor);
         Log(log, "  " + id + ": wrote " + id + "_posed.obj (" + parts.Count + " parts)");
-        WriteBonesJson(outDir, id, idleState, noopOk, moved, parts);
+        WriteBonesJson(outDir, id, idleState, moved, parts);
         Log(log, "  " + id + ": wrote posed_bones.json");
 
-        if (!noopOk) return Status.Warn;
         if (!moved) return Status.Warn;
         return Status.Ok;
     }
@@ -248,78 +235,23 @@ public static class ChibiPosedExtractor
         return tex.name.Replace('/', '_').Replace(' ', '_');
     }
 
-    static Vector3[] BakePositions(Part part, Matrix4x4[] pose)
+    static void BakeMeshWorld(Part part, out Vector3[] pos, out Vector3[] nor)
     {
-        var verts = part.mesh.vertices;
-        var outPos = new Vector3[verts.Length];
-        var weights = part.mesh.boneWeights;
-        int n = part.bones.Length;
-        for (int vi = 0; vi < verts.Length; vi++)
+        var baked = new Mesh { name = part.mesh.name + "_baked" };
+        part.smr.BakeMesh(baked);
+        var tr = part.smr.transform;
+        var rigid = Matrix4x4.TRS(tr.position, tr.rotation, Vector3.one);
+        var lp = baked.vertices;
+        pos = new Vector3[lp.Length];
+        for (int i = 0; i < lp.Length; i++) pos[i] = rigid.MultiplyPoint(lp[i]);
+        var ln = baked.normals;
+        nor = new Vector3[ln.Length];
+        for (int i = 0; i < ln.Length; i++)
         {
-            if (weights == null || vi >= weights.Length)
-            {
-                outPos[vi] = part.bindWorld.MultiplyPoint(verts[vi]);
-                continue;
-            }
-            var w = weights[vi];
-            var vw = part.bindWorld.MultiplyPoint(verts[vi]);
-            int[] bi = { w.boneIndex0, w.boneIndex1, w.boneIndex2, w.boneIndex3 };
-            float[] ww = { w.weight0, w.weight1, w.weight2, w.weight3 };
-            var sum = Vector3.zero;
-            for (int k = 0; k < 4; k++)
-            {
-                int b = bi[k];
-                float weight = ww[k];
-                if (weight == 0f || b < 0 || b >= n) continue;
-                var skin = pose[b] * part.bindMat[b].inverse;
-                sum += weight * skin.MultiplyPoint(vw);
-            }
-            outPos[vi] = sum;
+            var wn = rigid.MultiplyVector(ln[i]);
+            nor[i] = wn.sqrMagnitude > 1e-12f ? wn.normalized : ln[i];
         }
-        return outPos;
-    }
-
-    static Vector3[] BakeNormals(Part part, Matrix4x4[] pose)
-    {
-        var norms = part.mesh.normals;
-        var outNor = new Vector3[norms.Length];
-        var weights = part.mesh.boneWeights;
-        int n = part.bones.Length;
-        for (int vi = 0; vi < norms.Length; vi++)
-        {
-            if (weights == null || vi >= weights.Length)
-            {
-                var wn = part.bindWorld.MultiplyVector(norms[vi]);
-                outNor[vi] = wn.sqrMagnitude > 1e-12f ? wn.normalized : norms[vi];
-                continue;
-            }
-            var w = weights[vi];
-            var vn = part.bindWorld.MultiplyVector(norms[vi]);
-            int[] bi = { w.boneIndex0, w.boneIndex1, w.boneIndex2, w.boneIndex3 };
-            float[] ww = { w.weight0, w.weight1, w.weight2, w.weight3 };
-            var sum = Vector3.zero;
-            for (int k = 0; k < 4; k++)
-            {
-                int b = bi[k];
-                float weight = ww[k];
-                if (weight == 0f || b < 0 || b >= n) continue;
-                var skin = pose[b] * part.bindMat[b].inverse;
-                sum += weight * skin.MultiplyVector(vn);
-            }
-            outNor[vi] = sum.sqrMagnitude > 1e-12f ? sum.normalized : norms[vi];
-        }
-        return outNor;
-    }
-
-    static float MaxDelta(Vector3[] a, Vector3[] b)
-    {
-        float max = 0f;
-        int len = Math.Min(a.Length, b.Length);
-        for (int i = 0; i < len; i++)
-        {
-            max = Mathf.Max(max, (a[i] - b[i]).magnitude);
-        }
-        return max;
+        UnityEngine.Object.DestroyImmediate(baked);
     }
 
     static void WriteCombinedObj(string outDir, string id, List<Part> parts, List<Vector3[]> worldPos, List<Vector3[]> worldNor)
@@ -368,14 +300,13 @@ public static class ChibiPosedExtractor
         File.WriteAllText(Path.Combine(outDir, id + "_posed.obj"), sb.ToString());
     }
 
-    static void WriteBonesJson(string outDir, string id, string idleState, bool noopOk, bool moved, List<Part> parts)
+    static void WriteBonesJson(string outDir, string id, string idleState, bool moved, List<Part> parts)
     {
         var sb = new StringBuilder();
         sb.AppendLine("{");
         sb.AppendLine("  \"bundle\": \"" + id + "\",");
         sb.AppendLine("  \"idle_state\": \"" + idleState + "\",");
         sb.AppendLine("  \"frame\": 0.0,");
-        sb.AppendLine("  \"lbs_noop_ok\": " + (noopOk ? "true" : "false") + ",");
         sb.AppendLine("  \"bones_moved\": " + (moved ? "true" : "false") + ",");
         sb.AppendLine("  \"parts\": [");
         for (int p = 0; p < parts.Count; p++)
