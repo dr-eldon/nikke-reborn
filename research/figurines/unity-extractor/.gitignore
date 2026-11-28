@@ -1,0 +1,16 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/MemoryCaptions/
+/Recorded/
+*.log
+*.asset
+*.csproj
+*.sln
+*.pidb
+*.mdb
+*.unitypackage
+.vs/
+.idea/

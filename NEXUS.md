@@ -23,7 +23,7 @@ Inspired by [the amazing old modpack by daidangodan](https://www.nexusmods.com/t
 ## Roadmap
 - +5 different expansions — featuring different NIKKEs, new skins, and events; ordered by release date.
 - Accessories — sleeves, deck boxes, playmats, comics, and more!
-- Figurines — the chibi plushies must come back.
+- Figurines — the chibi figurines must come back.
 - Posters — plenty of content to generate many of them.
 - Shop Theme — a texture pack to completely change your shop into a NIKKE shop.
 
