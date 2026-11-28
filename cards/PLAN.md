@@ -1,6 +1,6 @@
 # NIKKE REBORN — Card Pack Plan
 
-*Status: settled · drafted 2025-10-21 · re-based on the wiki's event archive 2026-11-05 — the banner-history packs 2–10 are replaced by five event-named sets (band 60–70 NIKKE entries, a set cut at *Memories Teller* as required — *Old Tales* and *Memories Teller* carry the line's 25 below-band entries — set 2 extended through *Sea You Again* on theme plus one summer add-on, four wave add-ons into sets 3–6), every other model of a set's window riding in as extras; **Base** is unchanged and built*
+*Status: settled · drafted 2025-10-21 · re-based on the wiki's event archive 2026-11-05 · re-cut 2026-11-28 — the banner-history packs 2–10 are replaced by event-named sets cut at event start dates; the former *Old Tales* and *Memories Teller* are merged into *Unbreakable Sphere* (2025-04-24) and the remainder split at *Terminus Ticket* (2025-12-04) and *MARIA-n* (2026-10-29); set 2 extends through *Sea You Again* on theme, the *Golden Coin Rush* bunny add-ons ride in set 3; every other model of a set's window rides in as extras; **Base** is unchanged and built*
 
 **Base** is built and unchanged — its roster is `cards/Base.toml`. Everything below the launch day is re-planned below from the dated model dump.
 
@@ -8,10 +8,10 @@
 
 - **Cut-offs:** start dates of wiki events (the `Events` archive at the link in *Sources*). A set is named after that event; the set's marquee NIKKEs are dated on the day — one exception, set 2, which extends on theme.
 - **Windows:** set N holds every model dated in (cut-off N−1, cut-off N]. Set 2 opens after the launch day (2022-11-04) — Base carries the launch models. Models dated after the final cut-off (2026-10-29) form the pending tail.
-- **NIKKE entries:** sets carry 60–70 NIKKE entries — the band that fixes the cut-offs — with two exceptions. *Thematic:* set 2 extends through *Sea You Again* (both summer-island events, 73 NIKKE entries, 72 in the roster) and carries *Helm: Aquamarine* (c353, 2023-08-10) as a single-model summer add-on. *The Memories Teller requirement:* a set must cut at *Memories Teller* (2025-06-12), which sits at the 157th of the 285 entries to print — out of reach for any four in-band windows (their cut-offs land at the 60–70th, 120–140th, 180–210th and 240–280th entries), and five in-band sets would need 300 entries — so the line runs five sets and the deficit (25 entries) sits in the two sets bracketing the 93-entry Golden Coin Rush→Memories Teller span: *Old Tales* (39) and *Memories Teller* (57), with *Fatal Maid* (59) one below the floor. As of 2026-11-05: 358 NIKKE entries post-launch, 285 to print after set 2's 73.
+- **NIKKE entries:** the line cuts at event start dates, so the set sizes follow the windows rather than a fixed band. Post-launch the sets carry *Blue Water Island* (72), *Golden Coin Rush* (66), *Unbreakable Sphere* (77), *Terminus Ticket* (70) and *MARIA-n* (71) NIKKE entries, plus the 1-model tail. *Thematic:* set 2 extends through *Sea You Again* (both summer-island events, 73 NIKKE entries, 72 in the roster) and carries *Helm: Aquamarine* (c353, 2023-08-10) as a single-model summer add-on. *Unbreakable Sphere* runs 77 — its window holds 79 NIKKE entries, but the *Golden Coin Rush* bunny add-ons (*Folkwang Moist Rabbit*, c242_01; *Alice: Wonderland Bunny*, c195) date in-window and ride in set 3. As of 2026-11-05: 358 NIKKE entries post-launch.
 - **Extras:** every other model dated in a window (story characters, Ghosts, Smol chibis, CN-exclusive NIKKEs, event CGs and event models) rides in as an extra of the set whose window contains its date.
-- **Curation:** no boss models — the catalog's 8 post-launch ones (all in set 2's window, its curation note) and the 6 launch ones curated out of Base; the single exception, `mbg004_appearance` (Boss: Modernia Intro, 2022-11-04), prints in Base. No Faceless crowd NPCs (Base: c911/c912/c916–c924; set 6 drops the series' continuation c947–c952), no `*_old` legacy sibling models (Base: Rapi_old c010_01; set 2 drops Shifty_old c907_01 and Mast_old c350_old — Shifty's 2023-06-01 `c907` model is in Base, so `c907_01` is a re-release of a Base NIKKE; Mast's 2022-11-04 `c350` model predates the launch, so `c350_old` is legacy art from the launch window).
-- **Waves are never split:** a wave's marquee NIKKEs and its sub-flavors land whole in one set or the tail — the pirate crew on set 2's cut-off day (2023-08-03), the Golden Coin Rush bunny wave (set 3: Mary Medical Rabbit and Soda: Twinkling Bunny on the 2024-05-30 cut, Folkwang Moist Rabbit (c242_01, 2024-06-01) and Alice: Wonderland Bunny (c195, 2024-06-06) as add-ons), the Rapi winter wave (set 5: Ein, Rapi, Zwei, 2024-12-26 to 2025-01-01), the NERV trio (set 5, 2025-02-20/27), the RE trio (set 6, 2025-09-24/10-02), EVE/Raven (set 5: EVE on the 2025-06-12 cut, the 2025-06-19 sub-flavor wave as an add-on), the Kuroko's pair (set 7) — or whole in a set: the Persona/Kuroko's wave and the Guilty/Sin twins (both inside set 7). A wave dated after a cut-off rides in as an add-on rather than split across the boundary: set 2's *Helm: Aquamarine* (c353, 2023-08-10), set 3's *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06), set 4's *Cinderella Glass Princess* (c511_01, 2024-11-07), set 5's 2025-06-19 wave, set 6's *Velvet Sensual Rabbit* (c316_01, 2026-02-01).
+- **Curation:** no boss models — the catalog's 8 post-launch ones (all in set 2's window, its curation note) and the 6 launch ones curated out of Base; the single exception, `mbg004_appearance` (Boss: Modernia Intro, 2022-11-04), prints in Base. No Faceless crowd NPCs (Base: c911/c912/c916–c924; set 5 drops the series' continuation c947–c952), no `*_old` legacy sibling models (Base: Rapi_old c010_01; set 2 drops Shifty_old c907_01 and Mast_old c350_old — Shifty's 2023-06-01 `c907` model is in Base, so `c907_01` is a re-release of a Base NIKKE; Mast's 2022-11-04 `c350` model predates the launch, so `c350_old` is legacy art from the launch window).
+- **Waves are never split:** a wave's marquee NIKKEs and its sub-flavors land whole in one set or the tail — the pirate crew on set 2's cut-off day (2023-08-03), the Golden Coin Rush bunny wave (set 3: Mary Medical Rabbit and Soda: Twinkling Bunny on the 2024-05-30 cut, Folkwang Moist Rabbit (c242_01, 2024-06-01) and Alice: Wonderland Bunny (c195, 2024-06-06) as add-ons), the Rapi winter wave (set 4: Ein, Rapi, Zwei, 2024-12-26 to 2025-01-01), the NERV trio (set 4, 2025-02-20/27), EVE/Raven (set 5, 2025-06-12/19), the RE trio (set 5, 2025-09-24/10-02), the Kuroko's pair (set 6) — or whole in a set: the Persona/Kuroko's wave and the Guilty/Sin twins (both inside set 6). After the re-cut only two waves ride in as add-ons rather than split — set 2's *Helm: Aquamarine* (c353, 2023-08-10) and set 3's *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06) — since the *Unbreakable Sphere*, *Terminus Ticket* and *MARIA-n* windows each hold their in-window waves whole.
 - **The next set:** the pending tail becomes the next set once it accumulates 60 NIKKE entries; its cut-off is the first event start date that lands its window in the band. It holds 1 NIKKE entry today — *Scarlet: Goddeath* (c472, 2026-11-05); the latest archived event, *MARIA-n* (2026-10-29), is the line's final cut-off.
 
 ## The sets
@@ -20,22 +20,20 @@
 |---|---|---|---|---|---|---|
 | 1 | **Base** | 2022-11-04 (launch) | 67¹ | 21 | 87 | Rapi, Neon, Marian (featured) |
 | 2 | **Blue Water Island** | 2023-08-03 | 73² | 45 | 117 | Mary: Bay Goddess, the pirate crew |
-| 3 | **Golden Coin Rush** | 2024-05-30 | 66³ | 61 | 127 | the full bunny wave (Mary Medical Rabbit, Soda: Twinkling Bunny, Folkwang, Alice) |
-| 4 | **Old Tales** | 2024-10-31 | 39⁴ | 18 | 57 | Cinderella, Rapunzel: Pure Grace, Leviathan |
-| 5 | **Memories Teller** | 2025-06-12 | 57⁵ | 36 | 93 | the full EVE/Raven wave |
-| 6 | **Fatal Maid** | 2026-01-29 | 59⁶ | 46 | 105 | Velvet |
-| 7 | **MARIA-n** | 2026-10-29 | 63⁷ | 56 | 119 | Rapunzel: Sanctuary |
+| 3 | **Golden Coin Rush** | 2024-05-30 | 66³ | 55 | 121 | the full bunny wave (Mary Medical Rabbit, Soda: Twinkling Bunny, Folkwang, Alice) |
+| 4 | **Unbreakable Sphere** | 2025-04-24 | 77⁴ | 48 | 125 | Little Mermaid; the fairy-tale wave |
+| 5 | **Terminus Ticket** | 2025-12-04 | 70⁵ | 46 | 116 | the full EVE/Raven wave |
+| 6 | **MARIA-n** | 2026-10-29 | 71⁶ | 62 | 133 | Rapunzel: Sanctuary |
 | — | *pending tail* | after 2026-10-29 | 1 | 0 | 1 | Scarlet: Goddeath |
 
 ¹ 67 NIKKE entries at launch (the 63 launch NIKKEs plus the 4 launch sub-flavors), `Rapi_old` (c010_01) curated out — the roster carries 66; 21 extras; the 20 curated-out launch models (the 6 launch bosses, `Rapi_old`, 11 Faceless, 2 filtered story scenes) print in no set — `mbg004_appearance` (Boss: Modernia Intro) is the single boss model that prints, in Base.
 ² 72 NIKKE in the window (2022-11-04, 2023-08-03] plus *Helm: Aquamarine* (c353, 2023-08-10) as a single-model summer add-on; Mast_old (c350_old) is in the band but curated out — the roster carries 72 NIKKE.
 ³ the window's 65 minus *Helm: Aquamarine* (c353, which rides to set 2) plus the rest of the event's bunny wave — *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06), dated after the 2024-05-30 cut-off.
-⁴ the window's 40 plus *Cinderella Glass Princess* (c511_01, 2024-11-07) as a single-model wave add-on, minus *Folkwang Moist Rabbit* and *Alice: Wonderland Bunny* (moved to Golden Coin Rush) — the line's lowest, carrying most of its below-band deficit.
-⁵ the window's 53 plus the 2025-06-19 EVE/Raven wave (c850_01, c850_03, c851, c851_01, c851_02) as wave add-ons, minus *Cinderella Glass Princess* (moved to Old Tales).
-⁶ the window's 63 minus the 2025-06-19 wave (moved to Memories Teller), plus *Velvet Sensual Rabbit* (c316_01, 2026-02-01) as a single-model wave add-on.
-⁷ the window's 64 minus *Velvet Sensual Rabbit* (moved to Fatal Maid); the 12-model `ce009` Persona collab kit counts inside.
+⁴ merges the former *Old Tales* and *Memories Teller* windows, cut at *Unbreakable Sphere* (2025-04-24) rather than *Memories Teller* (2025-06-12); − *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06) — the *Golden Coin Rush* bunny add-ons, dated in-window but riding in set 3 — so the window's 79 NIKKE entries print as 77; the window's waves (the fairy-tale kit, Little Mermaid) land whole inside, no add-ons.
+⁵ the window's 70 NIKKE; the 2025-06-19 EVE/Raven wave (c850_01, c850_03, c851, c851_01, c851_02) and the *Memories Teller* marquee (Scarlet Racer's High, c222_01, 2025-06-12) land whole in-window; the four Faceless NPCs (c947, c948, c951, c952) date in-window but print in no set.
+⁶ the window's 71 NIKKE; the 12-model `ce009` Persona/Kuroko's kit and the Guilty/Sin twins land whole in-window — *MARIA-n* (2026-10-29)'s event art is not in the dated dump (see Data notes), the cut-off holds on the event archive.
 
-The six event sets + tail carry 619 models; the 14 post-launch models curated out (8 bosses, 4 Faceless, 2 `*_old`) print in no set; with Base's 87 cards and the 20 launch models curated out of Base, that is the 740-model catalog.
+The five event sets + tail carry 613 models; the 20 post-launch models curated out (8 bosses, 4 Faceless, 2 `*_old`, 3 story Ghosts, 3 Smol chibis) print in no set; with Base's 87 cards and the 20 launch models curated out of Base, that is the 740-model catalog.
 
 ## Rosters
 
@@ -130,7 +128,7 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 
 *Curated out (8 bosses, 1 `*_old` sibling): Boss: Alteisen (mbg001), Boss: Storm Bringer (eba001), Boss: Land Eater (ebg001), Boss: Nihilister (mba002), Boss: Gatekeeper Blue/Green/Red (eba003, eba003_green, eba003_hsta), Boss: Mother Whale (bba001), Mast_old (c350_old, 2023-07-20 — the `*_old` legacy sibling of Mast c350; it counts in the band, so the roster carries 72 against the band's 73).*
 
-### 3 · Golden Coin Rush — (2023-08-03, 2024-05-30] — 66 NIKKE, 61 extras = 127 models
+### 3 · Golden Coin Rush — (2023-08-03, 2024-05-30] — 66 NIKKE, 55 extras = 121 models
 *+ Folkwang Moist Rabbit (c242_01, 2024-06-01) and Alice: Wonderland Bunny (c195, 2024-06-06) − Helm: Aquamarine (c353).*
 
 | NIKKE | ID | Released |
@@ -202,14 +200,16 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Folkwang Moist Rabbit | c242_01 | 2024-06-01 |
 | Alice: Wonderland Bunny | c195 | 2024-06-06 |
 
-**Story characters (20):** Product 12 (c962, 2023-09-01); Product 12 (c963, 2023-09-01); Product 12 (c964, 2023-09-01); Commander (GODDESS) (c942, 2023-11-02); Liliweiss (c943, 2023-11-02); Freesia (c960, 2023-11-02); Oswald (c961, 2023-11-02); Oswald (c961_01, 2023-11-02); Ghost - Lumi (c967, 2023-12-07); Ghost - Lua (c968, 2023-12-07); Ghost - Lena (c969, 2023-12-07); Lumi (c970, 2023-12-07); Rose (c971, 2023-12-28); Mass Produced Melee (c974, 2023-12-28); Mass Produced Melee 2 (c974_01, 2024-01-06); Timi (c975, 2024-01-11); Raptillion (c915, 2024-02-22); T.Rony (c976, 2024-02-22); Syuen (c901, 2024-04-01); Kilo (c977, 2024-04-25).
+**Story characters (17):** Product 12 (c962, 2023-09-01); Product 12 (c963, 2023-09-01); Product 12 (c964, 2023-09-01); Commander (GODDESS) (c942, 2023-11-02); Liliweiss (c943, 2023-11-02); Freesia (c960, 2023-11-02); Oswald (c961, 2023-11-02); Oswald (c961_01, 2023-11-02); Lumi (c970, 2023-12-07); Rose (c971, 2023-12-28); Mass Produced Melee (c974, 2023-12-28); Mass Produced Melee 2 (c974_01, 2024-01-06); Timi (c975, 2024-01-11); Raptillion (c915, 2024-02-22); T.Rony (c976, 2024-02-22); Syuen (c901, 2024-04-01); Kilo (c977, 2024-04-25).
 
-**Chibis (15):** Smol Anchor (smol_anchor, 2023-09-03); Smol Bolt (smol_bolt, 2023-09-03); Smol Frima (smol_frima, 2023-09-03); Smol Helm (smol_helm, 2023-09-03); Smol Liter (smol_liter, 2023-09-03); Smol Mary (smol_mary, 2023-09-03); Smol Mast (smol_mast, 2023-09-03); Smol Pepper (smol_pepper, 2023-09-03); Smol Rapi (smol_rapi, 2023-09-03); Smol Yan (smol_yan, 2023-09-03); Smol Ade (smol_ade, 2024-02-05); Smol Maid Privaty (smol_mpriv, 2024-02-05); Smol Emilia (smol_emilia, 2024-03-21); Smol Ram (smol_ram, 2024-03-21); Smol Rem (smol_rem, 2024-03-21).
+**Chibis (12):** Smol Anchor (smol_anchor, 2023-09-03); Smol Bolt (smol_bolt, 2023-09-03); Smol Frima (smol_frima, 2023-09-03); Smol Helm (smol_helm, 2023-09-03); Smol Liter (smol_liter, 2023-09-03); Smol Mary (smol_mary, 2023-09-03); Smol Mast (smol_mast, 2023-09-03); Smol Pepper (smol_pepper, 2023-09-03); Smol Rapi (smol_rapi, 2023-09-03); Smol Yan (smol_yan, 2023-09-03); Smol Ade (smol_ade, 2024-02-05); Smol Maid Privaty (smol_mpriv, 2024-02-05).
 
 **Event CGs and event models (26):** Outer Automata (outerautomata, 2023-09-01); School Of Lock (schooloflock, 2023-09-21); Dazzling Cupid: Naga (dazzlingcupid_naga, 2023-10-05); Dazzling Cupid: Tia (dazzlingcupid_tia, 2023-10-05); ACPU FREEZE (acpufreeze, 2023-10-19); RED ASH 1 (redash1, 2023-11-02); RED ASH 2 (redash2, 2023-11-02); Story 25-01 (story2501, 2023-11-02); Story 26-02 (story2602, 2023-11-02); Alone Survivor (alonesurvivor, 2023-11-23); Neverland (neverland, 2023-12-07); New Year New Sword (newyearnewsword, 2023-12-28); Lion Heart (lionheart, 2024-01-11); Dirty Backyard (dirtybackyard, 2024-01-25); Perfect Maid (perfectmaid, 2024-02-05); BOOM's DAY (boomsday, 2024-02-22); Kill The Lord (killthelord, 2024-03-07); Re: Cipe For You (recipeforyou, 2024-03-21); One More Time (onemoretime, 2024-04-11); Last Kingdom (lastkingdom, 2024-04-25); D.ARK HERO (darkhero, 2024-05-16); Favorite: Diesel (favorite_c072, 2024-05-30); Favorite: Laplace (favorite_c100, 2024-05-30); Favorite: Frima (favorite_c142, 2024-05-30); Favorite: Exia (favorite_c210, 2024-05-30); Golden Coin Rush (goldencoinrush, 2024-05-30).
 
-### 4 · Old Tales — (2024-05-30, 2024-10-31] — 39 NIKKE, 18 extras = 57 models
-*+ Cinderella Glass Princess (c511_01, 2024-11-07) − Folkwang Moist Rabbit (c242_01) and Alice: Wonderland Bunny (c195).*
+*Curated out (6 extras — absent from the built `cards/03_GoldenCoinRush.toml`): Ghost - Lumi (c967), Ghost - Lua (c968), Ghost - Lena (c969) — the Neverland story Ghosts, all 2023-12-07; Smol Emilia (smol_emilia), Smol Ram (smol_ram), Smol Rem (smol_rem) — the Re: Cipe For You smol chibis, all 2024-03-21.*
+
+### 4 · Unbreakable Sphere — (2024-05-30, 2025-04-24] — 77 NIKKE, 48 extras = 125 models
+*Merges the former Old Tales and Memories Teller windows; cut at Unbreakable Sphere (2025-04-24) instead of Memories Teller (2025-06-12). − Folkwang Moist Rabbit (c242_01) and Alice: Wonderland Bunny (c195) — the Golden Coin Rush bunny add-ons, dated in-window but riding in set 3; the window's other waves (the fairy-tale kit, Little Mermaid) land whole inside.*
 
 | NIKKE | ID | Released |
 |---|---|---|
@@ -251,19 +251,9 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Isabel Honeymoon Party | c231_01 | 2024-10-31 |
 | Cinderella | c511 | 2024-10-31 |
 | Leviathan | c562 | 2024-10-31 |
-| Cinderella Glass Princess | c511_01 | 2024-11-07 |
-
-**Story characters (7):** Nadia (c983, 2024-10-17); Yuni (c985, 2024-10-27); Abe (c979, 2024-10-31); Hansel (c980, 2024-10-31); Gretel (c981, 2024-10-31); Red Shoes (c982, 2024-10-31); Rapi (c989, 2024-10-31).
-
-**Event CGs and event models (11):** Claymore (claymore, 2024-06-20); Aegis the Diver (aegisthediver, 2024-07-04); Beauty Full Shot (beautyfullshot, 2024-07-04); Favorite: Viper (favorite_c112, 2024-07-04); Juvenile Days (juveniledays, 2024-07-25); Colorless (colorless, 2024-08-08); Evangelion (evangelion, 2024-08-22); Jinx Player (jinxplayer, 2024-09-19); Phantom Thief (phantomthief, 2024-10-03); Life Again (lifeagain, 2024-10-17); Old Tales (oldtales, 2024-10-31).
-
-### 5 · Memories Teller — (2024-10-31, 2025-06-12] — 57 NIKKE, 36 extras = 93 models
-*+ the 2025-06-19 wave (c850_01, c850_03, c851, c851_01, c851_02) − Cinderella Glass Princess (c511_01).*
-
-| NIKKE | ID | Released |
-|---|---|---|
 | D: Killer Wife Secret Party Cleaner | c043_01 | 2024-11-01 |
 | Grave | c510 | 2024-11-07 |
+| Cinderella Glass Princess | c511_01 | 2024-11-07 |
 | Grave | c514 | 2024-11-07 |
 | Flora | c411 | 2024-11-21 |
 | Volume Beat the Gun | c431_01 | 2024-12-01 |
@@ -300,6 +290,20 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Grave Beautiful You | c514_01 | 2025-04-24 |
 | Ziz | c561 | 2025-04-24 |
 | Mori | c590 | 2025-04-24 |
+
+**Story characters (16):** Nadia (c983, 2024-10-17); Yuni (c985, 2024-10-27); Abe (c979, 2024-10-31); Hansel (c980, 2024-10-31); Gretel (c981, 2024-10-31); Red Shoes (c982, 2024-10-31); Rapi (c989, 2024-10-31); Chloe - Village Guardian (c988, 2024-12-05); Rapi (c990, 2024-12-26); D.E.E.P. (c991, 2024-12-26); Rapi (c992, 2024-12-26); Rapi (c994, 2024-12-26); Jien (c973, 2025-01-16); Mustang (CN) (c902_01, 2025-04-01); Mecha Shifty (c993, 2025-04-01); Leviathan (c996, 2025-04-10).
+
+**Ghosts (1):** Jien (c9032, 2025-01-16).
+
+**Chibis (3):** Smol Anchor Pirate (smol_anchor_pirate, 2025-01-30); Smol Mast Pirate (smol_mast_pirate, 2025-01-30); Smol Sin Pirate (smol_sin_pirate, 2025-01-30).
+
+**Event CGs and event models (28):** Claymore (claymore, 2024-06-20); Aegis the Diver (aegisthediver, 2024-07-04); Beauty Full Shot (beautyfullshot, 2024-07-04); Favorite: Viper (favorite_c112, 2024-07-04); Juvenile Days (juveniledays, 2024-07-25); Colorless (colorless, 2024-08-08); Evangelion (evangelion, 2024-08-22); Jinx Player (jinxplayer, 2024-09-19); Phantom Thief (phantomthief, 2024-10-03); Life Again (lifeagain, 2024-10-17); Old Tales (oldtales, 2024-10-31); Secret Garden (secretgarden, 2024-11-21); Ice Dragon Saga (icedragonsaga, 2024-12-05); Footstep Walk Run (footstepwalkrun, 2024-12-26); Favorite: Miranda (favorite_c032, 2025-01-16); Favorite: Drake (favorite_c101, 2025-01-16); Favorite: Milk (favorite_c141, 2025-01-16); Favorite: Helm (favorite_c352, 2025-01-16); Wisdom Spring (wisdomspring, 2025-01-16); Pirate Cafe (piratecafe, 2025-01-30); Romantic Valentine (romanticvalentine, 2025-01-30); Second Quest (secondquest1, 2025-02-20); Second Quest (secondquest2, 2025-02-20); For Rest (forrest, 2025-03-13); New Flavor (newflavor, 2025-03-27); Story 04-02 (CN) (story0401_3, 2025-04-01); True Flavor (trueflavor, 2025-04-10); Unbreakable Sphere (unbreakablesphere, 2025-04-24).
+
+### 5 · Terminus Ticket — (2025-04-24, 2025-12-04] — 70 NIKKE, 46 extras = 116 models
+*Cut at Terminus Ticket (2025-12-04); the 2025-06-19 EVE/Raven wave and the Memories Teller marquee (Scarlet Racer's High, c222_01) land whole in-window.*
+
+| NIKKE | ID | Released |
+|---|---|---|
 | Mihara: Bonding Chain | c162 | 2025-05-01 |
 | Mihara: Bonding Chain Pain Eater | c162_01 | 2025-05-01 |
 | Cinderella Beautiful Me | c511_02 | 2025-05-01 |
@@ -319,20 +323,6 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Raven | c851 | 2025-06-19 |
 | Raven Planet Diving Suit (6th) V2 | c851_01 | 2025-06-19 |
 | Raven Midsummer Alice | c851_02 | 2025-06-19 |
-
-**Story characters (11):** Chloe - Village Guardian (c988, 2024-12-05); Rapi (c990, 2024-12-26); D.E.E.P. (c991, 2024-12-26); Rapi (c992, 2024-12-26); Rapi (c994, 2024-12-26); Jien (c973, 2025-01-16); Mustang (CN) (c902_01, 2025-04-01); Mecha Shifty (c993, 2025-04-01); Leviathan (c996, 2025-04-10); Com (c931_01, 2025-06-12); Hermin (c998, 2025-06-12).
-
-**Ghosts (1):** Jien (c9032, 2025-01-16).
-
-**Chibis (3):** Smol Anchor Pirate (smol_anchor_pirate, 2025-01-30); Smol Mast Pirate (smol_mast_pirate, 2025-01-30); Smol Sin Pirate (smol_sin_pirate, 2025-01-30).
-
-**Event CGs and event models (21):** Secret Garden (secretgarden, 2024-11-21); Ice Dragon Saga (icedragonsaga, 2024-12-05); Footstep Walk Run (footstepwalkrun, 2024-12-26); Favorite: Miranda (favorite_c032, 2025-01-16); Favorite: Drake (favorite_c101, 2025-01-16); Favorite: Milk (favorite_c141, 2025-01-16); Favorite: Helm (favorite_c352, 2025-01-16); Wisdom Spring (wisdomspring, 2025-01-16); Pirate Cafe (piratecafe, 2025-01-30); Romantic Valentine (romanticvalentine, 2025-01-30); Second Quest (secondquest1, 2025-02-20); Second Quest (secondquest2, 2025-02-20); For Rest (forrest, 2025-03-13); New Flavor (newflavor, 2025-03-27); Story 04-02 (CN) (story0401_3, 2025-04-01); True Flavor (trueflavor, 2025-04-10); Unbreakable Sphere (unbreakablesphere, 2025-04-24); Arcane Archive (arcanearchive, 2025-05-15); Lord For Justice (lordforjustice, 2025-05-29); Memories Teller 1 (memoriesteller_1, 2025-06-12); Memories Teller 2 (memoriesteller_2, 2025-06-12).
-
-### 6 · Fatal Maid — (2025-06-12, 2026-01-29] — 59 NIKKE, 46 extras = 105 models
-*− the 2025-06-19 wave + Velvet Sensual Rabbit (c316_01, 2026-02-01).*
-
-| NIKKE | ID | Released |
-|---|---|---|
 | Dorothy (CN) | c233_80 | 2025-06-20 |
 | Modernia (CN) | c260_80 | 2025-06-20 |
 | Centi Ocean Repair | c080_02 | 2025-07-01 |
@@ -384,6 +374,22 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Diesel: Winter Sweets | c075 | 2025-12-04 |
 | Blanc Fortune Express | c270_03 | 2025-12-04 |
 | Bready Frosty Bite | c520_01 | 2025-12-04 |
+
+**Story characters (4):** Com (c931_01, 2025-06-12); Hermin (c998, 2025-06-12); Rose - Mirror (c971_01, 2025-10-30); Only One (c997, 2025-10-30).
+
+**Ghosts (14):** Ghost - Alfred (c9000, 2025-07-17); Ghost - Neaty (c9000_01, 2025-07-17); Ghost - Sizzly (c9000_02, 2025-07-17); Ghost - Fixy (c9000_03, 2025-07-17); Ghost - Detaily (c9000_05, 2025-07-17); Ghost - Sellsy (c9000_06, 2025-07-17); Ghost (c9000_07, 2025-07-17); Ghost - Pinne (c9001, 2025-07-17); Mrs. Miss (c9003, 2025-08-07); Rapture (c9005, 2025-08-07); Rapture (c9005_01, 2025-08-07); Nayuta (c9008, 2025-08-07); Nihilister (c9009, 2025-10-30); Nora (c9002, 2025-11-20).
+
+**CN-exclusive NIKKEs (3):** Ying Ning (婴宁) (CN) (c8004, 2025-11-25); Hua Pi (画皮) (CN) (c8005, 2025-11-25); Ying Ning (婴宁) (CN) (c8006, 2025-11-25).
+
+**Event CGs and event models (25):** Arcane Archive (arcanearchive, 2025-05-15); Lord For Justice (lordforjustice, 2025-05-29); Memories Teller 1 (memoriesteller_1, 2025-06-12); Memories Teller 2 (memoriesteller_2, 2025-06-12); Over the Horizon (overthehorizon, 2025-07-03); Boom the Ghost (boomtheghost, 2025-07-17); Favorite: Poli (favorite_c030, 2025-07-17); Favorite: Julia (favorite_c150, 2025-07-17); Favorite: Tove (favorite_c192, 2025-07-17); Favorite: Bay (favorite_c550, 2025-07-17); Absolute (absolute, 2025-08-07); Coins In Rush (coinsinrush, 2025-09-04); Reborn Evil (rebornevil, 2025-09-24); Go! Ninja Thief (goninjathief, 2025-10-16); Blank Ticket (blankticket, 2025-11-20); AZX Service Time 1 (azxservicetime_1, 2025-12-04); AZX Service Time 2 (azxservicetime_2, 2025-12-04); AZX Service Time 3 (azxservicetime_3, 2025-12-04); AZX Service Time 4 (azxservicetime_4, 2025-12-04); AZX Service Time 5 (azxservicetime_5, 2025-12-04); AZX Service Time 6 (azxservicetime_6, 2025-12-04); AZX Service Time 7 (azxservicetime_7, 2025-12-04); AZX Service Time 8 (azxservicetime_8, 2025-12-04); AZX Service Time 9 (azxservicetime_9, 2025-12-04); Terminus Ticket (terminusticket, 2025-12-04).
+
+*Curated out (4 — not printable): Faceless NPC 10 (c947, 2025-08-07); Faceless NPC 11 (c948, 2025-08-07); Faceless NPC 12 (c951, 2025-08-07); Faceless NPC 13 (c952, 2025-08-07).*
+
+### 6 · MARIA-n — (2025-12-04, 2026-10-29] — 71 NIKKE, 62 extras = 133 models
+*Cut at MARIA-n (2026-10-29); the 12-model `ce009` Persona/Kuroko's kit and the Guilty/Sin twins land whole in-window.*
+
+| NIKKE | ID | Released |
+|---|---|---|
 | Brid: Silent Track | c073 | 2025-12-11 |
 | Quency: Escape Queen Masquerade Swan | c403_01 | 2025-12-30 |
 | Emma: Tactical Upgrade Secret Therapy | c093_01 | 2026-01-01 |
@@ -392,22 +398,6 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 | Label | c582 | 2026-01-15 |
 | Velvet | c316 | 2026-01-29 |
 | Velvet Sensual Rabbit | c316_01 | 2026-02-01 |
-
-**Story characters (2):** Rose - Mirror (c971_01, 2025-10-30); Only One (c997, 2025-10-30).
-
-**Ghosts (17):** Ghost - Alfred (c9000, 2025-07-17); Ghost - Neaty (c9000_01, 2025-07-17); Ghost - Sizzly (c9000_02, 2025-07-17); Ghost - Fixy (c9000_03, 2025-07-17); Ghost - Detaily (c9000_05, 2025-07-17); Ghost - Sellsy (c9000_06, 2025-07-17); Ghost (c9000_07, 2025-07-17); Ghost - Pinne (c9001, 2025-07-17); Mrs. Miss (c9003, 2025-08-07); Rapture (c9005, 2025-08-07); Rapture (c9005_01, 2025-08-07); Nayuta (c9008, 2025-08-07); Nihilister (c9009, 2025-10-30); Nora (c9002, 2025-11-20); Mass Produced Heretic (c9014, 2025-12-30); Central Government Platoon Leader (c9015, 2025-12-30); V.T.C. Priestess (c9016, 2025-12-30).
-
-**CN-exclusive NIKKEs (3):** Ying Ning (婴宁) (CN) (c8004, 2025-11-25); Hua Pi (画皮) (CN) (c8005, 2025-11-25); Ying Ning (婴宁) (CN) (c8006, 2025-11-25).
-
-**Event CGs and event models (24):** Over the Horizon (overthehorizon, 2025-07-03); Boom the Ghost (boomtheghost, 2025-07-17); Favorite: Poli (favorite_c030, 2025-07-17); Favorite: Julia (favorite_c150, 2025-07-17); Favorite: Tove (favorite_c192, 2025-07-17); Favorite: Bay (favorite_c550, 2025-07-17); Absolute (absolute, 2025-08-07); Coins In Rush (coinsinrush, 2025-09-04); Reborn Evil (rebornevil, 2025-09-24); Go! Ninja Thief (goninjathief, 2025-10-16); Blank Ticket (blankticket, 2025-11-20); AZX Service Time 1 (azxservicetime_1, 2025-12-04); AZX Service Time 2 (azxservicetime_2, 2025-12-04); AZX Service Time 3 (azxservicetime_3, 2025-12-04); AZX Service Time 4 (azxservicetime_4, 2025-12-04); AZX Service Time 5 (azxservicetime_5, 2025-12-04); AZX Service Time 6 (azxservicetime_6, 2025-12-04); AZX Service Time 7 (azxservicetime_7, 2025-12-04); AZX Service Time 8 (azxservicetime_8, 2025-12-04); AZX Service Time 9 (azxservicetime_9, 2025-12-04); Terminus Ticket (terminusticket, 2025-12-04); Ark Guardian (arkguardian, 2025-12-30); Sin Editor (sineditor, 2026-01-15); Fatal Maid (fatalmaid, 2026-01-29).
-
-*Curated out (4 Faceless crowd NPCs): Faceless NPC 10 (c947), Faceless NPC 11 (c948), Faceless NPC 12 (c951), Faceless NPC 13 (c952) — all 2025-08-07.*
-
-### 7 · MARIA-n — (2026-01-29, 2026-10-29] — 63 NIKKE, 56 extras = 119 models
-*− Velvet Sensual Rabbit (c316_01).*
-
-| NIKKE | ID | Released |
-|---|---|---|
 | Mast: Romantic Maid Tea Service | c354_01 | 2026-02-12 |
 | Chisato | c860 | 2026-02-12 |
 | Chisato DA Training Wear (First) | c860_01 | 2026-02-12 |
@@ -474,13 +464,11 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 
 **Story characters (1):** E.H. (c940, 2026-03-05).
 
-**Ghosts (25):** Jane (c9010, 2026-02-12); Rain (c9011, 2026-02-12); Altruia (c9017, 2026-02-12); Princess (c9018, 2026-02-12); Stall III (c9019, 2026-02-12); Amy (c9026, 2026-03-19); Freesia (c9020, 2026-04-09); Freesia (c9020_01, 2026-04-09); Hanson (c9023, 2026-04-09); Anis (c9021, 2026-04-23); Anis (c9021_01, 2026-04-23); Mustang (c9022, 2026-04-23); Yoyo (c9024, 2026-04-23); Egovista (c9025, 2026-04-23); Hope (c9028, 2026-06-11); Penguin (c9034, 2026-07-02); Penguin (c9035, 2026-07-02); Penguin (c9036, 2026-07-02); Penguin (c9037, 2026-07-02); Laplace (c9029, 2026-07-23); Enme (c9030, 2026-07-23); Syuen (c9031, 2026-07-23); Teddie (c9038, 2026-08-13); Morgana (c9039, 2026-08-13); Morgana (c9040, 2026-08-13).
+**Ghosts (28):** Mass Produced Heretic (c9014, 2025-12-30); Central Government Platoon Leader (c9015, 2025-12-30); V.T.C. Priestess (c9016, 2025-12-30); Jane (c9010, 2026-02-12); Rain (c9011, 2026-02-12); Altruia (c9017, 2026-02-12); Princess (c9018, 2026-02-12); Stall III (c9019, 2026-02-12); Amy (c9026, 2026-03-19); Freesia (c9020, 2026-04-09); Freesia (c9020_01, 2026-04-09); Hanson (c9023, 2026-04-09); Anis (c9021, 2026-04-23); Anis (c9021_01, 2026-04-23); Mustang (c9022, 2026-04-23); Yoyo (c9024, 2026-04-23); Egovista (c9025, 2026-04-23); Hope (c9028, 2026-06-11); Penguin (c9034, 2026-07-02); Penguin (c9035, 2026-07-02); Penguin (c9036, 2026-07-02); Penguin (c9037, 2026-07-02); Laplace (c9029, 2026-07-23); Enme (c9030, 2026-07-23); Syuen (c9031, 2026-07-23); Teddie (c9038, 2026-08-13); Morgana (c9039, 2026-08-13); Morgana (c9040, 2026-08-13).
 
 **Chibis (6):** Smol Anis TTS (smol_anis, 2026-04-23); Smol Mint TTS (smol_mint, 2026-04-23); Smol Prika TTS (smol_prika, 2026-04-23); Smol Marciana TTS (smol_marciana, 2026-07-23); Smol Naga TTS (smol_naga, 2026-07-23); Smol Tia TTS (smol_tia, 2026-07-23).
 
-**CG (12):** the `ce009` kit — Smol Queen (Makoto) (ce009_char_01); Smol Yukiko (ce009_char_02); Smol Aigis (ce009_char_03); Smol Ade (ce009_enemy_ade); Smol Delta (ce009_enemy_delta); Smol Miranda (ce009_enemy_miranda); Smol Phantom (ce009_enemy_phantom); Smol Poli (ce009_enemy_poli); Smol Quency (ce009_enemy_quency); Smol Johanna (ce009_skill_01); Smol Amaterasu (ce009_skill_02); Smol Athena (ce009_skill_03) — all dated 2026-08-13, so the whole collab art kit lands with the wave.
-
-**Event CGs and event models (12):** Lie Cause Recoil (liecauserecoil, 2026-02-12); Enter Heaven (enterheaven, 2026-03-05); 2x2 LOVE 1 (twoxtwo1, 2026-03-19); 2x2 LOVE 2 (twoxtwo2, 2026-03-19); Good World (goodworld, 2026-04-09); Star Anis (staranis, 2026-04-23); B Side Idol (bsideidol, 2026-05-14); Bitter Spice (bitterspice, 2026-05-28); Ark Ranger (arkranger, 2026-06-11); Project Matis (projectmatis, 2026-07-23); Great Villain Union (greatvillainunion, 2026-09-03); Coin Rush Showdown (coinrushshowdown, 2026-09-17).
+**Event CGs and event models (27):** Ark Guardian (arkguardian, 2025-12-30); Sin Editor (sineditor, 2026-01-15); Fatal Maid (fatalmaid, 2026-01-29); Lie Cause Recoil (liecauserecoil, 2026-02-12); Enter Heaven (enterheaven, 2026-03-05); 2x2 LOVE 1 (twoxtwo1, 2026-03-19); 2x2 LOVE 2 (twoxtwo2, 2026-03-19); Good World (goodworld, 2026-04-09); Star Anis (staranis, 2026-04-23); B Side Idol (bsideidol, 2026-05-14); Bitter Spice (bitterspice, 2026-05-28); Ark Ranger (arkranger, 2026-06-11); Project Matis (projectmatis, 2026-07-23); Smol Queen (Makoto) (ce009_char_01, 2026-08-13); Smol Yukiko (ce009_char_02, 2026-08-13); Smol Aigis (ce009_char_03, 2026-08-13); Smol Ade (ce009_enemy_ade, 2026-08-13); Smol Delta (ce009_enemy_delta, 2026-08-13); Smol Miranda (ce009_enemy_miranda, 2026-08-13); Smol Phantom (ce009_enemy_phantom, 2026-08-13); Smol Poli (ce009_enemy_poli, 2026-08-13); Smol Quency (ce009_enemy_quency, 2026-08-13); Smol Johanna (ce009_skill_01, 2026-08-13); Smol Amaterasu (ce009_skill_02, 2026-08-13); Smol Athena (ce009_skill_03, 2026-08-13); Great Villain Union (greatvillainunion, 2026-09-03); Coin Rush Showdown (coinrushshowdown, 2026-09-17).
 
 ## The pending tail (the next set)
 
@@ -492,27 +480,18 @@ Models dated after 2026-10-29 — 1 NIKKE entry, 0 extras = 1 model. The next se
 
 ## Why this line (the design space)
 
-The band (60–70) and the *Memories Teller* requirement fix the line's shape. *Memories Teller* (2025-06-12) sits at the 157th of the 285 NIKKE entries to print (358 post-launch, set 2's 73 already released — *Helm: Aquamarine* (c353) included in set 2's 73). Four in-band windows place their cut-offs at the 60–70th, 120–140th, 180–210th and 240–280th entries, so no four-set line with every window in band can cut at 157; and five in-band sets would need 300 of the 285. The Golden Coin Rush→Memories Teller span (93 entries) cannot host two in-band sets (120–140), so a four-set line carries the whole span in one 96-entry *Memories Teller*, and a five-set line splits the span and carries the deficit in the two sets bracketing it:
+The re-cut is database-driven: the post-Golden Coin Rush region (221 NIKKE entries dated after 2024-05-30) is split at three event start dates — *Unbreakable Sphere* (2025-04-24), *Terminus Ticket* (2025-12-04) and *MARIA-n* (2026-10-29) — rather than the old line's five cuts. The former *Old Tales* and *Memories Teller* windows collapse into one *Unbreakable Sphere* set; the 142-entry remainder is split into *Terminus Ticket* and *MARIA-n*, with the 1-model tail (*Scarlet: Goddeath*) after *MARIA-n*.
 
-| Line (NIKKE entries — every line ends in a 1-model tail) | below-band deficit |
+*Unbreakable Sphere* (2025-04-24) consolidates the old *Old Tales* and *Memories Teller* windows into one set. It carries 77 NIKKE entries — the window's 79 minus the two *Golden Coin Rush* bunny add-ons (*Folkwang Moist Rabbit*, c242_01; *Alice: Wonderland Bunny*, c195) that date in-window but ride in set 3 — and holds the fairy-tale kit (the old *Old Tales* marquee) and the *Little Mermaid* wave (Little Mermaid, c513; Little Mermaid Abyss Flower, c513_01) whole. Because it cuts before *Memories Teller* (2025-06-12), the *Memories Teller* marquee (Scarlet Racer's High, c222_01) and the 2025-06-19 EVE/Raven wave fall into the next set whole instead of straddling the boundary.
+
+The remainder's split is a midpoint choice (142 entries, midpoint 71):
+
+| Cut (remainder, NIKKE entries → tail) | split |
 |---|---|
-| Golden Coin Rush 66 / **Memories Teller 96** / Fatal Maid 59 / MARIA-n 63 — the four-set line | 59 (−1); Memories Teller 26 over the ceiling |
-| Golden Coin Rush 66 / **Old Tales 39** / Memories Teller 57 / Fatal Maid 59 / MARIA-n 63 — settled | 25 — 39 (−21), 57 (−3), 59 (−1) |
-| Golden Coin Rush 66 / Footstep 49 / Memories Teller 47 / Fatal Maid 59 / MARIA-n 63 | 25 — 49 (−11), 47 (−13), 59 (−1) |
-| Golden Coin Rush 66 / Life Again 33 / Memories Teller 63 / Fatal Maid 59 / MARIA-n 63 | 28 — 33 (−27), 59 (−1) |
-| Golden Coin Rush 66 / Phantom Thief 31 / Memories Teller 65 / Fatal Maid 59 / MARIA-n 63 | 30 — 31 (−29), 59 (−1) |
-| Perfect Maid 36 / Phantom Thief 61 / Memories Teller 65 / Fatal Maid 59 / MARIA-n 63 | 25 — 36 (−24), 59 (−1) |
-| Kill the Lord 42 / Phantom Thief 55 / Memories Teller 65 / Fatal Maid 59 / MARIA-n 63 | 24 — 42 (−18), 55 (−5), 59 (−1) |
+| Terminus Ticket (2025-12-04) — settled | 70 / 71 (+ tail 1) |
+| Ark Guardian (2025-12-30) | 72 / 69 (+ tail 1) |
 
-(Add-ons ride with their marquee event's set: in every *Golden Coin Rush*-headed line the two bunny add-ons ride to the *Golden Coin Rush* set; in the *Perfect Maid* / *Kill the Lord* head lines the whole bunny wave is in-window in the *Phantom Thief* window (which also carries the 2024-05-30 event date), so nothing moves. The *Sin Editor* (2026-01-15) fourth cut is the other in-band option between *Memories Teller* and *MARIA-n* — it trades Fatal Maid 59 / MARIA-n 63 for 57 / 65 at the price of a cut-off day carrying one NIKKE (*Label*, c582) and no Sin Editor marquee; every line above uses Fatal Maid.)
-
-The settled line — **Golden Coin Rush → Old Tales → Memories Teller → Fatal Maid → MARIA-n** — is picked because:
-
-- *Memories Teller* and *Golden Coin Rush* — the two favorite events — each name a set; among the lines that cut at both, the deficit (25) is the lowest found, tied only with the *Footstep* line (the *Kill the Lord* head line scores 24, but only by forfeiting the *Golden Coin Rush* name);
-- the tie with *Footstep* breaks on where the deficit sits: *Footstep* parks 13 of the 25 in *Memories Teller* itself (47) and its cut-off day (2024-12-26) carries no new NIKKE at all (two sub-flavors only), while the settled line keeps *Memories Teller* at 57 (3 below the floor) and puts the bulk (21 of the 25) in *Old Tales* — a non-favorite event whose cut-off day carries five new NIKKEs (Cinderella, Rapunzel: Pure Grace, Leviathan, Scarlet: Black Shadow Longing Flower, Isabel Honeymoon Party) and the fairy-tale story kit;
-- every other set's marquee NIKKE is dated on the cut-off day (*Mary Medical Rabbit* and *Soda: Twinkling Bunny* at *Golden Coin Rush*; EVE at *Memories Teller*; *Velvet* at *Fatal Maid*; *Rapunzel: Sanctuary* at *MARIA-n*), so each set's name matches its content;
-- none of the cut-offs lands on the 2024-09-19 double-event date (Nonsense Red and Jinx Player start the same day — no single name); its event CGs ride in as *Old Tales* extras;
-- the tail collapses to one model (*Scarlet: Goddeath*), the line's shortest possible pending set — the previous line's tail held 19.
+*Terminus Ticket* is picked over *Ark Guardian*: both sit two entries from the 71/71 midpoint, but *Terminus Ticket*'s cut-off day carries the AZX Service / Winter Sweets wave (Diesel: Winter Sweets, c075; Blanc Fortune Express, c270_03; Bready Frosty Bite, c520_01 — the 70th entry) whole, while *Ark Guardian*'s cut day carries one sub-flavor (*Quency: Escape Queen Masquerade Swan*, c403_01) and would strand *Brid: Silent Track* (c073, 2025-12-11) on the boundary. *MARIA-n* (2026-10-29) is the line's final cut-off — the latest archived event — and its window holds the Persona/Kuroko's wave and the Guilty/Sin twins whole; the tail collapses to one model (*Scarlet: Goddeath*, 2026-11-05).
 
 ## Sources
 
@@ -523,28 +502,32 @@ The settled line — **Golden Coin Rush → Old Tales → Memories Teller → Fa
 
 ## Naming and files
 
-- `cards/BlueWaterIsland.toml`, `cards/GoldenCoinRush.toml`, `cards/OldTales.toml`, `cards/MemoriesTeller.toml`, `cards/FatalMaid.toml`, `cards/MariaN.toml` — the event-art model ids in CamelCase (the `cards/Base` single-word convention); `MariaN` is from the event name — the MARIA-n event art is not in the catalog.
+- `cards/BlueWaterIsland.toml`, `cards/GoldenCoinRush.toml`, `cards/UnbreakableSphere.toml`, `cards/TerminusTicket.toml`, `cards/MariaN.toml` — the event-art model ids in CamelCase (the `cards/Base` single-word convention); `MariaN` is from the event name — the MARIA-n event art is not in the catalog.
 - Roster order inside `cards`: per the Rosters section (NIKKEs in release order, then the non-CG extras, the event CGs closing the set).
 - `rarities`, `pack`, `logo` and `background` are per-set at build time; Base's values are the defaults to start from.
 
 ## Build status
 
-- All six sets and the tail: every model is in the current catalog and every NIKKE base id in `characters.json` — renderable today.
-- The dated client dump settles the old plan's "unreleased" flags: Denji (c803, 2023-02-22) and Aki Hayakawa (c804, 2023-02-22) in set 2, 9S (c813, 2023-09-01) in set 3, Adam (c853, 2025-06-12) in set 5, Rapunzel: Pure Grace (c226, 2024-10-31) in set 4. *Endless* (c371, 2025-08-07, set 6) — a story NPC (deceased) in the old plan's reserve — is a dated model and prints as a NIKKE entry.
-- The old commons reserve is fully absorbed by the windows: Himeno, Neve, Rei, Nihilister → 1; Kilo → 2; Syuen → 2 (story-range id — extra); Shifty → 1 (story-range id — extra); Mecha Shifty → 4 (story-range id — extra); Lily → 4; Chime, Endless, Claire → 5; Kurumi, Avistar, Aigis → 6; Rapunzel: Pure Grace → 3. The four with no model (liqueur c053, Acre c081, Bibli c320, Pin c342) are absent from the catalog and print in no set.
+- All five sets and the tail: every model is in the current catalog and every NIKKE base id in `characters.json` — renderable today.
+- The dated client dump settles the old plan's "unreleased" flags: Denji (c803, 2023-02-22) and Aki Hayakawa (c804, 2023-02-22) in set 2, 9S (c813, 2023-09-01) in set 3, Adam (c853, 2025-06-12) in set 5, Rapunzel: Pure Grace (c226, 2024-10-31) in set 4. *Endless* (c371, 2025-08-07, set 5) — a story NPC (deceased) in the old plan's reserve — is a dated model and prints as a NIKKE entry.
+- The old commons reserve is fully absorbed by the windows: Himeno, Neve, Rei, Nihilister → 1; Kilo → 2; Syuen → 2 (story-range id — extra); Shifty → 1 (story-range id — extra); Mecha Shifty → 4 (story-range id — extra); Lily, Chime, Endless, Claire → 5; Kurumi, Avistar, Aigis → 6; Rapunzel: Pure Grace → 4. The four with no model (liqueur c053, Acre c081, Bibli c320, Pin c342) are absent from the catalog and print in no set.
 - Open for the build — extras' presentation treatment goes beyond Base's precedent (story characters: static + idle only, their absent in-game rarity treated as R; Ghosts: same treatment — flagged; event CGs and event models (including the Favorites): a single full-art presentation at the set's highest, fixed SSR; Smol chibis and the CN-exclusive Ying Ning/Hua Pi: treatment TBD).
 - *Sakura* (c836, 2023-03-30, set 2): the 2026-10-24 audit leaves its identity unverified (name collision with c282); it prints as the dated model does.
 
 ## Data notes
 
 - *MARIA-n* (2026-10-29): the event's art is not in the dated dump (the set's marquee NIKKE is *Rapunzel: Sanctuary* (c473) and the collab art sits in the `ce009` kit and the 2026-08-13/20 Persona/Kuroko's models) — the cut-off holds on the event archive.
-- The `MARIA-n` collab NIKKEs *Queen (Makoto)* (c870) and *Aigis* (c872) are dated 2026-08-13, *Yukiko* (c871) 2026-08-20 — before the event's start date; they ride in set 7 by date, with the *Teddie*/*Morgana* ghosts (c9038–c9040, 2026-08-13) and the 12-model `ce009` kit — the whole Persona/Kuroko's wave lands inside the set.
+- The `MARIA-n` collab NIKKEs *Queen (Makoto)* (c870) and *Aigis* (c872) are dated 2026-08-13, *Yukiko* (c871) 2026-08-20 — before the event's start date; they ride in set 6 by date, with the *Teddie*/*Morgana* ghosts (c9038–c9040, 2026-08-13) and the 12-model `ce009` kit — the whole Persona/Kuroko's wave lands inside the set.
 - The three `c47x` fairy-tale bases reuse existing NIKKE names — *Rapunzel: Sanctuary* (c473) beside *Rapunzel* (c221), *Scarlet: Goddeath* (c472, tail) beside *Scarlet* (c222), the third being *Snow White: Heavy Arms* (c471, set 6) beside *Snow White* (c220) — so *Scarlet* and *Rapunzel* each appear under two base ids, as does *Snow White*.
-- Two *Grave* models (c510 and c514) are both dated 2024-11-07 (set 5) — the 2024-05-16 *Ark Ranger Black* (c570_99, set 3) and the 2026-06-11 *Ark Ranger Black* (c570, set 7) are two different NIKKEs; *D: Killer Wife* (c043) and *D* (c042) are likewise two separate NIKKEs.
+- Two *Grave* models (c510 and c514) are both dated 2024-11-07 (set 4) — the 2024-05-16 *Ark Ranger Black* (c570_99, set 3) and the 2026-06-11 *Ark Ranger Black* (c570, set 6) are two different NIKKEs; *D: Killer Wife* (c043) and *D* (c042) are likewise two separate NIKKEs.
 - *Marian* (c013): the catalog name has a leading underscore (_Marian); characters.json and the roster use the clean name.
 - Card titles come from characters.json, the subtitle (skin) from the model name; the roster tables above show the characters.json name for base ids and the model name for sub-flavors.
 
 ## Changelog
+
+- 2026-11-28: the post-Golden Coin Rush line is re-cut from `database/` — the former *Old Tales* and *Memories Teller* sets merge into one ***Unbreakable Sphere*** set cut at *Unbreakable Sphere* (2025-04-24) instead of *Memories Teller* (2025-06-12), and the remainder splits at ***Terminus Ticket*** (2025-12-04) and ***MARIA-n*** (2026-10-29), dropping the old *Fatal Maid* (2026-01-29) cut, which folds into *MARIA-n*. *Unbreakable Sphere* carries 77 NIKKE (the window's 79 minus the two *Golden Coin Rush* bunny add-ons that ride in set 3) and 48 extras = 125 models; *Terminus Ticket* 70 / 46 = 116 (the four Faceless NPCs c947/c948/c951/c952 date in-window but print in no set); *MARIA-n* 71 / 62 = 133. The 2025-06-19 EVE/Raven wave and the *Memories Teller* marquee (Scarlet Racer's High, c222_01) now land whole in *Terminus Ticket*; the former wave add-ons *Cinderella Glass Princess* (c511_01) and *Velvet Sensual Rabbit* (c316_01) now sit in-window, so only set 2's *Helm: Aquamarine* and set 3's bunny add-ons still ride. *Terminus Ticket* is the remainder's midpoint (142 entries → 70 / 71 + tail 1), picked over *Ark Guardian* (2025-12-30 → 72 / 69) on the even split and a cut-off day carrying the AZX Service / Winter Sweets wave whole. Sets 1–3, the tail (1 model, *Scarlet: Goddeath*), and the curation rules are unchanged; the summary table, footnotes, "How a set is cut", "Why this line", the toml names (`cards/UnbreakableSphere.toml`, `cards/TerminusTicket.toml`), and the Build status / Data notes set cross-references follow. The line now runs five event sets (BWI 117, GCR 121, Unbreakable Sphere 125, Terminus Ticket 116, MARIA-n 133) + tail = 613 models.
+
+- 2026-11-28: *Golden Coin Rush* corrected to match the built `cards/03_GoldenCoinRush.toml` — the roster's 127 models stand at 121: the 20 story characters drop the three Neverland story Ghosts (*Ghost - Lumi* c967, *Ghost - Lua* c968, *Ghost - Lena* c969 — all 2023-12-07) and the 15 chibis drop the three Re: Cipe For You smol chibis (*Smol Emilia* smol_emilia, *Smol Ram* smol_ram, *Smol Rem* smol_rem — all 2024-03-21), leaving 17 story characters, 12 chibis, and 55 extras. The six print in no set — the post-launch curated-out line stands at 20 (8 bosses, 4 Faceless, 2 `*_old`, 3 story Ghosts, 3 Smol chibis) and the six event sets + tail carry 613, so the 740-model catalog identity holds; a *Curated out* note joins the set's section as sets 2 and 6 carry, and the NIKKE counts and every other roster are unchanged.
 
 - 2026-11-20: wave correction — *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06) belong to the Golden Coin Rush bunny wave (the same wave as *Mary Medical Rabbit* and *Soda: Twinkling Bunny* on the 2024-05-30 cut), so they ride into set 2 as wave add-ons instead of set 3: Golden Coin Rush 64 → 66 NIKKE (125 → 127 models), *Old Tales* 41 → 39 (59 → 57 models), set 2's marquee becomes the full bunny wave. The below-band deficit moves 23 → 25 (39 (−21), 57 (−3), 59 (−1)); the *Footstep* line re-ties it (66 / 49 / 47 / 59 / 63 — its middle window loses the same two add-ons), the four-set line's *Memories Teller* 98 → 96, the *Life Again* / *Phantom Thief* middles 35/33 → 33/31 (their *Memories Teller* windows were never in-window for the bunnies); the *Perfect Maid* / *Kill the Lord* head lines are unchanged — the whole bunny wave sits in-window in their *Phantom Thief* window, which also carries the 2024-05-30 event date, so nothing moves there. The settled line stays the lowest-deficit option among the lines that cut at both favorite events (the *Kill the Lord* head scores 24 overall but forfeits the *Golden Coin Rush* name), and the tie with *Footstep* still breaks on where the deficit sits. Set 1, the tail, and every other roster are unchanged. Also corrected to match `cards/Base.toml`: the Base line's curation breakdown (the 20 curated-out launch models are 6 bosses, `Rapi_old` (c010_01), 11 Faceless, and 2 filtered story scenes) and its split (66 NIKKE — the 63 launch NIKKEs plus the 3 kept launch sub-flavors — and 21 extras); `mbg004_appearance` (Boss: Modernia Intro) prints in Base, so the Curation bullet names it as the single boss model that prints. Set headers now carry the window and totals only — each set's +/− wave terms sit on the line below the heading. The Favorite models (`favorite_*`) are event models, not chibis — each set's `Chibis (Smol / Favorite)` line splits accordingly (the Favorites move into the event-models line; the Old Tales and Fatal Maid chibi lines drop out entirely), and the Extras rule, the Rosters order, and the Build status treatment list follow. Base joins the sets list as entry 1 — the table, the roster sections, and every set cross-reference renumber (Blue Water Island is now set 2, Golden Coin Rush set 3, Old Tales set 4, Memories Teller set 5, Fatal Maid set 6, MARIA-n set 7); the changelog entries keep the numbering of the day they were written.
 
