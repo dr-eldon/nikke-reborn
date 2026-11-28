@@ -9,7 +9,8 @@ Two pipelines exist. The **bind‑pose** recipe below exports the rest/T‑pose
 straight from the bundle in Python. A **posed** pipeline bakes the `idle`
 frame 0 into static geometry instead (`## Posed pipeline (idle frame 0)`:
 `research/figurines/unity-extractor/` for the meshes + bones,
-`research/figurines/extract_textures.py` for the textures; output in
+`research/figurines/extract_textures.py` for the textures,
+`research/figurines/bake_materials.py` for the combined material; output in
 `research/figurines/extracted/`).
 
 ## What the asset is
@@ -461,17 +462,21 @@ SMR's `localToWorldMatrix`; `bindᵢ` / `poseᵢ` are the bone's bind / posed
 `localToWorldMatrix`. Output, per character, to
 `research/figurines/extracted/<bundle_id>/` (the extractor's `CHIBI_OUT_DIR`,
 with `ASSETS_DIR` supplying the bundle dir — both set by
-`research/figurines/extract.py`, which also runs the texture pass):
+`research/figurines/extract.py`, which also runs the texture and bake
+passes):
 
 - `<id>_posed.obj` — **one combined OBJ per character**: every
   `SkinnedMeshRenderer` (body, weapon, …) baked into a single `o <id>` object,
   vertex indices offset per part. Convention: positions/normals **X‑negated**
   (`(−x, y, z)`, matching the reference `RedHood.obj` and the `wgpu` load
-  mapping), UVs raw `(u, v)`, and the triangle order **reversed** — the
+  mapping), UVs raw `(u, v)` (the bake pass remaps them into the combined
+  atlas), and the triangle order **reversed** — the
   X‑negation is a reflection, so the order must flip to keep the winding
   consistent (front faces stay front).
 - `posed_bones.json` — posed + bind bone world matrices per part (world space),
   plus each part's `_MainTex` **albedo name** (pairs the mesh with its texture).
+- `<id>_posed.png` — the combined **albedo atlas**, the character's
+  single final material (bake pass below).
 
 **Textures — Python (static).** The bundle `Texture2D`s are **not readable**
 from the editor: `EncodeToPNG` needs CPU pixel access, which for a
@@ -484,6 +489,25 @@ bundle dir is not hardcoded: it comes from `ASSETS_DIR` in `.env` (the
 `nikke-viewer` assets root, `ASSETS_DIR/chibi/StreamingAssets/aa/WebGL`).
 `si_pack`/`ui_pack` are skipped (UI, no character).
 
+**Materials — Python (bake).** The combined OBJ's parts still carry
+per‑texture UVs, so a character would need one material per part.
+`research/figurines/bake_materials.py` composites the part albedos into a
+single atlas and rewrites the OBJ's UVs into it. Layout: the parts in
+`posed_bones.json` order sit left‑to‑right in a row at native size,
+bottom‑aligned — width `W = Σ wᵢ`, height `H = max hᵢ` (512² for a body only,
+up to 2304×512 for multi‑weapon characters). Each part's UV `(u, v)` maps to
+`(u·wᵢ + xᵢ)/W, v·hᵢ/H` — the bottom‑aligned paste keeps the
+viewer's `row = (1−v)·size` sampling convention. Source UVs slightly outside
+`[0, 1]` (143 vertices across 32 bundles — artist bleed) are clamped first,
+so the atlas never samples a neighbouring part or the transparent margin. The
+OBJ is rewritten in place: the `v`/`vn`/`f` blocks stay byte‑identical, the
+remapped `vt` lines are written at 12‑decimal precision, and the header notes
+the atlas — which also guards against a second bake. Output: `<id>_posed.png`
+(RGBA, transparent margin); the OBJ + atlas pair renders the whole character
+with one material. Verified per vertex: all 465,835 remapped UVs round‑trip
+to the exact source pixel (vertices on texture‑edge / pixel‑gridline
+boundaries excluded, where the pixel pick is inherent to the coordinate).
+
 **Self‑checks (in `research/figurines/extracted/extract.log.txt`, per
 character):**
 - `LBS no-op max-err … (ok)` — binding each bone to itself reproduces the input
@@ -493,8 +517,9 @@ character):**
   didn't pose (fix: a Play‑mode harness).
 
 **Result (verified):** 194 character dirs in `research/figurines/extracted/` — 194
-combined posed OBJs, 194 valid `posed_bones.json`, plus the albedo / weapon /
-ground / rim PNGs. `ok=193 warn=1 skip=2`: `si_pack`/`ui_pack` (no character)
+combined posed OBJs, 194 valid `posed_bones.json`, 194 `<id>_posed.png`
+atlases, plus the albedo / weapon / ground / rim PNGs.
+`ok=193 warn=1 skip=2`: `si_pack`/`ui_pack` (no character)
 are the skips; `c955` (field NPC) is the `warn` — its `Animator` didn't move
 off bind, so its OBJ is the bind pose.
 

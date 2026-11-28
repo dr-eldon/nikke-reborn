@@ -32,19 +32,30 @@ with ordinary linear‑blend skinning (validated in‑script).
 Menu **NIKKE → Extract Chibi (Idle Frame 0)**. All 196 bundles load (~2 min),
 each character is posed at idle frame 0 and written to `OutDir/<bundle_id>/`:
 
-- `<mesh>_posed.obj` — posed vertices/normals, one per `SkinnedMeshRenderer`
-  (body, weapon, …). Same OBJ convention as the pipeline: `(−x, y, z)`,
-  `(u, 1−v)`, winding as‑is.
+- `<id>_posed.obj` — one combined OBJ per character: every
+  `SkinnedMeshRenderer` (body, weapon, …) in a single `o <id>` object.
+  Convention: `(−x, y, z)`, raw `(u, v)` UVs, triangle order **reversed**
+  (the X‑negation is a reflection, so the order flips to keep the winding
+  consistent). The bake pass later rewrites the UVs into the combined atlas.
 - `posed_bones.json` — posed + bind bone world matrices per part, plus each
   part's `_MainTex` albedo name (pairs the mesh with its texture). For a
   downstream renderer that wants to pose the bind mesh itself.
 - `extract.log.txt` — full run log.
 
 Then run the texture step to fill the same dirs with the albedo / weapon /
-ground / rim PNGs:
+ground / rim PNGs, and the bake step to composite them into one
+`<id>_posed.png` atlas per character and rewrite the OBJ's UVs into it (see
+`research/FIGURINES.md`, “Materials — Python (bake)”):
 
 ```
 uv run python research/figurines/extract_textures.py
+uv run python research/figurines/bake_materials.py
+```
+
+Or run the whole pipeline at once:
+
+```
+uv run python research/figurines/extract.py
 ```
 
 ## Verify (read the log)
