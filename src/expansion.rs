@@ -943,7 +943,17 @@ fn deckbox(expansion: &Expansion, deckbox: &Deckbox) -> serde_json::Value {
 
 fn poster(expansion: &Expansion, poster: &Poster) -> serde_json::Value {
     let bundle = expansion.bundle_id();
-    let level = level(expansion) + poster.number;
+
+    let level = {
+        let start = level(expansion);
+        let end = start + 10;
+
+        start
+            + (poster.number.saturating_sub(1) as f32 * (end - start) as f32
+                / expansion.posters.len() as f32)
+                .round() as usize
+    };
+
     let file_stem = poster.file_stem();
 
     json!({

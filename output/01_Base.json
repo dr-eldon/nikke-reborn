@@ -6004,7 +6004,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 200,
-      "LevelRequirement": 2,
+      "LevelRequirement": 1,
       "VideoClips": []
     },
     {
@@ -6016,7 +6016,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 3,
+      "LevelRequirement": 2,
       "VideoClips": []
     },
     {
@@ -6028,7 +6028,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 4,
+      "LevelRequirement": 2,
       "VideoClips": []
     },
     {
@@ -6040,7 +6040,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 5,
+      "LevelRequirement": 3,
       "VideoClips": []
     },
     {
@@ -6052,7 +6052,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 6,
+      "LevelRequirement": 4,
       "VideoClips": []
     },
     {
@@ -6064,7 +6064,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 7,
+      "LevelRequirement": 4,
       "VideoClips": []
     },
     {
@@ -6076,7 +6076,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 8,
+      "LevelRequirement": 5,
       "VideoClips": []
     },
     {
@@ -6088,7 +6088,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 9,
+      "LevelRequirement": 6,
       "VideoClips": []
     },
     {
@@ -6100,7 +6100,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 10,
+      "LevelRequirement": 6,
       "VideoClips": []
     },
     {
@@ -6112,7 +6112,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 11,
+      "LevelRequirement": 7,
       "VideoClips": []
     },
     {
@@ -6124,7 +6124,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 12,
+      "LevelRequirement": 8,
       "VideoClips": []
     },
     {
@@ -6136,7 +6136,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 13,
+      "LevelRequirement": 8,
       "VideoClips": []
     },
     {
@@ -6148,7 +6148,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 14,
+      "LevelRequirement": 9,
       "VideoClips": []
     },
     {
@@ -6160,7 +6160,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 15,
+      "LevelRequirement": 10,
       "VideoClips": []
     },
     {
@@ -6172,7 +6172,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 16,
+      "LevelRequirement": 10,
       "VideoClips": []
     }
   ]
