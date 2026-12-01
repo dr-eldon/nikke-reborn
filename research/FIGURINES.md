@@ -5,13 +5,16 @@ Goal: export any chibi model from `../nikke-viewer/assets/chibi` as a `.obj`
 `.png`. Everything below was verified by actually extracting, decoding and
 rendering the assets.
 
-Two pipelines exist. The **bind‑pose** recipe below exports the rest/T‑pose
+Three pipelines exist. The **bind‑pose** recipe below exports the rest/T‑pose
 straight from the bundle in Python. A **posed** pipeline bakes the `idle`
 frame 0 into static geometry instead (`## Posed pipeline (idle frame 0)`:
 `research/figurines/unity-extractor/` for the meshes + bones,
 `research/figurines/extract_textures.py` for the textures,
 `research/figurines/bake_materials.py` for the combined material; output in
-`research/figurines/extracted/`).
+`research/figurines/extracted/`). A third, **`## Extracting From Game
+Sources`**, runs the same posed flow from the game's own `CAB-*.bundle` files
+(not the unofficial WebGL build), driven by
+`research/figurines/extract_bundles.py`.
 
 ## What the asset is
 
@@ -550,6 +553,94 @@ assemblies):**
   no zero‑arg overload; pass a destination `Mesh`, read `vertices`/`normals`,
   then `DestroyImmediate` it. The result is in the SMR's **local** space —
   transform it out with the SMR's rigid transform (see above).
+
+## Extracting From Game Sources
+
+The pipelines above read the **unofficial WebGL build**
+(`../nikke-viewer/assets/chibi` — 196 plain UnityFS bundles). A third source
+is the **game's own bundles**: `CAB-<32‑hex>.bundle` files pulled from the
+NIKKE client. Same chibi models, but packaged for the game — the character's
+`Animator` is an `AnimatorOverrideController` (class 221) whose base the
+engine binds at runtime, so it loads **"not valid"** standalone and the
+`Animator` machine can't be driven. The posed frame is therefore applied
+directly with `AnimationClip.SampleAnimation` on the character's `<id>_idle`
+muscle clip. Verified end‑to‑end on `c513_00`: one bundle dir → posed OBJ +
+`posed_bones.json` + albedo atlas, **byte‑identical** to a manual run.
+
+**Layout + run.** Drop a character's bundles in
+`research/figurines/bundles/<character_id>/` (one dir per character — the
+extractor loads every `CAB-*.bundle` in the dir, so two characters can't
+share one) and run:
+
+```
+cd research/figurines && uv run python extract_bundles.py
+```
+
+`extract_bundles.py` is the single entry point. It scans `bundles/*/`, **skips
+any `<id>` already in `extracted/`** (marker `extracted/<id>/posed_bones.json`),
+and per new character: finds the `<id>_idle` clip → writes the idle variant →
+runs the Unity pose pass (one `Unity -batchmode` per character, isolated so one
+bad bundle can't abort the batch) → decodes the albedo `Texture2D`s (UnityPy) →
+bakes the atlas. Output lands in `research/figurines/extracted/<id>/` with the
+same files and OBJ convention as the posed pipeline above (`<id>_posed.obj`,
+`posed_bones.json`, `<id>_posed.png` + the albedo/weapon/ground/rim PNGs).
+Re‑running is incremental — only newly dropped characters are touched.
+
+**Which bundles to copy.** The minimum is the **mesh/root bundle** (the one
+whose main asset is the `<id>_var` GameObject — self‑contained: root,
+`Avatar`, meshes, materials and the albedo `Texture2D`s all live in it) **plus
+the idle‑clip bundle** (the one holding the `<id>_idle` `AnimationClip`,
+separate from the mesh bundle). For `c513_00` that is `CAB-226f…`
+(root/avatar/mesh/textures) + `CAB-889b…` (all 15 clips). In practice just copy
+the **whole set** the client loads for the character: the pipeline is lenient —
+it skips truncated/corrupt bundles and ignores the ground/shader extras — so
+there is nothing to hunt for. The only hard requirement is that the set has a
+`<id>_var` root and an `<id>_idle` clip.
+
+**The pose — why `SampleAnimation`.** `CabPosedExtractor.cs`
+(`-executeMethod CabPosedExtractor.Extract`) instantiates
+the `<id>_var` root and applies the clip with `idleClip.SampleAnimation(inst,
+0.5f)` — a sampled idle frame (t = 0.5 s; t = 0 crashed the native sampler).
+The muscle channels retarget onto the bones via the root `Animator`'s
+**auto‑resolved in‑bundle `Avatar`** (the same reason the WebGL posed pipeline
+needs the real engine — an `idle` pose is a humanoid muscle clip, not bind
+geometry). Two things keep it from segfaulting (`signo 11`, null deref):
+- **Warm‑up.** The root's own controller is the broken 221, so before sampling
+  the script sets it to the WebGL provider's valid controller (`c043_00`),
+  `Play`s + `Update`s it 10× to initialise the native animation state, then
+  disables the `Animator` and destroys the legacy `Animation` component.
+  `SampleAnimation` on a never‑initialised animator crashes.
+- **The `Avatar` must be in‑bundle and PPtr‑referenced by the root** (true for
+  the game's character template) — that is what the muscle clip maps onto.
+
+**The idle variant.** `SampleAnimation` wants the `<id>_idle` clip to be the
+bundle's *main* asset (the extractor loads `GetAllAssetNames()[0]`), but in the
+client it is one of ~15 clips. `patch_cab.py` rewrites the bundle's single
+main‑asset `PPtr` (the unique `{file_id=0, path_id, 8×0}` record in the
+manifest region) to the `<id>_idle` clip's `path_id`, and stamps the `CAB-`
+identity hash's last 4 hex chars with `1d1e` so Unity treats the variant as a
+distinct bundle (no cache collision with the original). `extract_bundles.py`
+writes it to `bundles/<id>/.patched/<bundle>.idle.bundle`; the extractor
+auto‑discovers `*.idle.bundle` there.
+
+**Files.** `extract_bundles.py` (orchestrator) · `patch_cab.py` (idle‑variant
+patcher) · `unity-extractor/Assets/CabPosedExtractor.cs` (the pose pass;
+reuses `ChibiPosedExtractor.ProcessCharacter` for the LBS‑bake + OBJ/JSON
+write and `bake_materials.py` for the atlas).
+
+**Gotchas (hit and fixed).**
+- The character's 221 override loads "not valid" — its base controller isn't
+  in the character's bundles (the engine binds it at runtime), so the
+  `Animator` machine can't drive it; `SampleAnimation` is the workaround.
+- `SampleAnimation` segfaults on a cold animator — the warm‑up above is
+  mandatory; t = 0.0 also crashes the native sampler, hence 0.5.
+- The `<id>_idle` clip is in a **separate bundle** from the mesh/root — copying
+  only the mesh bundle yields a root with no pose to sample.
+- Truncated client bundles (declared size @0x1E `>` actual length) are skipped,
+  not fatal; a stray/partial `.idle.bundle` at the bundle‑dir root destabilised
+  `Instantiate` until removed — variants belong only in `.patched/`.
+- One dir per character: the extractor globs `CAB-*.bundle` in
+  `CAB_BUNDLE_DIR`, so mixed characters collide on the `*_var` root.
 
 ## Character IDs
 

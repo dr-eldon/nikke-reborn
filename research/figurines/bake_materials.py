@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 
 from PIL import Image
 
@@ -82,10 +83,8 @@ def bake_character(bundle_dir):
 
 def main():
     total = 0
-    for name in sorted(os.listdir(EXTRACTED_DIR)):
+    for name in sys.argv[1:] or sorted(os.listdir(EXTRACTED_DIR)):
         bundle_dir = os.path.join(EXTRACTED_DIR, name)
-        if not os.path.isdir(bundle_dir):
-            continue
         width, height = bake_character(bundle_dir)
         print(f"{name}: {width}x{height} atlas")
         total += 1

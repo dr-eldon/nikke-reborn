@@ -95,15 +95,15 @@ public static class ChibiPosedExtractor
         File.WriteAllText(logPath, log + "log file: " + logPath);
     }
 
-    enum Status { Skip, Warn, Ok }
+    internal enum Status { Skip, Warn, Ok }
 
-    static void Log(StringBuilder log, string line)
+    internal static void Log(StringBuilder log, string line)
     {
         Debug.Log(line);
         log.AppendLine(line);
     }
 
-    static GameObject FindRoot(AssetBundle bundle)
+    internal static GameObject FindRoot(AssetBundle bundle)
     {
         var gos = bundle.LoadAllAssets<GameObject>();
         GameObject byAnimator = null;
@@ -122,13 +122,24 @@ public static class ChibiPosedExtractor
         return byAnimator ?? byName;
     }
 
-    static Status ProcessCharacter(string id, AssetBundle bundle, GameObject inst, StringBuilder log)
+    internal static Status ProcessCharacter(
+        string id,
+        AssetBundle bundle,
+        GameObject inst,
+        StringBuilder log,
+        Func<SkinnedMeshRenderer, bool> includePart = null,
+        bool prePosed = false,
+        Dictionary<Transform, Matrix4x4> bindRef = null)
     {
-        var animator = inst.GetComponentInChildren<Animator>(true);
-        if (animator == null)
+        Animator animator = null;
+        if (!prePosed)
         {
-            Log(log, "  " + id + ": no Animator on instance, skip");
-            return Status.Skip;
+            animator = inst.GetComponentInChildren<Animator>(true);
+            if (animator == null)
+            {
+                Log(log, "  " + id + ": no Animator on instance, skip");
+                return Status.Skip;
+            }
         }
         var smrList = inst.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         if (smrList.Length == 0)
@@ -140,6 +151,10 @@ public static class ChibiPosedExtractor
         var parts = new List<Part>();
         foreach (var smr in smrList)
         {
+            if (includePart != null && !includePart(smr))
+            {
+                continue;
+            }
             var mesh = smr.sharedMesh;
             if (mesh == null) continue;
             var bones = smr.bones != null ? smr.bones : new Transform[0];
@@ -155,7 +170,10 @@ public static class ChibiPosedExtractor
             part.poseMat = new Matrix4x4[n];
             for (int i = 0; i < n; i++)
             {
-                part.bindMat[i] = bones[i].localToWorldMatrix;
+                Matrix4x4 reference;
+                part.bindMat[i] = prePosed && bindRef != null && bindRef.TryGetValue(bones[i], out reference)
+                    ? reference
+                    : bones[i].localToWorldMatrix;
             }
             var weights = mesh.boneWeights;
             part.hasWeights = weights != null && weights.Length == mesh.vertexCount;
@@ -174,7 +192,7 @@ public static class ChibiPosedExtractor
             Log(log, "  " + id + ": WARNING no boneWeights found, output will be unskinned (bind)");
         }
 
-        string idleState = DriveToIdleFrame0(animator);
+        string idleState = prePosed ? "sampled" : DriveToIdleFrame0(animator);
         Log(log, "  " + id + ": state=" + idleState);
 
         float movedMax = 0f;
