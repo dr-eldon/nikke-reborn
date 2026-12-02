@@ -1,3 +1,12 @@
+# 0.6.0
+
+- 27 chibi figurines!
+- 9 different figurines per expansion
+- 10 new animated skill cuts in Golden Coin Rush
+- 2 new animated skill cuts in Blue Water Island
+- Adjusted poster unlock levels
+- Fixed framing of Anis: Sparkling Summer skill cut
+
 # 0.5.0
 
 - First batch of accessories!
