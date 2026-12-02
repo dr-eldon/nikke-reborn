@@ -15,10 +15,10 @@
       "Material": "CardPack_Material",
       "SpriteName": "CardPack_Item",
       "BaseCost": 3,
-      "SmallBoxLicensePrice": 650,
-      "SmallBoxLicenseLevelRequirement": 10,
-      "BigBoxLicensePrice": 1200,
-      "BigBoxLicenseLevelRequirement": 15,
+      "SmallBoxLicensePrice": 750,
+      "SmallBoxLicenseLevelRequirement": 11,
+      "BigBoxLicensePrice": 1300,
+      "BigBoxLicenseLevelRequirement": 16,
       "SlotWeights": {
         "Slot1": {
           "Standard": 97.0,
@@ -154,10 +154,10 @@
       "SpriteName": "CardBox_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_CardBox_Item",
       "SpawnsPackType": "NIKKE_REBORN_BlueWaterIsland_CardPack_Item",
-      "SmallBoxLicensePrice": 1200,
-      "SmallBoxLicenseLevelRequirement": 13,
-      "BigBoxLicensePrice": 2100,
-      "BigBoxLicenseLevelRequirement": 18,
+      "SmallBoxLicensePrice": 1300,
+      "SmallBoxLicenseLevelRequirement": 14,
+      "BigBoxLicensePrice": 2200,
+      "BigBoxLicenseLevelRequirement": 19,
       "ItemCategory": "TCG",
       "BaseCost": 0,
       "AddItemAsAccessory": false,
@@ -217,9 +217,9 @@
       "SpriteName": "CardSleeve_0001_c203_Rupee_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_CardSleeve_0001_c203_Rupee_Item",
       "SmallBoxLicensePrice": 500,
-      "SmallBoxLicenseLevelRequirement": 13,
+      "SmallBoxLicenseLevelRequirement": 14,
       "BigBoxLicensePrice": 500,
-      "BigBoxLicenseLevelRequirement": 13,
+      "BigBoxLicenseLevelRequirement": 14,
       "BaseCost": 4,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -280,9 +280,9 @@
       "SpriteName": "CardSleeve_0002_c401_Sin_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_CardSleeve_0002_c401_Sin_Item",
       "SmallBoxLicensePrice": 600,
-      "SmallBoxLicenseLevelRequirement": 16,
+      "SmallBoxLicenseLevelRequirement": 17,
       "BigBoxLicensePrice": 600,
-      "BigBoxLicenseLevelRequirement": 16,
+      "BigBoxLicenseLevelRequirement": 17,
       "BaseCost": 4,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -342,10 +342,10 @@
       "Material": "CardSleeve_0003_c312_Soda_Material",
       "SpriteName": "CardSleeve_0003_c312_Soda_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_CardSleeve_0003_c312_Soda_Item",
-      "SmallBoxLicensePrice": 700,
-      "SmallBoxLicenseLevelRequirement": 19,
-      "BigBoxLicensePrice": 700,
-      "BigBoxLicenseLevelRequirement": 19,
+      "SmallBoxLicensePrice": 800,
+      "SmallBoxLicenseLevelRequirement": 20,
+      "BigBoxLicensePrice": 800,
+      "BigBoxLicenseLevelRequirement": 20,
       "BaseCost": 4,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -405,11 +405,11 @@
       "Material": "DeckBox_0001_c111_Jackal_Material",
       "SpriteName": "DeckBox_0001_c111_Jackal_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_DeckBox_0001_c111_Jackal_Item",
-      "SmallBoxLicensePrice": 500,
-      "SmallBoxLicenseLevelRequirement": 14,
-      "BigBoxLicensePrice": 500,
-      "BigBoxLicenseLevelRequirement": 14,
-      "BaseCost": 23,
+      "SmallBoxLicensePrice": 600,
+      "SmallBoxLicenseLevelRequirement": 15,
+      "BigBoxLicensePrice": 600,
+      "BigBoxLicenseLevelRequirement": 15,
+      "BaseCost": 24,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -469,10 +469,10 @@
       "SpriteName": "DeckBox_0002_c800_Makima_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_DeckBox_0002_c800_Makima_Item",
       "SmallBoxLicensePrice": 700,
-      "SmallBoxLicenseLevelRequirement": 18,
+      "SmallBoxLicenseLevelRequirement": 19,
       "BigBoxLicensePrice": 700,
-      "BigBoxLicenseLevelRequirement": 18,
-      "BaseCost": 25,
+      "BigBoxLicenseLevelRequirement": 19,
+      "BaseCost": 26,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -532,10 +532,10 @@
       "SpriteName": "DeckBox_0003_c132_Mary_Item",
       "ItemType": "NIKKE_REBORN_BlueWaterIsland_DeckBox_0003_c132_Mary_Item",
       "SmallBoxLicensePrice": 900,
-      "SmallBoxLicenseLevelRequirement": 22,
+      "SmallBoxLicenseLevelRequirement": 23,
       "BigBoxLicensePrice": 900,
-      "BigBoxLicenseLevelRequirement": 22,
-      "BaseCost": 28,
+      "BigBoxLicenseLevelRequirement": 23,
+      "BaseCost": 29,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -573,6 +573,573 @@
       "ColliderScale": {
         "x": 0.18,
         "y": 0.15,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Laplace Figurines",
+      "Material": "Figurine_0001_c100_Laplace_Material",
+      "SpriteName": "Figurine_0001_c100_Laplace_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0001_c100_Laplace_Item",
+      "SmallBoxLicensePrice": 1000,
+      "SmallBoxLicenseLevelRequirement": 13,
+      "BigBoxLicensePrice": 1000,
+      "BigBoxLicenseLevelRequirement": 13,
+      "BaseCost": 39,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0001_c100_Laplace_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Modernia Figurines",
+      "Material": "Figurine_0002_c260_Modernia_Material",
+      "SpriteName": "Figurine_0002_c260_Modernia_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0002_c260_Modernia_Item",
+      "SmallBoxLicensePrice": 1200,
+      "SmallBoxLicenseLevelRequirement": 15,
+      "BigBoxLicensePrice": 1200,
+      "BigBoxLicenseLevelRequirement": 15,
+      "BaseCost": 43,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0002_c260_Modernia_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Guilty Figurines",
+      "Material": "Figurine_0003_c400_Guilty_Material",
+      "SpriteName": "Figurine_0003_c400_Guilty_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0003_c400_Guilty_Item",
+      "SmallBoxLicensePrice": 1400,
+      "SmallBoxLicenseLevelRequirement": 17,
+      "BigBoxLicensePrice": 1400,
+      "BigBoxLicenseLevelRequirement": 17,
+      "BaseCost": 48,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0003_c400_Guilty_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Cocoa Figurines",
+      "Material": "Figurine_0004_c311_Cocoa_Material",
+      "SpriteName": "Figurine_0004_c311_Cocoa_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0004_c311_Cocoa_Item",
+      "SmallBoxLicensePrice": 1600,
+      "SmallBoxLicenseLevelRequirement": 19,
+      "BigBoxLicensePrice": 1600,
+      "BigBoxLicenseLevelRequirement": 19,
+      "BaseCost": 54,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0004_c311_Cocoa_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Soda Figurines",
+      "Material": "Figurine_0005_c312_Soda_Material",
+      "SpriteName": "Figurine_0005_c312_Soda_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0005_c312_Soda_Item",
+      "SmallBoxLicensePrice": 1800,
+      "SmallBoxLicenseLevelRequirement": 21,
+      "BigBoxLicensePrice": 1800,
+      "BigBoxLicenseLevelRequirement": 21,
+      "BaseCost": 61,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0005_c312_Soda_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Dorothy Figurines",
+      "Material": "Figurine_0006_c233_Dorothy_Material",
+      "SpriteName": "Figurine_0006_c233_Dorothy_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0006_c233_Dorothy_Item",
+      "SmallBoxLicensePrice": 2100,
+      "SmallBoxLicenseLevelRequirement": 23,
+      "BigBoxLicensePrice": 2100,
+      "BigBoxLicenseLevelRequirement": 23,
+      "BaseCost": 70,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0006_c233_Dorothy_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Viper: Toxic Rabbit Figurines",
+      "Material": "Figurine_0007_c112_01_Viper_Material",
+      "SpriteName": "Figurine_0007_c112_01_Viper_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0007_c112_01_Viper_Item",
+      "SmallBoxLicensePrice": 2300,
+      "SmallBoxLicenseLevelRequirement": 25,
+      "BigBoxLicensePrice": 2300,
+      "BigBoxLicenseLevelRequirement": 25,
+      "BaseCost": 79,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0007_c112_01_Viper_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Rapi: Classic Vacation Figurines",
+      "Material": "Figurine_0008_c010_03_Rapi_Material",
+      "SpriteName": "Figurine_0008_c010_03_Rapi_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0008_c010_03_Rapi_Item",
+      "SmallBoxLicensePrice": 2600,
+      "SmallBoxLicenseLevelRequirement": 27,
+      "BigBoxLicensePrice": 2600,
+      "BigBoxLicenseLevelRequirement": 27,
+      "BaseCost": 90,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0008_c010_03_Rapi_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Helm: Aquamarine Figurines",
+      "Material": "Figurine_0009_c353_Helm_Material",
+      "SpriteName": "Figurine_0009_c353_Helm_Item",
+      "ItemType": "NIKKE_REBORN_BlueWaterIsland_Figurine_0009_c353_Helm_Item",
+      "SmallBoxLicensePrice": 2800,
+      "SmallBoxLicenseLevelRequirement": 29,
+      "BigBoxLicensePrice": 2800,
+      "BigBoxLicenseLevelRequirement": 29,
+      "BaseCost": 103,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0009_c353_Helm_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
         "z": 0.1
       },
       "PriceAffectedBy": [],
@@ -6654,7 +7221,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 10,
+      "LevelRequirement": 11,
       "VideoClips": []
     },
     {
@@ -6666,7 +7233,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2500,
-      "LevelRequirement": 10,
+      "LevelRequirement": 11,
       "VideoClips": []
     },
     {
@@ -6678,7 +7245,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 10,
+      "LevelRequirement": 11,
       "VideoClips": []
     },
     {
@@ -6690,7 +7257,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2800,
-      "LevelRequirement": 11,
+      "LevelRequirement": 12,
       "VideoClips": []
     },
     {
@@ -6702,7 +7269,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 11,
+      "LevelRequirement": 12,
       "VideoClips": []
     },
     {
@@ -6714,7 +7281,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 11,
+      "LevelRequirement": 12,
       "VideoClips": []
     },
     {
@@ -6726,7 +7293,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 800,
-      "LevelRequirement": 11,
+      "LevelRequirement": 12,
       "VideoClips": []
     },
     {
@@ -6738,7 +7305,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2400,
-      "LevelRequirement": 11,
+      "LevelRequirement": 12,
       "VideoClips": []
     },
     {
@@ -6750,7 +7317,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6762,7 +7329,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6774,7 +7341,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6786,7 +7353,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6798,7 +7365,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6810,7 +7377,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 12,
+      "LevelRequirement": 13,
       "VideoClips": []
     },
     {
@@ -6822,7 +7389,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 13,
+      "LevelRequirement": 14,
       "VideoClips": []
     },
     {
@@ -6834,7 +7401,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 13,
+      "LevelRequirement": 14,
       "VideoClips": []
     },
     {
@@ -6846,7 +7413,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 13,
+      "LevelRequirement": 14,
       "VideoClips": []
     },
     {
@@ -6858,7 +7425,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 13,
+      "LevelRequirement": 14,
       "VideoClips": []
     },
     {
@@ -6870,7 +7437,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 13,
+      "LevelRequirement": 14,
       "VideoClips": []
     },
     {
@@ -6882,7 +7449,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2400,
-      "LevelRequirement": 14,
+      "LevelRequirement": 15,
       "VideoClips": []
     },
     {
@@ -6894,7 +7461,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 14,
+      "LevelRequirement": 15,
       "VideoClips": []
     },
     {
@@ -6906,7 +7473,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 14,
+      "LevelRequirement": 15,
       "VideoClips": []
     },
     {
@@ -6918,7 +7485,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1300,
-      "LevelRequirement": 14,
+      "LevelRequirement": 15,
       "VideoClips": []
     },
     {
@@ -6930,7 +7497,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 14,
+      "LevelRequirement": 15,
       "VideoClips": []
     },
     {
@@ -6942,7 +7509,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -6954,7 +7521,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2400,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -6966,7 +7533,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -6978,7 +7545,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -6990,7 +7557,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -7002,7 +7569,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 15,
+      "LevelRequirement": 16,
       "VideoClips": []
     },
     {
@@ -7014,7 +7581,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 16,
+      "LevelRequirement": 17,
       "VideoClips": []
     },
     {
@@ -7026,7 +7593,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 16,
+      "LevelRequirement": 17,
       "VideoClips": []
     },
     {
@@ -7038,7 +7605,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 16,
+      "LevelRequirement": 17,
       "VideoClips": []
     },
     {
@@ -7050,7 +7617,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 600,
-      "LevelRequirement": 16,
+      "LevelRequirement": 17,
       "VideoClips": []
     },
     {
@@ -7062,7 +7629,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 16,
+      "LevelRequirement": 17,
       "VideoClips": []
     },
     {
@@ -7074,7 +7641,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 17,
+      "LevelRequirement": 18,
       "VideoClips": []
     },
     {
@@ -7086,7 +7653,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 17,
+      "LevelRequirement": 18,
       "VideoClips": []
     },
     {
@@ -7098,7 +7665,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 17,
+      "LevelRequirement": 18,
       "VideoClips": []
     },
     {
@@ -7110,7 +7677,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 17,
+      "LevelRequirement": 18,
       "VideoClips": []
     },
     {
@@ -7122,7 +7689,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2800,
-      "LevelRequirement": 17,
+      "LevelRequirement": 18,
       "VideoClips": []
     },
     {
@@ -7134,7 +7701,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2200,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7146,7 +7713,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7158,7 +7725,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7170,7 +7737,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7182,7 +7749,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7194,7 +7761,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 18,
+      "LevelRequirement": 19,
       "VideoClips": []
     },
     {
@@ -7206,7 +7773,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2300,
-      "LevelRequirement": 19,
+      "LevelRequirement": 20,
       "VideoClips": []
     },
     {
@@ -7218,7 +7785,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 19,
+      "LevelRequirement": 20,
       "VideoClips": []
     },
     {
@@ -7230,7 +7797,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 19,
+      "LevelRequirement": 20,
       "VideoClips": []
     },
     {
@@ -7242,7 +7809,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 19,
+      "LevelRequirement": 20,
       "VideoClips": []
     },
     {
@@ -7254,7 +7821,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1200,
-      "LevelRequirement": 19,
+      "LevelRequirement": 20,
       "VideoClips": []
     },
     {
@@ -7266,7 +7833,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 20,
+      "LevelRequirement": 21,
       "VideoClips": []
     },
     {
@@ -7278,7 +7845,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 20,
+      "LevelRequirement": 21,
       "VideoClips": []
     }
   ]

@@ -149,6 +149,18 @@ addendum = [
     { id = "c330_01", Goddess = true },
 ]
 
+figurines = [
+    { id = "c810_01" }, # 2B: Metamorphic Damage
+    { id = "c033" }, # Quiry
+    { id = "c224" }, # Snow White: Innocent Days
+    { id = "c470" }, # Red Hood
+    { id = "c192" }, # Tove
+    { id = "c194" }, # Ludmilla: Winter Owner
+    { id = "c430_02" }, # Noise: Classic Diva
+    { id = "c140_02" }, # Sugar: Wild Backyard
+    { id = "c043" }, # D: Killer Wife
+]
+
 [[sleeves]]
 id = "c810"
 background = "sky-night"

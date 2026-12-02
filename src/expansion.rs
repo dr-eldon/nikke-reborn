@@ -984,9 +984,9 @@ fn deckbox(expansion: &Expansion, deckbox: &Deckbox) -> serde_json::Value {
 fn figurine(expansion: &Expansion, figurine: &Figurine) -> serde_json::Value {
     let bundle = expansion.bundle_id();
 
-    let level = level(expansion) + 3 * figurine.number;
+    let level = level(expansion) + expansion.number % 2 + 2 * figurine.number;
     let unlock_price = 100 + progression(25.0, 1.4, level);
-    let base_cost = sigmoid(30, 1_000, level);
+    let base_cost = power_curve(30, 1_000, 2.5, level);
 
     json!({
         "Name": format!("{} Figurines", figurine.model.name()),
@@ -1020,11 +1020,11 @@ fn figurine(expansion: &Expansion, figurine: &Figurine) -> serde_json::Value {
         "FollowItemPrice": "None",
         "AutoSetBoxPrice": true,
         "IsTallItem": false,
-        "InBoxOffsetY": 0,
+        "InBoxOffsetY": -0.01,
         "InBoxOffsetScale": -0.5,
         "ItemDeminsion": {
-          "x": 2,
-          "y": 4,
+          "x": 1.5,
+          "y": 6,
           "z": 1
         },
         "CollidorPosOffset": {
@@ -1095,15 +1095,23 @@ fn custom_shop() -> serde_json::Value {
     })
 }
 
+const ENDGAME: usize = 80;
+
 fn progression(base: f32, growth: f32, level: usize) -> usize {
     100 * ((base * (level as f32).powf(growth)).round() / 100.0) as usize
 }
 
-fn sigmoid(min: usize, max: usize, current: usize) -> usize {
-    min + ((max - min) as f32 / (1.0 + std::f32::consts::E.powf(-0.12 * (current as f32 - 40.0))))
+fn sigmoid(min: usize, max: usize, level: usize) -> usize {
+    min + ((max - min) as f32
+        / (1.0 + std::f32::consts::E.powf(-0.12 * (level as f32 - ENDGAME as f32 / 2.0))))
+    .round() as usize
+}
+
+fn power_curve(min: usize, max: usize, acceleration: f32, level: usize) -> usize {
+    min + ((max - min) as f32 * ((level - 1) as f32 / (ENDGAME - 1) as f32).powf(acceleration))
         .round() as usize
 }
 
 fn level(expansion: &Expansion) -> usize {
-    (10 * (expansion.number - 1)).max(1)
+    1 + (10 * (expansion.number - 1))
 }

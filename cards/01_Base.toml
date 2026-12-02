@@ -95,6 +95,18 @@ models = [
     { id = "mbg004_appearance" },
 ]
 
+figurines = [
+    { id = "c010" }, # Rapi
+    { id = "c011" }, # Neon
+    { id = "c012" }, # Anis
+    { id = "c013" }, # Marian
+    { id = "c082" }, # Liter
+    { id = "c101" }, # Drake
+    { id = "c170" }, # Privaty
+    { id = "c191" }, # Alice
+    { id = "c221" }, # Rapunzel
+]
+
 [[sleeves]]
 id = "c012"
 background = "sky-day"
@@ -149,15 +161,6 @@ animation = "main"
 time = 0.67
 focus = "full-body"
 color = "#362d4c"
-
-[[figurines]]
-id = "c082"
-
-[[figurines]]
-id = "c101"
-
-[[figurines]]
-id = "c221"
 
 [[posters]]
 name = "Syuen (Chapter 2)"

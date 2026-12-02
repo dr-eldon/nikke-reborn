@@ -134,6 +134,18 @@ addendum = [
     { id = "c101_01", Goddess = true },
 ]
 
+figurines = [
+    { id = "c100" }, # Laplace
+    { id = "c260" }, # Modernia
+    { id = "c400" }, # Guilty
+    { id = "c311" }, # Cocoa
+    { id = "c312" }, # Soda
+    { id = "c233" }, # Dorothy
+    { id = "c112_01" }, # Viper: Toxic Rabbit
+    { id = "c010_03" }, # Rapi: Classic Vacation
+    { id = "c353" }, # Helm: Aquamarine
+]
+
 [[sleeves]]
 id = "c203"
 background = "winter-amusement-park-night"

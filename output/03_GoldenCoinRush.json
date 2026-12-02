@@ -15,10 +15,10 @@
       "Material": "CardPack_Material",
       "SpriteName": "CardPack_Item",
       "BaseCost": 4,
-      "SmallBoxLicensePrice": 1450,
-      "SmallBoxLicenseLevelRequirement": 20,
-      "BigBoxLicensePrice": 2300,
-      "BigBoxLicenseLevelRequirement": 25,
+      "SmallBoxLicensePrice": 1550,
+      "SmallBoxLicenseLevelRequirement": 21,
+      "BigBoxLicensePrice": 2400,
+      "BigBoxLicenseLevelRequirement": 26,
       "SlotWeights": {
         "Slot1": {
           "Standard": 97.0,
@@ -154,10 +154,10 @@
       "SpriteName": "CardBox_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_CardBox_Item",
       "SpawnsPackType": "NIKKE_REBORN_GoldenCoinRush_CardPack_Item",
-      "SmallBoxLicensePrice": 2400,
-      "SmallBoxLicenseLevelRequirement": 23,
-      "BigBoxLicensePrice": 3800,
-      "BigBoxLicenseLevelRequirement": 28,
+      "SmallBoxLicensePrice": 2500,
+      "SmallBoxLicenseLevelRequirement": 24,
+      "BigBoxLicensePrice": 3900,
+      "BigBoxLicenseLevelRequirement": 29,
       "ItemCategory": "TCG",
       "BaseCost": 0,
       "AddItemAsAccessory": false,
@@ -216,10 +216,10 @@
       "Material": "CardSleeve_0001_c810_2B_Material",
       "SpriteName": "CardSleeve_0001_c810_2B_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_CardSleeve_0001_c810_2B_Item",
-      "SmallBoxLicensePrice": 900,
-      "SmallBoxLicenseLevelRequirement": 23,
-      "BigBoxLicensePrice": 900,
-      "BigBoxLicenseLevelRequirement": 23,
+      "SmallBoxLicensePrice": 1000,
+      "SmallBoxLicenseLevelRequirement": 24,
+      "BigBoxLicensePrice": 1000,
+      "BigBoxLicenseLevelRequirement": 24,
       "BaseCost": 5,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -279,10 +279,10 @@
       "Material": "CardSleeve_0002_c470_RedHood_Material",
       "SpriteName": "CardSleeve_0002_c470_RedHood_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_CardSleeve_0002_c470_RedHood_Item",
-      "SmallBoxLicensePrice": 1000,
-      "SmallBoxLicenseLevelRequirement": 26,
-      "BigBoxLicensePrice": 1000,
-      "BigBoxLicenseLevelRequirement": 26,
+      "SmallBoxLicensePrice": 1100,
+      "SmallBoxLicenseLevelRequirement": 27,
+      "BigBoxLicensePrice": 1100,
+      "BigBoxLicenseLevelRequirement": 27,
       "BaseCost": 6,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -343,9 +343,9 @@
       "SpriteName": "CardSleeve_0003_c382_Leona_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_CardSleeve_0003_c382_Leona_Item",
       "SmallBoxLicensePrice": 1200,
-      "SmallBoxLicenseLevelRequirement": 29,
+      "SmallBoxLicenseLevelRequirement": 30,
       "BigBoxLicensePrice": 1200,
-      "BigBoxLicenseLevelRequirement": 29,
+      "BigBoxLicenseLevelRequirement": 30,
       "BaseCost": 7,
       "ItemCategory": "Sleeve",
       "SpawnsPackType": null,
@@ -406,10 +406,10 @@
       "SpriteName": "DeckBox_0001_c233_01_Dorothy_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_DeckBox_0001_c233_01_Dorothy_Item",
       "SmallBoxLicensePrice": 1000,
-      "SmallBoxLicenseLevelRequirement": 24,
+      "SmallBoxLicenseLevelRequirement": 25,
       "BigBoxLicensePrice": 1000,
-      "BigBoxLicenseLevelRequirement": 24,
-      "BaseCost": 30,
+      "BigBoxLicenseLevelRequirement": 25,
+      "BaseCost": 31,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -468,11 +468,11 @@
       "Material": "DeckBox_0002_c225_Scarlet_Material",
       "SpriteName": "DeckBox_0002_c225_Scarlet_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_DeckBox_0002_c225_Scarlet_Item",
-      "SmallBoxLicensePrice": 1100,
-      "SmallBoxLicenseLevelRequirement": 28,
-      "BigBoxLicensePrice": 1100,
-      "BigBoxLicenseLevelRequirement": 28,
-      "BaseCost": 35,
+      "SmallBoxLicensePrice": 1200,
+      "SmallBoxLicenseLevelRequirement": 29,
+      "BigBoxLicensePrice": 1200,
+      "BigBoxLicenseLevelRequirement": 29,
+      "BaseCost": 37,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -531,11 +531,11 @@
       "Material": "DeckBox_0003_c330_Crown_Material",
       "SpriteName": "DeckBox_0003_c330_Crown_Item",
       "ItemType": "NIKKE_REBORN_GoldenCoinRush_DeckBox_0003_c330_Crown_Item",
-      "SmallBoxLicensePrice": 1300,
-      "SmallBoxLicenseLevelRequirement": 32,
-      "BigBoxLicensePrice": 1300,
-      "BigBoxLicenseLevelRequirement": 32,
-      "BaseCost": 42,
+      "SmallBoxLicensePrice": 1400,
+      "SmallBoxLicenseLevelRequirement": 33,
+      "BigBoxLicensePrice": 1400,
+      "BigBoxLicenseLevelRequirement": 33,
+      "BaseCost": 44,
       "ItemCategory": "Deckbox",
       "SpawnsPackType": null,
       "AddItemAsAccessory": true,
@@ -573,6 +573,573 @@
       "ColliderScale": {
         "x": 0.18,
         "y": 0.15,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "2B: Metamorphic Damage Figurines",
+      "Material": "Figurine_0001_c810_01_2B_Material",
+      "SpriteName": "Figurine_0001_c810_01_2B_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0001_c810_01_2B_Item",
+      "SmallBoxLicensePrice": 2200,
+      "SmallBoxLicenseLevelRequirement": 24,
+      "BigBoxLicensePrice": 2200,
+      "BigBoxLicenseLevelRequirement": 24,
+      "BaseCost": 74,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0001_c810_01_2B_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Quiry Figurines",
+      "Material": "Figurine_0002_c033_Quiry_Material",
+      "SpriteName": "Figurine_0002_c033_Quiry_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0002_c033_Quiry_Item",
+      "SmallBoxLicensePrice": 2400,
+      "SmallBoxLicenseLevelRequirement": 26,
+      "BigBoxLicensePrice": 2400,
+      "BigBoxLicenseLevelRequirement": 26,
+      "BaseCost": 85,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0002_c033_Quiry_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Snow White: Innocent Days Figurines",
+      "Material": "Figurine_0003_c224_SnowWhite_Material",
+      "SpriteName": "Figurine_0003_c224_SnowWhite_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0003_c224_SnowWhite_Item",
+      "SmallBoxLicensePrice": 2700,
+      "SmallBoxLicenseLevelRequirement": 28,
+      "BigBoxLicensePrice": 2700,
+      "BigBoxLicenseLevelRequirement": 28,
+      "BaseCost": 96,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0003_c224_SnowWhite_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Red Hood Figurines",
+      "Material": "Figurine_0004_c470_RedHood_Material",
+      "SpriteName": "Figurine_0004_c470_RedHood_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0004_c470_RedHood_Item",
+      "SmallBoxLicensePrice": 3000,
+      "SmallBoxLicenseLevelRequirement": 30,
+      "BigBoxLicensePrice": 3000,
+      "BigBoxLicenseLevelRequirement": 30,
+      "BaseCost": 109,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0004_c470_RedHood_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Tove Figurines",
+      "Material": "Figurine_0005_c192_Tove_Material",
+      "SpriteName": "Figurine_0005_c192_Tove_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0005_c192_Tove_Item",
+      "SmallBoxLicensePrice": 3300,
+      "SmallBoxLicenseLevelRequirement": 32,
+      "BigBoxLicensePrice": 3300,
+      "BigBoxLicenseLevelRequirement": 32,
+      "BaseCost": 124,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0005_c192_Tove_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Ludmilla: Winter Owner Figurines",
+      "Material": "Figurine_0006_c194_Ludmilla_Material",
+      "SpriteName": "Figurine_0006_c194_Ludmilla_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0006_c194_Ludmilla_Item",
+      "SmallBoxLicensePrice": 3500,
+      "SmallBoxLicenseLevelRequirement": 34,
+      "BigBoxLicensePrice": 3500,
+      "BigBoxLicenseLevelRequirement": 34,
+      "BaseCost": 139,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0006_c194_Ludmilla_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Noise: Classic Diva Figurines",
+      "Material": "Figurine_0007_c430_02_Noise_Material",
+      "SpriteName": "Figurine_0007_c430_02_Noise_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0007_c430_02_Noise_Item",
+      "SmallBoxLicensePrice": 3800,
+      "SmallBoxLicenseLevelRequirement": 36,
+      "BigBoxLicensePrice": 3800,
+      "BigBoxLicenseLevelRequirement": 36,
+      "BaseCost": 157,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0007_c430_02_Noise_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "Sugar: Wild Backyard Figurines",
+      "Material": "Figurine_0008_c140_02_Sugar_Material",
+      "SpriteName": "Figurine_0008_c140_02_Sugar_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0008_c140_02_Sugar_Item",
+      "SmallBoxLicensePrice": 4100,
+      "SmallBoxLicenseLevelRequirement": 38,
+      "BigBoxLicensePrice": 4100,
+      "BigBoxLicenseLevelRequirement": 38,
+      "BaseCost": 176,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0008_c140_02_Sugar_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "PriceAffectedBy": [],
+      "IsCardPack": false,
+      "IsCardBox": false,
+      "MinValue": 0,
+      "CardExpansion": "",
+      "CanHaveDuplicates": false,
+      "CanHaveGodPacks": false,
+      "GodPackPercentage": 0.0,
+      "PackGenerationStrategy": "Guaranteed",
+      "PackType": "",
+      "NormalWeights": {},
+      "GodWeights": {},
+      "SlotWeights": {}
+    },
+    {
+      "Name": "D: Killer Wife Figurines",
+      "Material": "Figurine_0009_c043_D_Material",
+      "SpriteName": "Figurine_0009_c043_D_Item",
+      "ItemType": "NIKKE_REBORN_GoldenCoinRush_Figurine_0009_c043_D_Item",
+      "SmallBoxLicensePrice": 4400,
+      "SmallBoxLicenseLevelRequirement": 40,
+      "BigBoxLicensePrice": 4400,
+      "BigBoxLicenseLevelRequirement": 40,
+      "BaseCost": 196,
+      "ItemCategory": "Figurine",
+      "SpawnsPackType": null,
+      "AddItemAsAccessory": false,
+      "AddItemAsFigurine": true,
+      "AddItemAsBoardGame": false,
+      "PhoneAppId": "NIKKE_REBORN",
+      "UsesBaseGameMesh": false,
+      "MeshToUse": "",
+      "Mesh": "Figurine_0009_c043_D_Mesh",
+      "MaterialList": [],
+      "HasSmallBox": false,
+      "HasBigBox": true,
+      "BigBoxHideTillUnlocked": false,
+      "BigBoxIgnoreDoubleImage": true,
+      "SmallBoxHideTillUnlocked": false,
+      "SmallBoxIgnoreDoubleImage": false,
+      "IsBulkBox": false,
+      "MinMarketPricePercent": 1,
+      "MaxMarketPricePercent": 1.20000005,
+      "FollowItemPrice": "None",
+      "AutoSetBoxPrice": true,
+      "IsTallItem": false,
+      "InBoxOffsetY": -0.01,
+      "InBoxOffsetScale": -0.5,
+      "ItemDeminsion": {
+        "x": 1.5,
+        "y": 6,
+        "z": 1
+      },
+      "CollidorPosOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ColliderScale": {
+        "x": 0.1,
+        "y": 0.2,
         "z": 0.1
       },
       "PriceAffectedBy": [],
@@ -6314,7 +6881,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 20,
+      "LevelRequirement": 21,
       "VideoClips": []
     },
     {
@@ -6326,7 +6893,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 20,
+      "LevelRequirement": 21,
       "VideoClips": []
     },
     {
@@ -6338,7 +6905,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2200,
-      "LevelRequirement": 20,
+      "LevelRequirement": 21,
       "VideoClips": []
     },
     {
@@ -6350,7 +6917,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2500,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6362,7 +6929,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6374,7 +6941,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6386,7 +6953,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 900,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6398,7 +6965,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6410,7 +6977,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 21,
+      "LevelRequirement": 22,
       "VideoClips": []
     },
     {
@@ -6422,7 +6989,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6434,7 +7001,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6446,7 +7013,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 600,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6458,7 +7025,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1800,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6470,7 +7037,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6482,7 +7049,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 22,
+      "LevelRequirement": 23,
       "VideoClips": []
     },
     {
@@ -6494,7 +7061,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6506,7 +7073,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1300,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6518,7 +7085,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6530,7 +7097,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6542,7 +7109,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6554,7 +7121,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 23,
+      "LevelRequirement": 24,
       "VideoClips": []
     },
     {
@@ -6566,7 +7133,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6578,7 +7145,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6590,7 +7157,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1300,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6602,7 +7169,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1300,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6614,7 +7181,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6626,7 +7193,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 24,
+      "LevelRequirement": 25,
       "VideoClips": []
     },
     {
@@ -6638,7 +7205,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6650,7 +7217,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6662,7 +7229,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6674,7 +7241,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1800,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6686,7 +7253,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6698,7 +7265,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1100,
-      "LevelRequirement": 25,
+      "LevelRequirement": 26,
       "VideoClips": []
     },
     {
@@ -6710,7 +7277,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 500,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6722,7 +7289,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6734,7 +7301,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6746,7 +7313,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1800,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6758,7 +7325,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2200,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6770,7 +7337,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1300,
-      "LevelRequirement": 26,
+      "LevelRequirement": 27,
       "VideoClips": []
     },
     {
@@ -6782,7 +7349,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1600,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6794,7 +7361,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 900,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6806,7 +7373,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2100,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6818,7 +7385,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6830,7 +7397,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 800,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6842,7 +7409,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 27,
+      "LevelRequirement": 28,
       "VideoClips": []
     },
     {
@@ -6854,7 +7421,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 900,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6866,7 +7433,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1400,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6878,7 +7445,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1500,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6890,7 +7457,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6902,7 +7469,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6914,7 +7481,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 700,
-      "LevelRequirement": 28,
+      "LevelRequirement": 29,
       "VideoClips": []
     },
     {
@@ -6926,7 +7493,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 3000,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6938,7 +7505,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 800,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6950,7 +7517,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2400,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6962,7 +7529,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1000,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6974,7 +7541,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2000,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6986,7 +7553,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1700,
-      "LevelRequirement": 29,
+      "LevelRequirement": 30,
       "VideoClips": []
     },
     {
@@ -6998,7 +7565,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 1900,
-      "LevelRequirement": 30,
+      "LevelRequirement": 31,
       "VideoClips": []
     },
     {
@@ -7010,7 +7577,7 @@
       "IsDecoObject": true,
       "AddItemToFurnitureShop": false,
       "Price": 2800,
-      "LevelRequirement": 30,
+      "LevelRequirement": 31,
       "VideoClips": []
     }
   ]
