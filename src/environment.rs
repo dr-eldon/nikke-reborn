@@ -19,3 +19,11 @@ pub fn images_dir() -> PathBuf {
 pub fn gallery_dir() -> PathBuf {
     assets_dir().join("gallery")
 }
+
+pub fn meshes_dir() -> PathBuf {
+    assets_dir().join("meshes")
+}
+
+pub fn figurines_dir() -> PathBuf {
+    assets_dir().join("figurines")
+}

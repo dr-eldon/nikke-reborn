@@ -150,6 +150,15 @@ time = 0.67
 focus = "full-body"
 color = "#362d4c"
 
+[[figurines]]
+id = "c082"
+
+[[figurines]]
+id = "c101"
+
+[[figurines]]
+id = "c221"
+
 [[posters]]
 name = "Syuen (Chapter 2)"
 file = "EventScene_Chap_02_After_02"

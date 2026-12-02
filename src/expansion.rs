@@ -10,7 +10,7 @@ use tokio::process;
 use crate::card;
 use crate::environment;
 use crate::model;
-use crate::{Card, Deckbox, Error, Model, Poster, Quality, Result, Sleeve};
+use crate::{Card, Deckbox, Error, Figurine, Model, Poster, Quality, Result, Sleeve};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Expansion {
@@ -23,6 +23,7 @@ pub struct Expansion {
     pub cards: Arc<OnceLock<Vec<Card>>>,
     pub sleeves: Arc<[Sleeve]>,
     pub deckboxes: Arc<[Deckbox]>,
+    pub figurines: Arc<[Figurine]>,
     pub posters: Arc<[Poster]>,
 }
 
@@ -67,6 +68,8 @@ impl Expansion {
             #[serde(default)]
             deckboxes: Vec<_Deckbox>,
             #[serde(default)]
+            figurines: Vec<_Figurine>,
+            #[serde(default)]
             posters: Vec<_Poster>,
         }
 
@@ -101,6 +104,11 @@ impl Expansion {
             #[serde(default)]
             offset_y: f32,
             color: Option<String>,
+        }
+
+        #[derive(Debug, Deserialize)]
+        struct _Figurine {
+            id: String,
         }
 
         #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -169,6 +177,19 @@ impl Expansion {
             })
             .collect::<Vec<_>>();
 
+        let figurines = expansion
+            .figurines
+            .into_iter()
+            .enumerate()
+            .map(|(i, figurine)| Figurine {
+                number: i + 1,
+                model: models
+                    .get(&figurine.id)
+                    .expect("deckbox model id must be valid")
+                    .clone(),
+            })
+            .collect::<Vec<_>>();
+
         let posters = expansion
             .posters
             .into_iter()
@@ -193,6 +214,7 @@ impl Expansion {
             cards: Arc::default(),
             sleeves: Arc::from(sleeves),
             deckboxes: Arc::from(deckboxes),
+            figurines: Arc::from(figurines),
             posters: Arc::from(posters),
         })
     }
@@ -430,6 +452,7 @@ impl Expansion {
             .into_iter()
             .chain(self.sleeves.iter().map(sleeve.with(self)))
             .chain(self.deckboxes.iter().map(deckbox.with(self)))
+            .chain(self.figurines.iter().map(figurine.with(self)))
             .collect::<Vec<_>>();
 
         let prefabs = self
@@ -923,6 +946,78 @@ fn deckbox(expansion: &Expansion, deckbox: &Deckbox) -> serde_json::Value {
         "ColliderScale": {
           "x": 0.18,
           "y": 0.15,
+          "z": 0.1
+        },
+        "PriceAffectedBy": [],
+        "IsCardPack": false,
+        "IsCardBox": false,
+        "MinValue": 0,
+        "CardExpansion": "",
+        "CanHaveDuplicates": false,
+        "CanHaveGodPacks": false,
+        "GodPackPercentage": 0.0,
+        "PackGenerationStrategy": "Guaranteed",
+        "PackType": "",
+        "NormalWeights": {},
+        "GodWeights": {},
+        "SlotWeights": {}
+    })
+}
+
+fn figurine(expansion: &Expansion, figurine: &Figurine) -> serde_json::Value {
+    let bundle = expansion.bundle_id();
+
+    let level = level(expansion) + 3 * figurine.number;
+    let unlock_price = 100 + progression(25.0, 1.4, level);
+    let base_cost = sigmoid(30, 1_000, level);
+
+    json!({
+        "Name": format!("{} Figurines", figurine.model.name()),
+        "Material": format!("{}_Material", figurine.file_name()),
+        "SpriteName": format!("{}_Item", figurine.file_name()),
+        "ItemType": format!("{bundle}_{}_Item", figurine.file_name()),
+        "SmallBoxLicensePrice": unlock_price,
+        "SmallBoxLicenseLevelRequirement": level,
+        "BigBoxLicensePrice": unlock_price,
+        "BigBoxLicenseLevelRequirement": level,
+        "BaseCost": base_cost,
+        "ItemCategory": "Figurine",
+        "SpawnsPackType": null,
+        "AddItemAsAccessory": false,
+        "AddItemAsFigurine": true,
+        "AddItemAsBoardGame": false,
+        "PhoneAppId": PHONE_APP_ID,
+        "UsesBaseGameMesh": false,
+        "MeshToUse": "",
+        "Mesh": format!("{}_Mesh", figurine.file_name()),
+        "MaterialList": [],
+        "HasSmallBox": false,
+        "HasBigBox": true,
+        "BigBoxHideTillUnlocked": false,
+        "BigBoxIgnoreDoubleImage": true,
+        "SmallBoxHideTillUnlocked": false,
+        "SmallBoxIgnoreDoubleImage": false,
+        "IsBulkBox": false,
+        "MinMarketPricePercent": 1,
+        "MaxMarketPricePercent": 1.20000005,
+        "FollowItemPrice": "None",
+        "AutoSetBoxPrice": true,
+        "IsTallItem": false,
+        "InBoxOffsetY": 0,
+        "InBoxOffsetScale": -0.5,
+        "ItemDeminsion": {
+          "x": 2,
+          "y": 4,
+          "z": 1
+        },
+        "CollidorPosOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "ColliderScale": {
+          "x": 0.1,
+          "y": 0.2,
           "z": 0.1
         },
         "PriceAffectedBy": [],

@@ -1,6 +1,7 @@
 #![recursion_limit = "512"]
 mod deckbox;
 mod error;
+mod figurine;
 mod poster;
 mod quality;
 mod sleeve;
@@ -16,6 +17,7 @@ pub use character::Character;
 pub use deckbox::Deckbox;
 pub use error::Error;
 pub use expansion::Expansion;
+pub use figurine::Figurine;
 pub use model::Model;
 pub use poster::Poster;
 pub use quality::Quality;

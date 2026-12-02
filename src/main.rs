@@ -53,6 +53,7 @@ pub async fn main() -> Result<()> {
     let mut boxes = Vec::new();
     let mut sleeves = Vec::new();
     let mut deckboxes = Vec::new();
+    let mut figurines = Vec::new();
     let mut posters = Vec::new();
     let mut poster_icons = Vec::new();
 
@@ -153,6 +154,10 @@ pub async fn main() -> Result<()> {
             )
         }));
 
+        for figurine in expansion.figurines.iter() {
+            figurines.push((figurine.clone(), output.clone()));
+        }
+
         for poster in expansion.posters.iter() {
             posters.push(job(
                 output
@@ -209,15 +214,21 @@ pub async fn main() -> Result<()> {
     generate("poster_icon", &poster_icons, Quality::Normal).await?;
 
     for box_ in boxes {
-        snapshot(&box_.output, "CardBox_Mesh", true, Quality::Normal).await?;
+        snapshot(
+            &box_.output,
+            environment::meshes_dir().join("CardBox_Mesh.obj"),
+            true,
+            None,
+        )
+        .await?;
     }
 
     for pack in packs {
         snapshot(
             &pack.output,
-            "CardPackStatic_Mesh_low",
+            environment::meshes_dir().join("CardPackStatic_Mesh_low.obj"),
             false,
-            Quality::Normal,
+            None,
         )
         .await?;
     }
@@ -225,9 +236,9 @@ pub async fn main() -> Result<()> {
     for sleeve in sleeves {
         snapshot(
             &sleeve.output,
-            "CardSleeve_Mesh_low",
+            environment::meshes_dir().join("CardSleeve_Mesh_low.obj"),
             false,
-            Quality::Normal,
+            None,
         )
         .await?;
     }
@@ -235,11 +246,26 @@ pub async fn main() -> Result<()> {
     for deckbox in deckboxes {
         snapshot(
             &deckbox.output,
-            "DeckBox_Mesh_low_improved",
+            environment::meshes_dir().join("DeckBox_Mesh_low_improved.obj"),
             true,
-            Quality::Normal,
+            None,
         )
         .await?;
+    }
+
+    for (figurine, output) in figurines {
+        let material = output
+            .join(format!("{}_Material", figurine.file_name()))
+            .with_extension("png");
+
+        let mesh = output
+            .join(format!("{}_Mesh", figurine.file_name()))
+            .with_extension("obj");
+
+        copy(figurine.material(), &material).await?;
+        copy(figurine.mesh(), &mesh).await?;
+
+        snapshot(material, mesh, false, Some(&figurine.camera())).await?;
     }
 
     server.kill().await?;
@@ -449,38 +475,44 @@ async fn generate(design: &str, jobs: &[Job], quality: Quality) -> Result<()> {
     Ok(())
 }
 
-async fn snapshot(material: &Path, mesh: &str, copy: bool, quality: Quality) -> Result<()> {
+async fn snapshot(
+    material: impl AsRef<Path>,
+    mesh: impl AsRef<Path>,
+    copy: bool,
+    config: Option<&Path>,
+) -> Result<()> {
+    let material = material.as_ref();
+    let mesh = mesh.as_ref();
+    let config = config.as_ref();
+
     if DRY.load(atomic::Ordering::Relaxed) {
-        println!("{}: {mesh} copy={copy}", material.display());
+        println!("{}: {} copy={copy}", material.display(), mesh.display());
         return Ok(());
     }
 
-    let mesh = PathBuf::from(format!(
-        "{}/assets/meshes/{mesh}.obj",
-        env!("CARGO_MANIFEST_DIR")
-    ));
+    let output = material
+        .with_file_name(
+            material
+                .file_name()
+                .expect("material must have a filename")
+                .to_string_lossy()
+                .replace("_Material", "_Item"),
+        )
+        .with_extension("png");
 
-    let size = ((1024.0 * quality.scale()) as u32).to_string();
+    if tokio::fs::try_exists(&output).await? {
+        return Ok(());
+    }
 
     let mut unity_viewer = tokio::process::Command::new("unity-viewer")
         .arg(&mesh)
         .arg(material)
         .arg("--config")
-        .arg(mesh.with_extension("json"))
+        .arg(config.unwrap_or(&mesh.with_extension("json").as_path()))
         .arg("--out")
-        .arg(
-            material
-                .with_file_name(
-                    material
-                        .file_name()
-                        .expect("material must have a filename")
-                        .to_string_lossy()
-                        .replace("_Material", "_Item"),
-                )
-                .with_extension("png"),
-        )
-        .args(["--width", &size])
-        .args(["--height", &size])
+        .arg(output)
+        .args(["--width", "512"])
+        .args(["--height", "512"])
         .spawn()?;
 
     unity_viewer.wait().await?;
@@ -508,9 +540,13 @@ async fn read_dir(path: impl AsRef<Path>, f: impl AsyncFn(&Path) -> Result<()>) 
 
 async fn copy(source: impl AsRef<Path>, destination: impl AsRef<Path>) -> Result<()> {
     let source = source.as_ref();
-    let destination = destination
-        .as_ref()
-        .join(source.file_name().expect("source must have a filename"));
+    let destination = destination.as_ref();
+
+    let destination = if destination.extension().is_some() {
+        destination.to_path_buf()
+    } else {
+        destination.join(source.file_name().expect("source must have a filename"))
+    };
 
     let root = env!("CARGO_MANIFEST_DIR");
 
