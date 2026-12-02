@@ -11,9 +11,7 @@ pub struct Figurine {
 
 impl Figurine {
     fn base(&self) -> PathBuf {
-        PathBuf::from(
-            environment::figurines_dir().join(format!("{}/{}", self.model.id, self.model.id)),
-        )
+        environment::figurines_dir().join(format!("{}/{}", self.model.id, self.model.id))
     }
 
     pub fn mesh(&self) -> PathBuf {

@@ -136,6 +136,19 @@ models = [
     { id = "goldencoinrush" },
 ]
 
+addendum = [
+    { id = "c260_01", Goddess = true },
+    { id = "c810_02", Goddess = true },
+    { id = "c451", Goddess = true },
+    { id = "c233_01", Goddess = true },
+    { id = "c470", Goddess = true },
+    { id = "c430_02", Goddess = true },
+    { id = "c500", Goddess = true },
+    { id = "c821_01", Goddess = true },
+    { id = "c260_02", Goddess = true },
+    { id = "c330_01", Goddess = true },
+]
+
 [[sleeves]]
 id = "c810"
 background = "sky-night"

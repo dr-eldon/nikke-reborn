@@ -129,6 +129,11 @@ models = [
     { id = "seayouagain" },
 ]
 
+addendum = [
+    { id = "c200_01", Goddess = true },
+    { id = "c101_01", Goddess = true },
+]
+
 [[sleeves]]
 id = "c203"
 background = "winter-amusement-park-night"

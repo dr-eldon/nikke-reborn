@@ -505,7 +505,7 @@ async fn snapshot(
     }
 
     let mut unity_viewer = tokio::process::Command::new("unity-viewer")
-        .arg(&mesh)
+        .arg(mesh)
         .arg(material)
         .arg("--config")
         .arg(config.unwrap_or(&mesh.with_extension("json").as_path()))

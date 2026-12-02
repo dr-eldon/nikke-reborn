@@ -6164,6 +6164,106 @@
           "ElementType": "None",
           "FoilMask": "",
           "CardBack": ""
+        },
+        {
+          "Name": "Modernia: First Affection",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0001_c260_01_Modernia_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "2B: YoRHa Uniform 1",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0005_c810_02_2B_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Tia",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0015_c451_Tia_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Dorothy: Nostalgia",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0020_c233_01_Dorothy_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Red Hood",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0021_c470_RedHood_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Noise: Classic Diva",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0031_c430_02_Noise_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Elegg",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0040_c500_Elegg_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Emilia: Clumsy Maid",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0045_c821_01_Emilia_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Modernia: Second Affection",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0054_c260_02_Modernia_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Crown: Naked King",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0060_c330_01_Crown_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
         }
       ],
       "MenuCategory": "NIKKE",

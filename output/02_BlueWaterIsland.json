@@ -6584,6 +6584,26 @@
           "ElementType": "None",
           "FoilMask": "",
           "CardBack": ""
+        },
+        {
+          "Name": "Rupee: Rabbit Deluxe",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0052_c200_01_Rupee_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
+        },
+        {
+          "Name": "Drake: Villain Racer",
+          "Rarity": "Goddess",
+          "BorderType": "FullArt",
+          "Sprite": "0063_c101_01_Drake_08_Goddess",
+          "IsFoil": true,
+          "ElementType": "None",
+          "FoilMask": "",
+          "CardBack": ""
         }
       ],
       "MenuCategory": "NIKKE",

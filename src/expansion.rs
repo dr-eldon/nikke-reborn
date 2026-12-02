@@ -20,6 +20,7 @@ pub struct Expansion {
     pub background: serde_json::Value,
     pub featured: Arc<[serde_json::Value]>,
     pub models: Arc<[_Model]>,
+    pub addendum: Arc<[_Model]>,
     pub cards: Arc<OnceLock<Vec<Card>>>,
     pub sleeves: Arc<[Sleeve]>,
     pub deckboxes: Arc<[Deckbox]>,
@@ -63,6 +64,8 @@ impl Expansion {
             background: serde_json::Value,
             featured: Vec<serde_json::Value>,
             models: Vec<_Model>,
+            #[serde(default)]
+            addendum: Vec<_Model>,
             #[serde(default)]
             sleeves: Vec<_Sleeve>,
             #[serde(default)]
@@ -211,6 +214,7 @@ impl Expansion {
             background: expansion.background,
             featured: Arc::from(expansion.featured),
             models: Arc::from(expansion.models),
+            addendum: Arc::from(expansion.addendum),
             cards: Arc::default(),
             sleeves: Arc::from(sleeves),
             deckboxes: Arc::from(deckboxes),
@@ -247,6 +251,7 @@ impl Expansion {
 
         let models = model::Model::map();
         let mut cards = Vec::new();
+        let mut addendum = Vec::new();
 
         for (i, model) in self.models.iter().enumerate() {
             let Some(metadata) = models.get(&model.id) else {
@@ -401,7 +406,17 @@ impl Expansion {
             }
 
             if variants.contains(&"sc".to_owned()) && model.goddess.is_enabled() {
-                cards.push(Card {
+                let target = if self
+                    .addendum
+                    .iter()
+                    .any(|added| added.id == model.id && added.goddess.is_enabled())
+                {
+                    &mut addendum
+                } else {
+                    &mut cards
+                };
+
+                target.push(Card {
                     number,
                     model: metadata.clone(),
                     skin: model
@@ -422,6 +437,8 @@ impl Expansion {
                 });
             }
         }
+
+        cards.append(&mut addendum);
 
         let _ = self.cards.set(cards);
 
