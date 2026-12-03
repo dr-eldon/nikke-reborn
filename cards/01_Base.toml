@@ -171,11 +171,13 @@ price = 200
 name = "Eunhwa and Emma (Chapter 4)"
 file = "EventScene_Chap_04_01"
 price = 500
+playmat = { offset = 400 }
 
 [[posters]]
 name = "Ludmilla and Alice (Chapter 7)"
 file = "EventScene_Chap_07_01"
 price = 1_000
+playmat = { offset = 300 }
 
 [[posters]]
 name = "Snow White (Chapter 7)"
@@ -191,11 +193,13 @@ price = 1_900
 name = "Exia (Chapter 9)"
 file = "EventScene_Chap_09_01"
 price = 1_000
+playmat = { offset = 100 }
 
 [[posters]]
 name = "Rapi (Chapter 10)"
 file = "EventScene_Chap_10_01"
 price = 1_000
+playmat = { offset = 250 }
 
 [[posters]]
 name = "Maiden and Guillotine (Chapter 12)"
@@ -211,6 +215,7 @@ price = 1_000
 name = "Chatterbox (Chapter 13)"
 file = "EventScene_Chap_13_03"
 price = 500
+playmat = { offset = 270 }
 
 [[posters]]
 name = "Modernia (Chapter 13)"
@@ -226,6 +231,7 @@ price = 1_000
 name = "Privaty, Admi, and Yulha (Chapter 14)"
 file = "EventScene_Chap_14_02"
 price = 2_000
+playmat = { offset = 200 }
 
 [[posters]]
 name = "Laplace, Drake, and Maxwell (Chapter 15)"

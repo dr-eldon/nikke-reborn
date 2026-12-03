@@ -226,6 +226,7 @@ price = 1_600
 name = "OuteR: Automata - II"
 file = "EventScene_ce_02_02"
 price = 1_400
+playmat = { offset = 400 }
 
 [[posters]]
 name = "OuteR: Automata - III"
@@ -261,6 +262,7 @@ price = 1_100
 name = "Red Ash - VI"
 file = "EventScene_redash_07"
 price = 1_500
+playmat = { offset = 300 }
 
 [[posters]]
 name = "Red Ash - VII"
@@ -291,6 +293,7 @@ price = 3_000
 name = "Red Ash - XII"
 file = "EventTitle_redash_t2"
 price = 1_100
+playmat = { offset = 420 }
 
 [[posters]]
 name = "NEVERLAND"
@@ -403,17 +406,18 @@ file = "EventScene_Side_01_02"
 price = 1_800
 
 [[posters]]
-name = "Last Kingdom (Chapter 30)"
+name = "Treasure (Chapter 30)"
 file = "EventScene_Chap_30_01"
 price = 2_200
 
 [[posters]]
-name = "Last Kingdom (Chapter 30) - II"
+name = "Treasure (Chapter 30) - II"
 file = "EventScene_Chap_30_02"
 price = 1_300
+playmat = { offset = 250 }
 
 [[posters]]
-name = "Last Kingdom (Chapter 30) - III"
+name = "Treasure (Chapter 30) - III"
 file = "EventScene_Chap_30_04_01"
 price = 1_600
 
@@ -476,6 +480,7 @@ price = 700
 name = "Last Kingdom - XII"
 file = "EventScene_lastkingdom_16"
 price = 3_000
+playmat = { offset = 0 }
 
 [[posters]]
 name = "D.ark Hero"
@@ -511,3 +516,4 @@ price = 1_900
 name = "Golden Coin Rush - VI"
 file = "EventScene_GoldenCoinRush_06"
 price = 2_800
+playmat = { offset = 0 }
