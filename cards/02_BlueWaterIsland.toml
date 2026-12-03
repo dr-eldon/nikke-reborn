@@ -216,11 +216,13 @@ price = 2_500
 name = "Miracle Snow - III"
 file = "EventScene_MiracleSnow_04"
 price = 1_700
+playmat = { offset = 400 }
 
 [[posters]]
 name = "Brand New Year"
 file = "EventScene_BrandNewYear_01"
 price = 2_800
+playmat = { offset = -400 }
 
 [[posters]]
 name = "D-Outsiders (Chapter 19)"
@@ -241,6 +243,7 @@ price = 800
 name = "D-Outsiders"
 file = "EventScene_Doutsiders"
 price = 2_400
+playmat = { offset = 220 }
 
 [[posters]]
 name = "Full Fool Day"
@@ -351,6 +354,7 @@ price = 1_000
 name = "Blue Water Island - III"
 file = "EventScene_BluewaterIsland_04"
 price = 1_900
+playmat = { offset = 0 }
 
 [[posters]]
 name = "Nya Nya Paradise"
@@ -406,6 +410,7 @@ price = 2_800
 name = "Sea, You, Again - III"
 file = "EventScene_SeaYouAgain_02_3"
 price = 2_200
+playmat = { offset = 0 }
 
 [[posters]]
 name = "Sea, You, Again - IV"
@@ -421,6 +426,7 @@ price = 3_000
 name = "Red Ash (Chapter 26)"
 file = "EventScene_Chap_26_01"
 price = 1_500
+playmat = { offset = -50 }
 
 [[posters]]
 name = "Red Ash (Chapter 26) - II"

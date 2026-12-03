@@ -10,7 +10,7 @@ use tokio::process;
 use crate::card;
 use crate::environment;
 use crate::model;
-use crate::{Card, Deckbox, Error, Figurine, Model, Poster, Quality, Result, Sleeve};
+use crate::{Card, Deckbox, Error, Figurine, Model, Playmat, Poster, Quality, Result, Sleeve};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Expansion {
@@ -24,6 +24,7 @@ pub struct Expansion {
     pub cards: Arc<OnceLock<Vec<Card>>>,
     pub sleeves: Arc<[Sleeve]>,
     pub deckboxes: Arc<[Deckbox]>,
+    pub playmats: Arc<[Playmat]>,
     pub figurines: Arc<[Figurine]>,
     pub posters: Arc<[Poster]>,
 }
@@ -114,11 +115,18 @@ impl Expansion {
             id: String,
         }
 
-        #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+        #[derive(Debug, Clone, PartialEq, Deserialize)]
         struct _Poster {
             file: String,
             name: String,
             price: usize,
+            #[serde(default)]
+            playmat: Option<_Playmat>,
+        }
+
+        #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+        struct _Playmat {
+            offset: f32,
         }
 
         let path = path.as_ref();
@@ -180,6 +188,21 @@ impl Expansion {
             })
             .collect::<Vec<_>>();
 
+        let playmats = expansion
+            .posters
+            .iter()
+            .filter(|poster| poster.playmat.is_some())
+            .enumerate()
+            .filter_map(|(i, poster)| {
+                Some(Playmat {
+                    number: i + 1,
+                    art: format!("{file_stem}/{}", poster.file),
+                    name: poster.name.clone(),
+                    offset: poster.playmat?.offset,
+                })
+            })
+            .collect::<Vec<_>>();
+
         let figurines = expansion
             .figurines
             .into_iter()
@@ -218,6 +241,7 @@ impl Expansion {
             cards: Arc::default(),
             sleeves: Arc::from(sleeves),
             deckboxes: Arc::from(deckboxes),
+            playmats: Arc::from(playmats),
             figurines: Arc::from(figurines),
             posters: Arc::from(posters),
         })
@@ -469,6 +493,7 @@ impl Expansion {
             .into_iter()
             .chain(self.sleeves.iter().map(sleeve.with(self)))
             .chain(self.deckboxes.iter().map(deckbox.with(self)))
+            .chain(self.playmats.iter().map(playmat.with(self)))
             .chain(self.figurines.iter().map(figurine.with(self)))
             .collect::<Vec<_>>();
 
@@ -964,6 +989,78 @@ fn deckbox(expansion: &Expansion, deckbox: &Deckbox) -> serde_json::Value {
           "x": 0.18,
           "y": 0.15,
           "z": 0.1
+        },
+        "PriceAffectedBy": [],
+        "IsCardPack": false,
+        "IsCardBox": false,
+        "MinValue": 0,
+        "CardExpansion": "",
+        "CanHaveDuplicates": false,
+        "CanHaveGodPacks": false,
+        "GodPackPercentage": 0.0,
+        "PackGenerationStrategy": "Guaranteed",
+        "PackType": "",
+        "NormalWeights": {},
+        "GodWeights": {},
+        "SlotWeights": {}
+    })
+}
+
+fn playmat(expansion: &Expansion, playmat: &Playmat) -> serde_json::Value {
+    let bundle = expansion.bundle_id();
+
+    let level = level(expansion) + expansion.number % 2 + 2 * playmat.number;
+    let unlock_price = 100 + progression(20.0, 1.2, level);
+    let base_cost = sigmoid(20, 60, level);
+
+    json!({
+        "Name": format!("{} Playmats", playmat.name),
+        "Material": format!("{}_Material", playmat.file_name()),
+        "SpriteName": format!("{}_Item", playmat.file_name()),
+        "ItemType": format!("{bundle}_{}_Item", playmat.file_name()),
+        "SmallBoxLicensePrice": unlock_price,
+        "SmallBoxLicenseLevelRequirement": level,
+        "BigBoxLicensePrice": unlock_price,
+        "BigBoxLicenseLevelRequirement": level,
+        "BaseCost": base_cost,
+        "ItemCategory": "Playmat",
+        "SpawnsPackType": null,
+        "AddItemAsAccessory": true,
+        "AddItemAsFigurine": false,
+        "AddItemAsBoardGame": false,
+        "PhoneAppId": PHONE_APP_ID,
+        "UsesBaseGameMesh": true,
+        "MeshToUse": "Playmat1",
+        "Mesh": "",
+        "MaterialList": [],
+        "HasSmallBox": false,
+        "HasBigBox": true,
+        "BigBoxHideTillUnlocked": false,
+        "BigBoxIgnoreDoubleImage": true,
+        "SmallBoxHideTillUnlocked": false,
+        "SmallBoxIgnoreDoubleImage": false,
+        "IsBulkBox": false,
+        "MinMarketPricePercent": 1,
+        "MaxMarketPricePercent": 1.20000005,
+        "FollowItemPrice": "None",
+        "AutoSetBoxPrice": true,
+        "IsTallItem": false,
+        "InBoxOffsetY": 0,
+        "InBoxOffsetScale": 0,
+        "ItemDeminsion": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "CollidorPosOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "ColliderScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
         },
         "PriceAffectedBy": [],
         "IsCardPack": false,

@@ -56,6 +56,7 @@ pub async fn main() -> Result<()> {
     let mut figurines = Vec::new();
     let mut posters = Vec::new();
     let mut poster_icons = Vec::new();
+    let mut playmats = Vec::new();
 
     let expansions = Expansion::list().await?;
 
@@ -154,6 +155,18 @@ pub async fn main() -> Result<()> {
             )
         }));
 
+        playmats.extend(expansion.playmats.iter().map(|playmat| {
+            job(
+                output
+                    .join(format!("{}_Material", playmat.file_name()))
+                    .with_extension("png"),
+                json!({
+                    "art": playmat.art,
+                    "offset": playmat.offset,
+                }),
+            )
+        }));
+
         for figurine in expansion.figurines.iter() {
             figurines.push((figurine.clone(), output.clone()));
         }
@@ -199,9 +212,10 @@ pub async fn main() -> Result<()> {
     packs.retain(|pack| !pack.is_done());
     boxes.retain(|box_| !box_.is_done());
     sleeves.retain(|sleeve| !sleeve.is_done());
+    deckboxes.retain(|deckbox| !deckbox.is_done());
+    playmats.retain(|playmat| !playmat.is_done());
     posters.retain(|poster| !poster.is_done());
     poster_icons.retain(|icon| !icon.is_done());
-    deckboxes.retain(|deckbox| !deckbox.is_done());
 
     generate("standard", &standards, quality).await?;
     generate("profile", &profiles, quality).await?;
@@ -212,6 +226,7 @@ pub async fn main() -> Result<()> {
     generate("deckbox", &deckboxes, quality).await?;
     generate("poster", &posters, quality).await?;
     generate("poster_icon", &poster_icons, Quality::Normal).await?;
+    generate("playmat", &playmats, quality).await?;
 
     for box_ in boxes {
         snapshot(
@@ -248,6 +263,16 @@ pub async fn main() -> Result<()> {
             &deckbox.output,
             environment::meshes_dir().join("DeckBox_Mesh_low_improved.obj"),
             true,
+            None,
+        )
+        .await?;
+    }
+
+    for playmat in playmats {
+        snapshot(
+            &playmat.output,
+            environment::meshes_dir().join("PlayMatFlat_Mesh.obj"),
+            false,
             None,
         )
         .await?;

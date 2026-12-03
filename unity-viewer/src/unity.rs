@@ -586,19 +586,20 @@ mod tests {
         assert_sane(&mesh, mesh.vertices.len());
     }
 
-    /// A third-party (Blender) OBJ in the standard convention: shared
-    /// vertices with per-corner UVs/normals.
+    /// The largest tracked pack mesh: a `mesh-convert`-converted OBJ in
+    /// the standard convention — shared positions, per-corner
+    /// UV/normal triples.
     #[test]
-    fn parses_bata_obj_mesh() {
-        let mesh = obj::from_file(&repo_assets("BatA_Mesh.obj")).unwrap();
+    fn parses_deckbox_obj_mesh() {
+        let mesh = obj::from_file(&repo_assets("DeckBox_Mesh.obj")).unwrap();
         println!(
-            "bat obj: name={} verts={} tris={} extent={:?}",
+            "deckbox obj: name={} verts={} tris={} extent={:?}",
             mesh.name,
             mesh.vertices.len(),
             mesh.triangle_count(),
             mesh.extent
         );
-        assert_eq!(mesh.indices.len() / 3, 6942, "bat triangle count");
+        assert_eq!(mesh.indices.len() / 3, 3788, "deckbox triangle count");
         assert_sane(&mesh, mesh.vertices.len());
     }
 }

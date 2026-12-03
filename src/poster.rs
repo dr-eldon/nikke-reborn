@@ -6,7 +6,7 @@ use serde::Serialize;
 
 use crate::environment;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Poster {
     pub number: usize,
     pub file: String,

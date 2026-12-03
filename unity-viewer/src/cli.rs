@@ -97,7 +97,7 @@ struct Options {
     rotation: f32,
     pitch: f32,
     roll: f32,
-    zoom: f32,
+    camera: Camera,
     width: u32,
     height: u32,
     out: PathBuf,
@@ -141,10 +141,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     // The camera keeps the GUI's fixed viewing pose (only the zoom
     // changes); the asset rotation is separate, so the fixed world-space
     // lights can be aimed at any face.
-    let camera = Camera {
-        zoom: opts.zoom,
-        ..Camera::default()
-    };
+    let camera = opts.camera;
     let rotation = Model {
         yaw: opts.rotation * DEG,
         pitch: opts.pitch * DEG,
@@ -398,14 +395,25 @@ fn parse(args: &[String]) -> Result<Options, String> {
     let config = config_path
         .as_ref()
         .map(|path| Config::load(path))
-        .transpose()?;
-    let angles = config.as_ref().map(|c| c.model).unwrap_or_default();
-    let default = Camera::default();
+        .transpose()?
+        .unwrap_or_default();
+
+    let angles = config.model;
     let rotation = rotation.unwrap_or(angles.yaw);
     let pitch = pitch.unwrap_or(angles.pitch);
     let roll = roll.unwrap_or(angles.roll);
-    let zoom = zoom.unwrap_or(config.map(|c| c.camera.zoom).unwrap_or(default.zoom));
-    if zoom <= 0.0 {
+
+    let mut camera = Camera {
+        zoom: config.camera.zoom,
+        pan: config.camera.pan,
+        ..Camera::default()
+    };
+
+    if let Some(zoom) = zoom {
+        camera.zoom = zoom;
+    }
+
+    if camera.zoom <= 0.0 {
         return Err("--zoom must be greater than 0".to_string());
     }
     if width == 0 || height == 0 {
@@ -426,7 +434,7 @@ fn parse(args: &[String]) -> Result<Options, String> {
         rotation,
         pitch,
         roll,
-        zoom,
+        camera,
         width,
         height,
         out,
@@ -522,7 +530,7 @@ mod tests {
         assert_eq!(o.mesh, "mesh.asset");
         assert_eq!(o.material.as_deref(), Some("texture.png"));
         assert!((o.rotation - (-30.0)).abs() < 1e-3);
-        assert!((o.zoom - 1.2).abs() < 1e-3);
+        assert!((o.camera.zoom - 1.2).abs() < 1e-3);
         assert!((o.pitch - Model::default().pitch * to_deg()).abs() < 1e-3);
         assert!((o.roll - Model::default().roll * to_deg()).abs() < 1e-3);
         assert_eq!((o.width, o.height), (DEFAULT_WIDTH, DEFAULT_HEIGHT));
@@ -546,7 +554,7 @@ mod tests {
         assert!((o.rotation - model.yaw * d).abs() < 1e-3);
         assert!((o.pitch - model.pitch * d).abs() < 1e-3);
         assert!((o.roll - model.roll * d).abs() < 1e-3);
-        assert!((o.zoom - cam.zoom).abs() < 1e-3);
+        assert!((o.camera.zoom - cam.zoom).abs() < 1e-3);
     }
 
     #[test]
@@ -554,7 +562,7 @@ mod tests {
         let o = parse3("m t --rotation=10 --zoom=2 --pitch=5 --width=800 --height=600 --out=x.png")
             .unwrap();
         assert!((o.rotation - 10.0).abs() < 1e-3);
-        assert!((o.zoom - 2.0).abs() < 1e-3);
+        assert!((o.camera.zoom - 2.0).abs() < 1e-3);
         assert!((o.pitch - 5.0).abs() < 1e-3);
         assert_eq!((o.width, o.height), (800, 600));
         assert_eq!(o.out, PathBuf::from("x.png"));
@@ -577,12 +585,12 @@ mod tests {
         assert!((o.rotation - 30.0).abs() < 1e-3);
         assert!((o.pitch - 10.0).abs() < 1e-3);
         assert!((o.roll - (-5.0)).abs() < 1e-3);
-        assert!((o.zoom - 1.5).abs() < 1e-3);
+        assert!((o.camera.zoom - 1.5).abs() < 1e-3);
         // Explicit flags win over the file; unspecified values still come
         // from the file.
         let o = parse3(&format!("m t --config {path} --rotation 90 --zoom 2")).unwrap();
         assert!((o.rotation - 90.0).abs() < 1e-3);
-        assert!((o.zoom - 2.0).abs() < 1e-3);
+        assert!((o.camera.zoom - 2.0).abs() < 1e-3);
         assert!((o.pitch - 10.0).abs() < 1e-3);
         std::fs::remove_file(&path).ok();
     }

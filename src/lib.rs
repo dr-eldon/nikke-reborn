@@ -2,6 +2,7 @@
 mod deckbox;
 mod error;
 mod figurine;
+mod playmat;
 mod poster;
 mod quality;
 mod sleeve;
@@ -19,6 +20,7 @@ pub use error::Error;
 pub use expansion::Expansion;
 pub use figurine::Figurine;
 pub use model::Model;
+pub use playmat::Playmat;
 pub use poster::Poster;
 pub use quality::Quality;
 pub use sleeve::Sleeve;
