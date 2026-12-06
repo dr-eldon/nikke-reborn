@@ -564,7 +564,6 @@ price = 1_600
 name = "Old Tales - XLII"
 file = "EventScene_oldtales_17_1"
 price = 1_400
-playmat = { offset = 370 }
 
 [[posters]]
 name = "Old Tales - XLIII"
@@ -575,6 +574,7 @@ price = 1_800
 name = "Old Tales - XLIV"
 file = "EventScene_oldtales_17_3"
 price = 1_500
+playmat = { offset = 370 }
 
 [[posters]]
 name = "Old Tales - XLV"
