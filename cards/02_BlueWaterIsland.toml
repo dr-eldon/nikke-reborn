@@ -225,22 +225,26 @@ price = 2_800
 playmat = { offset = -400 }
 
 [[posters]]
-name = "D-Outsiders (Chapter 19)"
+name = "D-Outsiders"
+internal = "D-Outsiders (Chapter 19)"
 file = "EventScene_Chap_19_01"
 price = 1_000
 
 [[posters]]
-name = "D-Outsiders (Chapter 20)"
+name = "D-Outsiders - II"
+internal = "D-Outsiders (Chapter 20)"
 file = "EventScene_Chap_20_02_01"
 price = 1_400
 
 [[posters]]
-name = "D-Outsiders (Chapter 20) - II"
+name = "D-Outsiders - III"
+internal = "D-Outsiders (Chapter 20) - II"
 file = "EventScene_Chap_20_03"
 price = 800
 
 [[posters]]
-name = "D-Outsiders"
+name = "D-Outsiders - IV"
+internal = "D-Outsiders"
 file = "EventScene_Doutsiders"
 price = 2_400
 playmat = { offset = 220 }
@@ -251,87 +255,104 @@ file = "EventScene_FullFoolDay_01"
 price = 3_000
 
 [[posters]]
-name = "Over Zone (Chapter 21)"
+name = "Over Zone"
+internal = "Over Zone (Chapter 21)"
 file = "EventScene_Chap_21_07"
 price = 1_200
 
 [[posters]]
-name = "Over Zone (Chapter 22)"
+name = "Over Zone - II"
+internal = "Over Zone (Chapter 22)"
 file = "EventScene_Chap_22_02"
 price = 1_100
 
 [[posters]]
-name = "Over Zone (Chapter 22) - II"
+name = "Over Zone - III"
+internal = "Over Zone (Chapter 22) - II"
 file = "EventScene_Chap_22_05"
 price = 1_200
 
 [[posters]]
-name = "Over Zone (Chapter 22) - III"
+name = "Over Zone - IV"
+internal = "Over Zone (Chapter 22) - III"
 file = "EventScene_Chap_22_06"
 price = 2_000
 
 [[posters]]
-name = "Over Zone"
+name = "Over Zone - V"
+internal = "Over Zone"
 file = "EventScene_OverZone_02"
 price = 700
 
 [[posters]]
-name = "Over Zone - II"
+name = "Over Zone - VI"
+internal = "Over Zone - II"
 file = "EventScene_OverZone_03"
 price = 3_000
 
 [[posters]]
-name = "Over Zone - III"
+name = "Over Zone - VII"
+internal = "Over Zone - III"
 file = "EventScene_OverZone_03_2"
 price = 2_000
 
 [[posters]]
-name = "Over Zone - IV"
+name = "Over Zone - VIII"
+internal = "Over Zone - IV"
 file = "EventScene_OverZone_04"
 price = 1_500
 
 [[posters]]
-name = "Over Zone - V"
+name = "Over Zone - IX"
+internal = "Over Zone - V"
 file = "EventScene_OverZone_04_1"
 price = 1_000
 
 [[posters]]
-name = "Over Zone - VI"
+name = "Over Zone - X"
+internal = "Over Zone - VI"
 file = "EventScene_OverZone_05"
 price = 1_200
 
 [[posters]]
-name = "Over Zone - VII"
+name = "Over Zone - XI"
+internal = "Over Zone - VII"
 file = "EventScene_OverZone_06"
 price = 2_400
 
 [[posters]]
-name = "Over Zone - VIII"
+name = "Over Zone - XII"
+internal = "Over Zone - VIII"
 file = "EventScene_OverZone_07"
 price = 2_000
 
 [[posters]]
-name = "Over Zone - IX"
+name = "Over Zone - XIII"
+internal = "Over Zone - IX"
 file = "EventScene_OverZone_08_2"
 price = 1_500
 
 [[posters]]
-name = "Over Zone - X"
+name = "Over Zone - XIV"
+internal = "Over Zone - X"
 file = "EventScene_OverZone_09"
 price = 1_300
 
 [[posters]]
-name = "Over Zone - XI"
+name = "Over Zone - XV"
+internal = "Over Zone - XI"
 file = "EventScene_OverZone_09_1"
 price = 1_900
 
 [[posters]]
-name = "Over Zone - XII"
+name = "Over Zone - XVI"
+internal = "Over Zone - XII"
 file = "EventScene_OverZone_09_2"
 price = 1_700
 
 [[posters]]
-name = "Over Zone - XIII"
+name = "Over Zone - XVII"
+internal = "Over Zone - XIII"
 file = "EventScene_OverZone_10"
 price = 2_400
 
@@ -362,37 +383,44 @@ file = "EventTitle_NyaNyaParadise_01"
 price = 3_000
 
 [[posters]]
-name = "Golden Ship (Chapter 23)"
+name = "Golden Ship"
+internal = "Golden Ship (Chapter 23)"
 file = "EventScene_Chap_23_01"
 price = 500
 
 [[posters]]
-name = "Golden Ship (Chapter 23) - II"
+name = "Golden Ship - II"
+internal = "Golden Ship (Chapter 23) - II"
 file = "EventScene_Chap_23_02"
 price = 1_700
 
 [[posters]]
-name = "Golden Ship (Chapter 24)"
+name = "Golden Ship - III"
+internal = "Golden Ship (Chapter 24)"
 file = "EventScene_Chap_24_01"
 price = 600
 
 [[posters]]
-name = "Golden Ship (Chapter 24) - II"
+name = "Golden Ship - IV"
+internal = "Golden Ship (Chapter 24) - II"
 file = "EventScene_Chap_24_05"
 price = 700
 
 [[posters]]
-name = "Golden Ship (Chapter 24) - III"
+name = "Golden Ship - V"
+internal = "Golden Ship (Chapter 24) - III"
 file = "EventScene_Chap_24_07"
 price = 1_200
 
 [[posters]]
-name = "Golden Ship (Chapter 24) - IV"
+name = "Golden Ship - VI"
+internal = "Golden Ship (Chapter 24) - IV"
 file = "EventScene_Chap_24_08"
 price = 1_400
 
 [[posters]]
-name = "Golden Ship (Chapter 24) - V"
+name = "Golden Ship - VII"
+internal = "Golden Ship (Chapter 24) - V"
 file = "EventScene_Chap_24_09"
 price = 700
 
@@ -423,28 +451,33 @@ file = "EventTitle_SeaYouAgain_02"
 price = 3_000
 
 [[posters]]
-name = "Red Ash (Chapter 26)"
+name = "Red Ash"
+internal = "Red Ash (Chapter 26)"
 file = "EventScene_Chap_26_01"
 price = 1_500
 playmat = { offset = -50 }
 
 [[posters]]
-name = "Red Ash (Chapter 26) - II"
+name = "Red Ash - II"
+internal = "Red Ash (Chapter 26) - II"
 file = "EventScene_Chap_26_03"
 price = 500
 
 [[posters]]
-name = "Red Ash (Chapter 26) - III"
+name = "Red Ash - III"
+internal = "Red Ash (Chapter 26) - III"
 file = "EventScene_Chap_26_04"
 price = 1_600
 
 [[posters]]
-name = "Red Ash (Chapter 26) - IV"
+name = "Red Ash - IV"
+internal = "Red Ash (Chapter 26) - IV"
 file = "EventScene_Chap_26_05"
 price = 2_300
 
 [[posters]]
-name = "Red Ash (Chapter 26) - V"
+name = "Red Ash - V"
+internal = "Red Ash (Chapter 26) - V"
 file = "EventScene_Chap_26_After_01"
 price = 1_600
 

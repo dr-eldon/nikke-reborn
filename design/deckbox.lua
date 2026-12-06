@@ -18,6 +18,8 @@ local sides = mask:detect("#00FF00")
 local left = sides()
 local right = sides()
 
+local top = mask:detect("#FFFF00")()
+
 return {
 	arguments = {
 		"id",
@@ -111,6 +113,35 @@ return {
 		-- 	offset_y = -5,
 		-- 	color = "#222222",
 		-- }
+		-- Cinderella
+		-- args = {
+		-- 	id = "c511",
+		-- 	variant = "sc",
+		-- 	animation = "main",
+		-- 	time = 3.1,
+		-- 	focus = "full-body",
+		-- 	zoom = 1.15,
+		-- 	offset_x = -80,
+		-- }
+		-- Quency
+		-- args = {
+		-- 	id = "c403",
+		-- 	variant = "sc",
+		-- 	animation = "main",
+		-- 	time = 2.8,
+		-- 	focus = "full-body",
+		-- 	zoom = 1.0,
+		-- }
+		-- Rei
+		-- args = {
+		-- 	id = "c831",
+		-- 	variant = "sc",
+		-- 	animation = "main",
+		-- 	time = 2.3,
+		-- 	focus = "full-body",
+		-- 	zoom = 1.1,
+		-- 	color = "#222222",
+		-- }
 
 		local render = stream("nikke-viewer", {
 			width = front.width,
@@ -147,6 +178,7 @@ return {
 		end
 
 		tint.c = tint.c * 1.3
+		tint.a = 1.0
 
 		if tint.l < 1.0 then
 			tint.l = tint.l * 0.9
@@ -163,6 +195,13 @@ return {
 
 		material:blend(render, { at = front })
 
+		local fade = gradient(0):stop(0.0, tint:with_alpha(0)):stop(1.0, tint)
+
+		material:fill(
+			rectangle({ x = front.x, y = front.y, size = { front.width, 10 } }),
+			fade
+		)
+
 		local shadow_h = gradient(90)
 			:stop(0.0, color("#000000"):with_alpha(0.4))
 			:stop(0.1, color("#000000"):with_alpha(0))
@@ -175,30 +214,64 @@ return {
 			:stop(0.95, color("#000000"):with_alpha(0))
 			:stop(1.0, color("#000000"):with_alpha(0.3))
 
+		local cover = stream("nikke-viewer", {
+			width = left.width,
+			height = left.height,
+			color_space = "srgb",
+			alpha = "premultiplied",
+			args = {
+				"--stdout",
+				"--variant",
+				"cover",
+				"--skin",
+				args.skin or "-",
+				"--time",
+				0,
+				"--full-body",
+				args.id,
+			},
+		})()
+
+		local monochrome = tint:clone()
+		monochrome.c = math.min(monochrome.c, 0.1)
+
+		cover:monochrome(monochrome)
+		material:blend(cover, { at = left })
+
 		material:fill(left, shadow_h)
 		material:fill(left, shadow_v)
 
-		logo.glowing(material, {
-			width = left.width * 0.6,
-			flat = true,
-			position = function(width, height)
-				return {
-					left.x + (left.width - width) / 2,
-					left.y + (left.height - height) / 2,
-				}
-			end,
-		})
+		local aim = stream("nikke-viewer", {
+			width = right.width,
+			height = right.height,
+			color_space = "srgb",
+			alpha = "premultiplied",
+			args = {
+				"--stdout",
+				"--variant",
+				"aim",
+				"--skin",
+				args.skin or "-",
+				"--time",
+				0,
+				"--full-body",
+				args.id,
+			},
+		})()
+
+		aim:monochrome(monochrome)
+		material:blend(aim, { at = right })
 
 		material:fill(right, shadow_h)
 		material:fill(right, shadow_v)
 
 		logo.glowing(material, {
-			width = right.width * 0.6,
+			width = top.width * 0.6,
 			flat = true,
 			position = function(width, height)
 				return {
-					right.x + (right.width - width) / 2,
-					right.y + (right.height - height) / 2,
+					top.x + (top.width - width) / 2,
+					top.y + (top.height - height) / 2,
 				}
 			end,
 		})

@@ -1,0 +1,1064 @@
+description = "Unbreakable Sphere expansion. Content after Golden Coin Rush until Unbreakable Sphere (~April 24, 2025)."
+background = "deep-water-clean"
+logo = { id = "UnbreakableSphere", scale = 1.3 }
+featured = [
+    { id = "c513", animation = "action", time = 3.7 },
+    { id = "c511", animation = "smile", zoom = 1.1 },
+    { id = "c514", animation = "action", time = 3, zoom = 1.1 },
+]
+models = [
+    # NIKKEs in release order
+    { id = "c551" },
+    { id = "c181_02" },
+    { id = "c112_02" },
+    { id = "c284" },
+    { id = "c350_02" },
+    { id = "c351_01" },
+    { id = "c400_01" },
+    { id = "c283" },
+    { id = "c391" },
+    { id = "c451_01" },
+    { id = "c560" },
+    { id = "c450_01" },
+    { id = "c321_01" },
+    { id = "c390" },
+    { id = "c830" },
+    { id = "c830_01" },
+    { id = "c830_02" },
+    { id = "c830_03" },
+    { id = "c833" },
+    { id = "c831" },
+    { id = "c831_01" },
+    { id = "c831_02" },
+    { id = "c382_01" },
+    { id = "c832" },
+    { id = "c832_01" },
+    { id = "c832_02" },
+    { id = "c272" },
+    { id = "c470_01" },
+    { id = "c032_01" },
+    { id = "c192_01" },
+    { id = "c403" },
+    { id = "c580" },
+    { id = "c240" },
+    { id = "c225_01" },
+    { id = "c226" },
+    { id = "c231_01" },
+    { id = "c511" },
+    { id = "c562" },
+    { id = "c043_01" },
+    { id = "c510" },
+    { id = "c511_01" },
+    { id = "c514" },
+    { id = "c411" },
+    { id = "c431_01" },
+    { id = "c091_01" },
+    { id = "c183" },
+    { id = "c182" },
+    { id = "c391_01" },
+    { id = "c450_02" },
+    { id = "c016" },
+    { id = "c390_01" },
+    { id = "c290" },
+    { id = "c354" },
+    { id = "c401_01" },
+    { id = "c501_01" },
+    { id = "c355" },
+    { id = "c352_02" },
+    { id = "c440" },
+    { id = "c835" },
+    { id = "c835_02" },
+    { id = "c832_03" },
+    { id = "c832_04" },
+    { id = "c834" },
+    { id = "c834_01" },
+    { id = "c834_02" },
+    { id = "c835_01" },
+    { id = "c381_01" },
+    { id = "c412" },
+    { id = "c310_01" },
+    { id = "c520" },
+    { id = "c451_02" },
+    { id = "c521" },
+    { id = "c513" },
+    { id = "c513_01" },
+    { id = "c514_01" },
+    { id = "c561" },
+    { id = "c590" },
+    # the side characters in release order
+    { id = "c983" },
+    { id = "c985" },
+    { id = "c979" },
+    { id = "c980" },
+    { id = "c981" },
+    { id = "c982" },
+    { id = "c989" },
+    { id = "c988" },
+    { id = "c990" },
+    { id = "c991" },
+    { id = "c992" },
+    { id = "c994" },
+    { id = "c9032" },
+    { id = "c973" },
+    { id = "c902_01" },
+    { id = "c993" },
+    { id = "c996" },
+    # the favorites in release order
+    { id = "favorite_c112", animation = "expression_merged" },
+    { id = "favorite_c032", animation = "expression_merged" },
+    { id = "favorite_c101", animation = "expression_merged" },
+    { id = "favorite_c141", animation = "expression_merged" },
+    { id = "favorite_c352", animation = "expression_0" },
+    # the event CGs close the set
+    { id = "claymore" },
+    { id = "aegisthediver" },
+    { id = "beautyfullshot" },
+    { id = "juveniledays" },
+    { id = "colorless" },
+    { id = "evangelion" },
+    { id = "jinxplayer" },
+    { id = "phantomthief" },
+    { id = "lifeagain" },
+    { id = "oldtales" },
+    { id = "secretgarden" },
+    { id = "icedragonsaga" },
+    { id = "footstepwalkrun" },
+    { id = "wisdomspring" },
+    { id = "romanticvalentine" },
+    { id = "secondquest1" },
+    { id = "secondquest2" },
+    { id = "forrest" },
+    { id = "newflavor" },
+    { id = "story0401_3" },
+    { id = "trueflavor" },
+    { id = "unbreakablesphere" },
+]
+
+[[sleeves]]
+id = "beautyfullshot"
+background = "sky-sunset"
+variant = "sc"
+animation = "idle"
+focus = "full-body"
+time = 0.0
+portrait = "idle"
+zoom = 1.2
+offset_x = -40
+
+[[sleeves]]
+id = "c830"
+background = "sky-day"
+variant = "sc"
+animation = "idle"
+focus = "full-body"
+time = 0.0
+portrait = "go"
+
+[[sleeves]]
+id = "c513"
+background = "deep-water-clean"
+variant = "sc"
+animation = "idle"
+focus = "full-body"
+time = 0.0
+portrait = "delight"
+
+[[deckboxes]]
+id = "c831"
+variant = "sc"
+animation = "main"
+time = 2.3
+focus = "full-body"
+zoom = 1.1
+color = "#222222"
+
+[[deckboxes]]
+id = "c403"
+variant = "sc"
+animation = "main"
+time = 2.8
+focus = "full-body"
+zoom = 1.0
+
+[[deckboxes]]
+id = "c511"
+variant = "sc"
+animation = "main"
+time = 3.1
+focus = "full-body"
+zoom = 1.15
+offset_x = -80
+
+[[posters]]
+name = "Beauty Full Shot"
+file = "EventScene_BeautyFullShot_01"
+price = 2_300
+
+[[posters]]
+name = "Beauty Full Shot - II"
+file = "EventScene_BeautyFullShot_02"
+price = 1_300
+
+[[posters]]
+name = "Beauty Full Shot - III"
+file = "EventScene_BeautyFullShot_03"
+price = 2_100
+
+[[posters]]
+name = "Beauty Full Shot - IV"
+file = "EventScene_BeautyFullShot_04"
+price = 1_900
+
+[[posters]]
+name = "Beauty Full Shot - V"
+file = "EventScene_BeautyFullShot_06"
+price = 1_400
+
+[[posters]]
+name = "Beauty Full Shot - VI"
+file = "beautyfullshot_opening_bg_after_exilegae"
+price = 1_200
+
+[[posters]]
+name = "Juvenile Days"
+internal = "Juvenile Days (Chapter 31)"
+file = "EventScene_Chap_31_01_01"
+price = 800
+
+[[posters]]
+name = "Juvenile Days - II"
+internal = "Juvenile Days (Chapter 31) - II"
+file = "EventScene_Chap_31_01_03"
+price = 1_600
+
+[[posters]]
+name = "Juvenile Days - III"
+internal = "Juvenile Days (Chapter 31) - III"
+file = "EventScene_Chap_31_01_04"
+price = 1_300
+
+[[posters]]
+name = "Juvenile Days - IV"
+internal = "Juvenile Days (Chapter 32)"
+file = "EventScene_Chap_32_03"
+price = 1_100
+
+[[posters]]
+name = "Juvenile Days - V"
+internal = "Juvenile Days (Chapter 32) - II"
+file = "EventScene_Chap_32_04"
+price = 1_600
+
+[[posters]]
+name = "Juvenile Days - VI"
+internal = "Juvenile Days (Chapter 32) - III"
+file = "EventScene_Chap_32_05_01"
+price = 2_500
+
+[[posters]]
+name = "Juvenile Days - VII"
+internal = "Juvenile Days (Chapter 32) - IV"
+file = "EventScene_Chap_32_05_02"
+price = 1_900
+
+[[posters]]
+name = "Juvenile Days - VIII"
+internal = "Juvenile Days (Chapter 32) - V"
+file = "EventScene_Chap_32_06_02"
+price = 1_300
+
+[[posters]]
+name = "Juvenile Days - IX"
+internal = "Juvenile Days (Chapter 32) - VI"
+file = "EventScene_Chap_32_06_03"
+price = 700
+
+[[posters]]
+name = "Juvenile Days - X"
+internal = "Juvenile Days (Chapter 32) - VII"
+file = "EventScene_Chap_32_07"
+price = 1_500
+
+[[posters]]
+name = "Juvenile Days - XI"
+file = "juveniledays_list_bg_hard"
+price = 2_100
+
+[[posters]]
+name = "Juvenile Days - XII"
+file = "juveniledays_list_bg_nor"
+price = 1_000
+
+[[posters]]
+name = "Colorless"
+file = "colorless_bg_list_hard"
+price = 1_400
+
+[[posters]]
+name = "You Can (Not) Evade"
+file = "EventScene_ce004_02"
+price = 1_400
+
+[[posters]]
+name = "You Can (Not) Evade - II"
+file = "EventScene_ce004_03"
+price = 1_300
+
+[[posters]]
+name = "You Can (Not) Evade - III"
+file = "EventScene_ce004_04"
+price = 1_700
+
+[[posters]]
+name = "You Can (Not) Evade - IV"
+file = "EventScene_ce004_06"
+price = 1_100
+
+[[posters]]
+name = "You Can (Not) Evade - V"
+file = "EventScene_ce004_07"
+price = 1_600
+
+[[posters]]
+name = "You Can (Not) Evade - VI"
+file = "ce004_part03_bg_01"
+price = 2_500
+
+[[posters]]
+name = "Wordless"
+file = "EventScene_Side_02_01_1"
+price = 1_300
+
+[[posters]]
+name = "Wordless - II"
+file = "EventScene_Side_02_02"
+price = 2_200
+
+[[posters]]
+name = "Old Tales"
+internal = "Old Tales (Chapter 33)"
+file = "EventScene_Chap_33_01_01"
+price = 1_800
+
+[[posters]]
+name = "Old Tales - II"
+internal = "Old Tales (Chapter 33) - II"
+file = "EventScene_Chap_33_01_02"
+price = 1_200
+
+[[posters]]
+name = "Old Tales - III"
+internal = "Old Tales (Chapter 33) - III"
+file = "EventScene_Chap_33_02"
+price = 2_100
+playmat = { offset = 100 }
+
+[[posters]]
+name = "Old Tales - IV"
+internal = "Old Tales (Chapter 33) - IV"
+file = "EventScene_Chap_33_03"
+price = 2_300
+
+[[posters]]
+name = "Old Tales - V"
+internal = "Old Tales (Chapter 34)"
+file = "EventScene_Chap_34_01"
+price = 1_300
+
+[[posters]]
+name = "Old Tales - VI"
+internal = "Old Tales (Chapter 34) - II"
+file = "EventScene_Chap_34_02"
+price = 2_000
+
+[[posters]]
+name = "Old Tales - VII"
+internal = "Old Tales (Chapter 34) - III"
+file = "EventScene_Chap_34_03_01"
+price = 2_100
+
+[[posters]]
+name = "Old Tales - VIII"
+internal = "Old Tales (Chapter 34) - IV"
+file = "EventScene_Chap_34_03_02"
+price = 1_000
+
+[[posters]]
+name = "Old Tales - IX"
+internal = "Old Tales (Chapter 34) - V"
+file = "EventScene_Chap_34_04_01"
+price = 1_900
+
+[[posters]]
+name = "Old Tales - X"
+internal = "Old Tales (Chapter 34) - VI"
+file = "EventScene_Chap_34_04_02"
+price = 2_100
+
+[[posters]]
+name = "Old Tales - XI"
+internal = "Old Tales (Chapter 34) - VII"
+file = "EventScene_Chap_34_05_01"
+price = 2_500
+
+[[posters]]
+name = "Old Tales - XII"
+internal = "Old Tales (Chapter 34) - VIII"
+file = "EventScene_Chap_34_05_03"
+price = 2_000
+
+[[posters]]
+name = "Old Tales - XIII"
+internal = "Old Tales (Chapter 34) - IX"
+file = "EventScene_Chap_34_05_04"
+price = 1_400
+
+[[posters]]
+name = "Old Tales - XIV"
+internal = "Old Tales (Chapter 34) - X"
+file = "EventScene_Chap_34_07"
+price = 1_600
+
+[[posters]]
+name = "Old Tales - XV"
+internal = "Old Tales (Chapter 34) - XI"
+file = "EventScene_Chap_34_08_01"
+price = 1_300
+
+[[posters]]
+name = "Old Tales - XVI"
+internal = "Old Tales (Chapter 34) - XII"
+file = "EventScene_Chap_34_08_02"
+price = 1_000
+
+[[posters]]
+name = "Old Tales - XVII"
+internal = "Old Tales (Chapter 34) - XIII"
+file = "EventScene_Chap_34_09"
+price = 2_300
+
+[[posters]]
+name = "Old Tales - XVIII"
+internal = "Old Tales (Chapter 34) - XIV"
+file = "EventScene_Chap_34_10_01"
+price = 1_700
+
+[[posters]]
+name = "Old Tales - XIX"
+internal = "Old Tales (Chapter 34) - XV"
+file = "EventScene_Chap_34_10_02"
+price = 2_600
+
+[[posters]]
+name = "Old Tales - XX"
+internal = "Old Tales (Chapter 34) - XVI"
+file = "EventScene_Chap_34_11"
+price = 1_900
+
+[[posters]]
+name = "Old Tales - XXI"
+file = "EventScene_oldtales_01_1"
+price = 1_400
+
+[[posters]]
+name = "Old Tales - XXII"
+file = "EventScene_oldtales_01_2"
+price = 1_800
+
+[[posters]]
+name = "Old Tales - XXIII"
+file = "EventScene_oldtales_02_1"
+price = 2_800
+
+[[posters]]
+name = "Old Tales - XXIV"
+file = "EventScene_oldtales_04"
+price = 2_100
+
+[[posters]]
+name = "Old Tales - XXV"
+file = "EventScene_oldtales_05"
+price = 2_200
+
+[[posters]]
+name = "Old Tales - XXVI"
+file = "EventScene_oldtales_06_1"
+price = 1_800
+
+[[posters]]
+name = "Old Tales - XXVII"
+file = "EventScene_oldtales_06_4"
+price = 2_700
+
+[[posters]]
+name = "Old Tales - XXVIII"
+file = "EventScene_oldtales_08_1"
+price = 2_500
+
+[[posters]]
+name = "Old Tales - XXIX"
+file = "EventScene_oldtales_08_2"
+price = 1_300
+
+[[posters]]
+name = "Old Tales - XXX"
+file = "EventScene_oldtales_08_5"
+price = 2_300
+
+[[posters]]
+name = "Old Tales - XXXI"
+file = "EventScene_oldtales_08_6"
+price = 2_000
+
+[[posters]]
+name = "Old Tales - XXXII"
+file = "EventScene_oldtales_09"
+price = 2_300
+
+[[posters]]
+name = "Old Tales - XXXIII"
+file = "EventScene_oldtales_10"
+price = 1_900
+
+[[posters]]
+name = "Old Tales - XXXIV"
+file = "EventScene_oldtales_11_2"
+price = 1_100
+
+[[posters]]
+name = "Old Tales - XXXV"
+file = "EventScene_oldtales_11_4"
+price = 2_400
+
+[[posters]]
+name = "Old Tales - XXXVI"
+file = "EventScene_oldtales_12_1"
+price = 1_800
+
+[[posters]]
+name = "Old Tales - XXXVII"
+file = "EventScene_oldtales_13_1"
+price = 2_600
+
+[[posters]]
+name = "Old Tales - XXXVIII"
+file = "EventScene_oldtales_13_2"
+price = 800
+
+[[posters]]
+name = "Old Tales - XXXIX"
+file = "EventScene_oldtales_13_3"
+price = 1_500
+
+[[posters]]
+name = "Old Tales - XL"
+file = "EventScene_oldtales_15"
+price = 1_700
+
+[[posters]]
+name = "Old Tales - XLI"
+file = "EventScene_oldtales_16"
+price = 1_600
+
+[[posters]]
+name = "Old Tales - XLII"
+file = "EventScene_oldtales_17_1"
+price = 1_400
+playmat = { offset = 370 }
+
+[[posters]]
+name = "Old Tales - XLIII"
+file = "EventScene_oldtales_17_2"
+price = 1_800
+
+[[posters]]
+name = "Old Tales - XLIV"
+file = "EventScene_oldtales_17_3"
+price = 1_500
+
+[[posters]]
+name = "Old Tales - XLV"
+file = "EventScene_oldtales_18_1"
+price = 2_000
+
+[[posters]]
+name = "Old Tales - XLVI"
+file = "EventScene_oldtales_18_2"
+price = 1_500
+
+[[posters]]
+name = "Old Tales - XLVII"
+file = "EventScene_oldtales_18_3"
+price = 2_200
+
+[[posters]]
+name = "Old Tales - XLVIII"
+file = "EventScene_oldtales_18_4"
+price = 1_200
+
+[[posters]]
+name = "Old Tales - XLIX"
+file = "EventScene_oldtales_18_5"
+price = 1_500
+
+[[posters]]
+name = "Old Tales - L"
+file = "EventScene_oldtales_19_1"
+price = 2_000
+
+[[posters]]
+name = "Old Tales - LI"
+file = "EventScene_oldtales_19_2"
+price = 2_200
+
+[[posters]]
+name = "Old Tales - LII"
+file = "EventScene_oldtales_20"
+price = 1_100
+
+[[posters]]
+name = "Old Tales - LIII"
+file = "EventScene_oldtales_21"
+price = 1_300
+
+[[posters]]
+name = "Ice Dragon Saga"
+file = "EventScene_icedragonsaga_01"
+price = 1_500
+
+[[posters]]
+name = "Ice Dragon Saga - II"
+file = "EventScene_icedragonsaga_02_1"
+price = 1_400
+
+[[posters]]
+name = "Ice Dragon Saga - III"
+file = "EventScene_icedragonsaga_02_2"
+price = 1_700
+
+[[posters]]
+name = "Ice Dragon Saga - IV"
+file = "EventScene_icedragonsaga_03"
+price = 1_800
+
+[[posters]]
+name = "Ice Dragon Saga - V"
+file = "EventScene_icedragonsaga_04"
+price = 600
+
+[[posters]]
+name = "Ice Dragon Saga - VI"
+file = "EventScene_icedragonsaga_05_1"
+price = 2_400
+
+[[posters]]
+name = "Ice Dragon Saga - VII"
+file = "EventScene_icedragonsaga_05_2"
+price = 700
+
+[[posters]]
+name = "Ice Dragon Saga - VIII"
+file = "EventScene_icedragonsaga_05_3"
+price = 2_300
+
+[[posters]]
+name = "Ice Dragon Saga - IX"
+file = "EventScene_icedragonsaga_06"
+price = 2_300
+
+[[posters]]
+name = "Ice Dragon Saga - X"
+file = "EventScene_icedragonsaga_07"
+price = 2_200
+
+[[posters]]
+name = "Ice Dragon Saga - XI"
+file = "EventScene_icedragonsaga_08_1"
+price = 2_200
+
+[[posters]]
+name = "Ice Dragon Saga - XII"
+file = "EventScene_icedragonsaga_08_2"
+price = 2_000
+
+[[posters]]
+name = "Ice Dragon Saga - XIII"
+file = "EventScene_icedragonsaga_09_2"
+price = 1_900
+
+[[posters]]
+name = "Ice Dragon Saga - XIV"
+file = "EventScene_icedragonsaga_10_1"
+price = 1_700
+
+[[posters]]
+name = "Ice Dragon Saga - XV"
+file = "EventScene_icedragonsaga_10_2"
+price = 1_500
+
+[[posters]]
+name = "Ice Dragon Saga - XVI"
+file = "EventScene_icedragonsaga_10_3"
+price = 2_000
+
+[[posters]]
+name = "Ice Dragon Saga - XVII"
+file = "EventScene_icedragonsaga_11"
+price = 1_400
+
+[[posters]]
+name = "Ice Dragon Saga - XVIII"
+file = "EventTitle_icedragonsaga_01"
+price = 2_400
+
+[[posters]]
+name = "Ice Dragon Saga - XIX"
+file = "EventTitle_icedragonsaga_03"
+price = 1_900
+
+[[posters]]
+name = "Footstep, Walk, Run"
+file = "EventScene_footstepwalkrun_01"
+price = 1_900
+
+[[posters]]
+name = "Footstep, Walk, Run - II"
+file = "EventScene_footstepwalkrun_02_2"
+price = 2_600
+
+[[posters]]
+name = "Footstep, Walk, Run - III"
+file = "EventScene_footstepwalkrun_02_4"
+price = 2_100
+
+[[posters]]
+name = "Footstep, Walk, Run - IV"
+file = "EventScene_footstepwalkrun_02_5"
+price = 1_800
+
+[[posters]]
+name = "Footstep, Walk, Run - V"
+file = "EventScene_footstepwalkrun_03"
+price = 2_600
+
+[[posters]]
+name = "Footstep, Walk, Run - VI"
+file = "EventScene_footstepwalkrun_04_1"
+price = 2_100
+
+[[posters]]
+name = "Footstep, Walk, Run - VII"
+file = "EventScene_footstepwalkrun_04_2"
+price = 2_400
+
+[[posters]]
+name = "Footstep, Walk, Run - VIII"
+file = "EventScene_footstepwalkrun_04_3"
+price = 2_400
+
+[[posters]]
+name = "Footstep, Walk, Run - IX"
+file = "EventScene_footstepwalkrun_04_4"
+price = 1_600
+
+[[posters]]
+name = "Footstep, Walk, Run - X"
+file = "EventScene_footstepwalkrun_05"
+price = 1_500
+
+[[posters]]
+name = "Footstep, Walk, Run - XI"
+file = "EventScene_footstepwalkrun_06_1"
+price = 2_500
+
+[[posters]]
+name = "Footstep, Walk, Run - XII"
+file = "EventScene_footstepwalkrun_06_2"
+price = 1_200
+
+[[posters]]
+name = "Footstep, Walk, Run - XIII"
+file = "footstepwalkrun_part2_bg_list_hard"
+price = 2_300
+playmat = { offset = 0 }
+
+[[posters]]
+name = "Second Quest"
+internal = "Second Quest (Chapter 35)"
+file = "EventScene_Chap_35_01"
+price = 1_400
+
+[[posters]]
+name = "Second Quest - II"
+internal = "Second Quest (Chapter 35) - II"
+file = "EventScene_Chap_35_02"
+price = 1_300
+
+[[posters]]
+name = "Second Quest - III"
+internal = "Second Quest (Chapter 35) - III"
+file = "EventScene_Chap_35_03_01"
+price = 2_500
+
+[[posters]]
+name = "Second Quest - IV"
+internal = "Second Quest (Chapter 35) - IV"
+file = "EventScene_Chap_35_03_02"
+price = 1_300
+
+[[posters]]
+name = "Second Quest - V"
+internal = "Second Quest (Chapter 35) - V"
+file = "EventScene_Chap_35_04"
+price = 2_200
+
+[[posters]]
+name = "Second Quest - VI"
+internal = "Second Quest (Chapter 35) - VI"
+file = "EventScene_Chap_35_05_04"
+price = 1_100
+
+[[posters]]
+name = "Second Quest - VII"
+internal = "Second Quest (Chapter 36)"
+file = "EventScene_Chap_36_01"
+price = 2_100
+
+[[posters]]
+name = "Second Quest - VIII"
+internal = "Second Quest (Chapter 36) - II"
+file = "EventScene_Chap_36_02"
+price = 2_000
+
+[[posters]]
+name = "Second Quest - IX"
+internal = "Second Quest (Chapter 36) - III"
+file = "EventScene_Chap_36_03_02"
+price = 1_700
+
+[[posters]]
+name = "Second Quest - X"
+internal = "Second Quest (Chapter 36) - IV"
+file = "EventScene_Chap_36_03_03"
+price = 2_700
+
+[[posters]]
+name = "Second Quest - XI"
+internal = "Second Quest (Chapter 36) - V"
+file = "EventScene_Chap_36_03_04"
+price = 2_100
+
+[[posters]]
+name = "Second Quest - XII"
+internal = "Second Quest (Chapter 36) - VI"
+file = "EventScene_Chap_36_04"
+price = 1_900
+
+[[posters]]
+name = "Second Quest - XIII"
+file = "EventScene_ce005_01_2"
+price = 700
+
+[[posters]]
+name = "Second Quest - XIV"
+file = "EventScene_ce005_02_1"
+price = 2_100
+
+[[posters]]
+name = "Second Quest - XV"
+file = "EventScene_ce005_03"
+price = 1_300
+playmat = { offset = 150 }
+
+[[posters]]
+name = "Second Quest - XVI"
+file = "EventScene_ce005_04_1"
+price = 2_100
+
+[[posters]]
+name = "Second Quest - XVII"
+file = "EventScene_ce005_04_2"
+price = 1_400
+
+[[posters]]
+name = "Second Quest - XVIII"
+file = "EventScene_ce005_06_1"
+price = 2_300
+
+[[posters]]
+name = "For Rest"
+file = "EventTitle_forrest_01"
+price = 2_700
+
+[[posters]]
+name = "New Flavor"
+file = "newflavor_list_normal_bg"
+price = 1_300
+
+[[posters]]
+name = "Fool Burst Day"
+file = "EventScene_foolburstday_01"
+price = 1_000
+
+[[posters]]
+name = "Mudfish"
+file = "EventScene_Side_03_01_2"
+price = 1_900
+
+[[posters]]
+name = "Mudfish - II"
+file = "EventScene_Side_03_01_3"
+price = 1_600
+
+[[posters]]
+name = "Mudfish - III"
+file = "EventScene_Side_03_02_4"
+price = 2_300
+
+[[posters]]
+name = "Mudfish - IV"
+file = "EventScene_Side_03_03_1"
+price = 2_100
+
+[[posters]]
+name = "Mudfish - V"
+file = "EventScene_Side_03_03_3"
+price = 2_100
+
+[[posters]]
+name = "Mudfish - VI"
+file = "EventScene_Side_03_04_1"
+price = 2_300
+
+[[posters]]
+name = "Unbreakable Sphere"
+internal = "Unbreakable Sphere (Chapter 37)"
+file = "EventScene_Chap_37_01"
+price = 1_300
+
+[[posters]]
+name = "Unbreakable Sphere - II"
+internal = "Unbreakable Sphere (Chapter 37) - II"
+file = "EventScene_Chap_37_02"
+price = 2_300
+
+[[posters]]
+name = "Unbreakable Sphere - III"
+internal = "Unbreakable Sphere (Chapter 38)"
+file = "EventScene_Chap_38_01"
+price = 1_800
+
+[[posters]]
+name = "Unbreakable Sphere - IV"
+internal = "Unbreakable Sphere (Chapter 38) - II"
+file = "EventScene_Chap_38_02_1"
+price = 800
+
+[[posters]]
+name = "Unbreakable Sphere - V"
+internal = "Unbreakable Sphere (Chapter 38) - III"
+file = "EventScene_Chap_38_02_3"
+price = 2_100
+
+[[posters]]
+name = "Unbreakable Sphere - VI"
+internal = "Unbreakable Sphere (Chapter 38) - IV"
+file = "EventScene_Chap_38_03"
+price = 2_900
+
+[[posters]]
+name = "Unbreakable Sphere - VII"
+file = "EventScene_unbreakablesphere_02_3"
+price = 1_400
+
+[[posters]]
+name = "Unbreakable Sphere - VIII"
+file = "EventScene_unbreakablesphere_03_1"
+price = 1_500
+
+[[posters]]
+name = "Unbreakable Sphere - IX"
+file = "EventScene_unbreakablesphere_04"
+price = 2_200
+
+[[posters]]
+name = "Unbreakable Sphere - X"
+file = "EventScene_unbreakablesphere_05"
+price = 1_500
+playmat = { offset = 100 }
+
+[[posters]]
+name = "Unbreakable Sphere - XI"
+file = "EventScene_unbreakablesphere_06"
+price = 2_100
+
+[[posters]]
+name = "Unbreakable Sphere - XII"
+file = "EventScene_unbreakablesphere_07_1"
+price = 1_400
+
+[[posters]]
+name = "Unbreakable Sphere - XIII"
+file = "EventScene_unbreakablesphere_07_3"
+price = 2_300
+
+[[posters]]
+name = "Unbreakable Sphere - XIV"
+file = "EventScene_unbreakablesphere_08_1"
+price = 2_000
+
+[[posters]]
+name = "Unbreakable Sphere - XV"
+file = "EventScene_unbreakablesphere_08_2"
+price = 2_400
+
+[[posters]]
+name = "Unbreakable Sphere - XVI"
+file = "EventScene_unbreakablesphere_09"
+price = 1_200
+
+[[posters]]
+name = "Unbreakable Sphere - XVII"
+file = "EventScene_unbreakablesphere_10_1"
+price = 2_100
+
+[[posters]]
+name = "Unbreakable Sphere - XVIII"
+file = "EventScene_unbreakablesphere_11_1"
+price = 1_100
+
+[[posters]]
+name = "Unbreakable Sphere - XIX"
+file = "EventScene_unbreakablesphere_11_2"
+price = 1_900
+
+[[posters]]
+name = "Unbreakable Sphere - XX"
+file = "EventScene_unbreakablesphere_11_3"
+price = 2_200
+
+[[posters]]
+name = "Unbreakable Sphere - XXI"
+file = "EventScene_unbreakablesphere_11_4"
+price = 2_800
+
+[[posters]]
+name = "Unbreakable Sphere - XXII"
+file = "EventScene_unbreakablesphere_11_6"
+price = 1_300
+
+[[posters]]
+name = "Unbreakable Sphere - XXIII"
+file = "EventScene_unbreakablesphere_12"
+price = 1_900
+
+[[posters]]
+name = "Unbreakable Sphere - XXIV"
+file = "unbreakablesphere_list_part2_hard_list_top"
+price = 1_900
+
+[[posters]]
+name = "Unbreakable Sphere - XXV"
+file = "unbreakablesphere_list_part2_nor_bg_01"
+price = 2_300
+playmat = { offset = 80 }

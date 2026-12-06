@@ -15,25 +15,17 @@ return {
 	arguments = { "background", "characters", "logo" },
 	render = function(args)
 		-- args.background =
-		-- 	{ id = "coin-rush-game-zone", front = { align_y = "center" } }
+		-- 	{ id = "deep-water-clean", front = { align_y = "center" } }
 		-- args.characters = {
-		-- 	-- { id = "c010", animation = "action", time = 1.247 },
-		-- 	-- { id = "c011" },
-		-- 	-- { id = "c013", animation = "action", time = 2 },
-		-- 	-- { id = "c353", animation = "action", time = 3 },
-		-- 	-- { id = "c142_01", animation = "action", time = 1.34 },
-		-- 	-- { id = "c014", animation = "action", time = 4.1 },
-		-- 	{ id = "c195" },
-		-- 	{ id = "c314", animation = "action", time = 1, zoom = 1.1 },
-		-- 	{
-		-- 		id = "c242_01",
-		-- 		animation = "action",
-		-- 		time = 0.7,
-		-- 		x = 40,
-		-- 		zoom = 1.1,
-		-- 	},
+		-- 	{ id = "c513", animation = "action", time = 3.7 },
+		-- 	{ id = "c511", animation = "smile", zoom = 1.1 },
+		-- 	{ id = "c514", animation = "action", time = 3, zoom = 1.1 },
 		-- }
-		-- args.logo = "GoldenCoinRush"
+		-- args.logo = { id = "UnbreakableSphere", scale = 1.3 }
+
+		if args.logo ~= nil and type(args.logo) ~= "table" then
+			args.logo = { id = args.logo, scale = 1.0 }
+		end
 
 		local background = image(
 			"../assets/images/backgrounds/"
@@ -45,7 +37,7 @@ return {
 
 		local logo
 		if args.logo ~= nil then
-			logo = image("../assets/images/logos/" .. args.logo .. ".png")
+			logo = image("../assets/images/logos/" .. args.logo.id .. ".png")
 			logo:convert("srgb")
 		end
 
@@ -75,7 +67,7 @@ return {
 			})
 		else
 			local logo = logo:clone()
-			logo:resize({ width = side.width * 0.8 })
+			logo:resize({ width = side.width * 0.8 * args.logo.scale })
 			material:blend(logo, {
 				at = rectangle({
 					x = side.x + (side.width - logo.width) / 2,
@@ -150,11 +142,15 @@ return {
 
 		if logo ~= nil then
 			local logo = logo:clone()
-			logo:resize({ width = 0.4 * front.width })
+			logo:resize({ width = 0.4 * front.width * args.logo.scale })
 			material:blend(logo, {
 				at = rectangle({
 					x = front.x + (front.width - logo.width) / 2,
-					y = front.y + front.height - logo.height - front.width / 30,
+					y = front.y
+						+ front.height
+						- logo.height
+						- front.width / 30
+						+ logo.height / 3 * (args.logo.scale - 1.0),
 					size = logo.size,
 				}),
 			})
@@ -189,7 +185,7 @@ return {
 				end,
 			})
 		else
-			logo:resize({ width = top.width * 0.7 })
+			logo:resize({ width = top.width * 0.7 * args.logo.scale })
 			material:blend(logo, {
 				at = rectangle({
 					x = top.x + (top.width - logo.width) / 2,

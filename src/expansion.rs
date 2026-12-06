@@ -16,7 +16,7 @@ use crate::{Card, Deckbox, Error, Figurine, Model, Playmat, Poster, Quality, Res
 pub struct Expansion {
     pub id: String,
     pub number: usize,
-    pub logo: Option<String>,
+    pub logo: Option<serde_json::Value>,
     pub background: serde_json::Value,
     pub featured: Arc<[serde_json::Value]>,
     pub models: Arc<[_Model]>,
@@ -61,7 +61,7 @@ impl Expansion {
     pub async fn load(path: impl AsRef<Path>) -> Result<Self> {
         #[derive(Debug, Deserialize)]
         struct _Expansion {
-            logo: Option<String>,
+            logo: Option<serde_json::Value>,
             background: serde_json::Value,
             featured: Vec<serde_json::Value>,
             models: Vec<_Model>,
@@ -119,6 +119,8 @@ impl Expansion {
         struct _Poster {
             file: String,
             name: String,
+            #[serde(default)]
+            internal: Option<String>,
             price: usize,
             #[serde(default)]
             playmat: Option<_Playmat>,
@@ -225,6 +227,7 @@ impl Expansion {
                     i + 1,
                     format!("{file_stem}/{}", poster.file),
                     poster.name,
+                    poster.internal,
                     poster.price,
                 )?)
             })

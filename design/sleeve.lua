@@ -35,14 +35,16 @@ return {
 		"zoom",
 	},
 	render = function(args)
-		-- args.id = "c382"
-		-- args.title = "Leona"
-		-- args.background = "kitchen"
+		-- args.title = "Little Mermaid"
+		-- args.id = "c513"
+		-- args.background = "deep-water-clean"
 		-- args.variant = "sc"
-		-- args.animation = "main"
+		-- args.animation = "idle"
 		-- args.focus = "full-body"
-		-- args.time = 2.8
-		-- args.portrait = "chu2"
+		-- args.time = 0.0
+		-- args.portrait = "delight"
+		-- args.zoom = 1.0
+		-- args.offset_x = 0
 
 		local inset = math.floor(label.width / 20)
 

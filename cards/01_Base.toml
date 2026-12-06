@@ -163,82 +163,97 @@ focus = "full-body"
 color = "#362d4c"
 
 [[posters]]
-name = "Syuen (Chapter 2)"
+name = "Syuen"
+internal = "Syuen (Chapter 2)"
 file = "EventScene_Chap_02_After_02"
 price = 200
 
 [[posters]]
-name = "Eunhwa and Emma (Chapter 4)"
+name = "Eunhwa and Emma"
+internal = "Eunhwa and Emma (Chapter 4)"
 file = "EventScene_Chap_04_01"
 price = 500
 playmat = { offset = 400 }
 
 [[posters]]
-name = "Ludmilla and Alice (Chapter 7)"
+name = "Ludmilla and Alice"
+internal = "Ludmilla and Alice (Chapter 7)"
 file = "EventScene_Chap_07_01"
 price = 1_000
 playmat = { offset = 300 }
 
 [[posters]]
-name = "Snow White (Chapter 7)"
+name = "Snow White"
+internal = "Snow White (Chapter 7)"
 file = "EventScene_Chap_07_03"
 price = 500
 
 [[posters]]
-name = "Neon and Anis (Chapter 8)"
+name = "Neon and Anis"
+internal = "Neon and Anis (Chapter 8)"
 file = "EventScene_Chap_08_01"
 price = 1_900
 
 [[posters]]
-name = "Exia (Chapter 9)"
+name = "Exia"
+internal = "Exia (Chapter 9)"
 file = "EventScene_Chap_09_01"
 price = 1_000
 playmat = { offset = 100 }
 
 [[posters]]
-name = "Rapi (Chapter 10)"
+name = "Rapi"
+internal = "Rapi (Chapter 10)"
 file = "EventScene_Chap_10_01"
 price = 1_000
 playmat = { offset = 250 }
 
 [[posters]]
-name = "Maiden and Guillotine (Chapter 12)"
+name = "Maiden and Guillotine"
+internal = "Maiden and Guillotine (Chapter 12)"
 file = "EventScene_Chap_12_02"
 price = 1_000
 
 [[posters]]
-name = "Brid, Soline, and Diesel (Chapter 13)"
+name = "Brid, Soline, and Diesel"
+internal = "Brid, Soline, and Diesel (Chapter 13)"
 file = "EventScene_Chap_13_01"
 price = 1_000
 
 [[posters]]
-name = "Chatterbox (Chapter 13)"
+name = "Chatterbox"
+internal = "Chatterbox (Chapter 13)"
 file = "EventScene_Chap_13_03"
 price = 500
 playmat = { offset = 270 }
 
 [[posters]]
-name = "Modernia (Chapter 13)"
+name = "Modernia"
+internal = "Modernia (Chapter 13)"
 file = "EventScene_Chap_13_04"
 price = 1_000
 
 [[posters]]
-name = "Anis (Chapter 13)"
+name = "Anis"
+internal = "Anis (Chapter 13)"
 file = "EventScene_Chap_13_05"
 price = 1_000
 
 [[posters]]
-name = "Privaty, Admi, and Yulha (Chapter 14)"
+name = "Privaty, Admi, and Yulha"
+internal = "Privaty, Admi, and Yulha (Chapter 14)"
 file = "EventScene_Chap_14_02"
 price = 2_000
 playmat = { offset = 200 }
 
 [[posters]]
-name = "Laplace, Drake, and Maxwell (Chapter 15)"
+name = "Laplace, Drake, and Maxwell"
+internal = "Laplace, Drake, and Maxwell (Chapter 15)"
 file = "EventScene_Main_15_After_01"
 price = 1_000
 
 [[posters]]
-name = "Crow, Viper, and Jackal (Chapter 16)"
+name = "Crow, Viper, and Jackal"
+internal = "Crow, Viper, and Jackal (Chapter 16)"
 file = "EventScene_Main_16_01"
 price = 2_000

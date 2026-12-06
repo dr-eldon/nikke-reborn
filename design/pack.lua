@@ -50,8 +50,13 @@ return {
 		)
 
 		local logo
+
+		if args.logo ~= nil and type(args.logo) ~= "table" then
+			args.logo = { id = args.logo, scale = 1.0 }
+		end
+
 		if args.logo ~= nil then
-			logo = image("../assets/images/logos/" .. args.logo .. ".png")
+			logo = image("../assets/images/logos/" .. args.logo.id .. ".png")
 			logo:convert("srgb")
 		end
 
@@ -129,14 +134,15 @@ return {
 			})
 
 			if logo ~= nil then
-				logo:resize({ width = right.width * 0.7 })
+				logo:resize({ width = right.width * 0.7 * args.logo.scale })
 				material:blend(logo, {
 					at = rectangle({
 						x = right.x + (right.width - logo.width) / 2,
 						y = right.y
 							+ right.height
 							- logo.height
-							- padding / 1.5,
+							- padding / 1.5
+							+ logo.height / 3 * (args.logo.scale - 1.0),
 						size = logo.size,
 					}),
 					color_space = "srgb",

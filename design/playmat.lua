@@ -23,12 +23,7 @@ return {
 		base:blend(mask)
 
 		local art = image("../assets/gallery/" .. args.art .. ".png")
-
-		if art.width <= art.height then
-			art:resize({ width = art_region.width })
-		else
-			art:resize({ height = art_region.height })
-		end
+		art:resize({ width = art_region.width })
 
 		local cropped =
 			blank({ width = art_region.width, height = art_region.height })

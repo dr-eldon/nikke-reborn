@@ -198,6 +198,11 @@
   "chapters": []
  },
  {
+  "name": "Second Affection",
+  "date": "2024-04-11",
+  "chapters": []
+ },
+ {
   "name": "Last Kingdom",
   "date": "2024-04-25",
   "chapters": [
@@ -264,6 +269,11 @@
   "chapters": []
  },
  {
+  "name": "Wordless",
+  "date": "2024-10-17",
+  "chapters": []
+ },
+ {
   "name": "Old Tales (event)",
   "date": "2024-10-31",
   "chapters": [
@@ -325,6 +335,11 @@
   "chapters": []
  },
  {
+  "name": "Mudfish",
+  "date": "2025-04-10",
+  "chapters": []
+ },
+ {
   "name": "True Flavor",
   "date": "2025-04-10",
   "chapters": []
@@ -381,6 +396,16 @@
   "chapters": []
  },
  {
+  "name": "Eden Spear",
+  "date": "2025-10-16",
+  "chapters": []
+ },
+ {
+  "name": "Go! Ninja Thief!",
+  "date": "2025-10-16",
+  "chapters": []
+ },
+ {
   "name": "Yes, My Commander",
   "date": "2025-10-16",
   "chapters": []
@@ -425,6 +450,21 @@
    43,
    44
   ]
+ },
+ {
+  "name": "2x2 Love",
+  "date": "2026-03-19",
+  "chapters": []
+ },
+ {
+  "name": "Good World",
+  "date": "2026-04-09",
+  "chapters": []
+ },
+ {
+  "name": "Pretty Star",
+  "date": "2026-04-09",
+  "chapters": []
  },
  {
   "name": "Star Anis",
@@ -475,6 +515,11 @@
  {
   "name": "Coin Rush Showdown",
   "date": "2026-09-17",
+  "chapters": []
+ },
+ {
+  "name": "Gingerbread House",
+  "date": "2026-10-08",
   "chapters": []
  },
  {

@@ -22,7 +22,7 @@ function module.render(output, args)
 	copyright:move_to({ x = args.x, y = args.y - copyright.height })
 
 	if invert == nil then
-		invert = output:dominant_in(copyright.bounds):to_oklch().l > 0.5
+		invert = output:dominant_in(copyright.bounds):to_oklch().l > 0.7
 	end
 
 	if invert then

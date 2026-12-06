@@ -2,7 +2,7 @@
 
 *Status: settled · drafted 2025-10-21 · re-based on the wiki's event archive 2026-11-05 · re-cut 2026-11-28 — the banner-history packs 2–10 are replaced by event-named sets cut at event start dates; the former *Old Tales* and *Memories Teller* are merged into *Unbreakable Sphere* (2025-04-24) and the remainder split at *Terminus Ticket* (2025-12-04) and *MARIA-n* (2026-10-29); set 2 extends through *Sea You Again* on theme, the *Golden Coin Rush* bunny add-ons ride in set 3; every other model of a set's window rides in as extras; **Base** is unchanged and built*
 
-**Base** is built and unchanged — its roster is `cards/Base.toml`. Everything below the launch day is re-planned below from the dated model dump.
+**Base** is built and unchanged — its roster is `cards/01_Base.toml`. Everything below the launch day is re-planned below from the dated model dump.
 
 ## How a set is cut
 
@@ -21,7 +21,7 @@
 | 1 | **Base** | 2022-11-04 (launch) | 67¹ | 21 | 87 | Rapi, Neon, Marian (featured) |
 | 2 | **Blue Water Island** | 2023-08-03 | 73² | 45 | 117 | Mary: Bay Goddess, the pirate crew |
 | 3 | **Golden Coin Rush** | 2024-05-30 | 66³ | 55 | 121 | the full bunny wave (Mary Medical Rabbit, Soda: Twinkling Bunny, Folkwang, Alice) |
-| 4 | **Unbreakable Sphere** | 2025-04-24 | 77⁴ | 48 | 125 | Little Mermaid; the fairy-tale wave |
+| 4 | **Unbreakable Sphere** | 2025-04-24 | 77⁴ | 44 | 121 | Little Mermaid; the fairy-tale wave |
 | 5 | **Terminus Ticket** | 2025-12-04 | 70⁵ | 46 | 116 | the full EVE/Raven wave |
 | 6 | **MARIA-n** | 2026-10-29 | 71⁶ | 62 | 133 | Rapunzel: Sanctuary |
 | — | *pending tail* | after 2026-10-29 | 1 | 0 | 1 | Scarlet: Goddeath |
@@ -29,18 +29,18 @@
 ¹ 67 NIKKE entries at launch (the 63 launch NIKKEs plus the 4 launch sub-flavors), `Rapi_old` (c010_01) curated out — the roster carries 66; 21 extras; the 20 curated-out launch models (the 6 launch bosses, `Rapi_old`, 11 Faceless, 2 filtered story scenes) print in no set — `mbg004_appearance` (Boss: Modernia Intro) is the single boss model that prints, in Base.
 ² 72 NIKKE in the window (2022-11-04, 2023-08-03] plus *Helm: Aquamarine* (c353, 2023-08-10) as a single-model summer add-on; Mast_old (c350_old) is in the band but curated out — the roster carries 72 NIKKE.
 ³ the window's 65 minus *Helm: Aquamarine* (c353, which rides to set 2) plus the rest of the event's bunny wave — *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06), dated after the 2024-05-30 cut-off.
-⁴ merges the former *Old Tales* and *Memories Teller* windows, cut at *Unbreakable Sphere* (2025-04-24) rather than *Memories Teller* (2025-06-12); − *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06) — the *Golden Coin Rush* bunny add-ons, dated in-window but riding in set 3 — so the window's 79 NIKKE entries print as 77; the window's waves (the fairy-tale kit, Little Mermaid) land whole inside, no add-ons.
+⁴ merges the former *Old Tales* and *Memories Teller* windows, cut at *Unbreakable Sphere* (2025-04-24) rather than *Memories Teller* (2025-06-12); − *Folkwang Moist Rabbit* (c242_01, 2024-06-01) and *Alice: Wonderland Bunny* (c195, 2024-06-06) — the *Golden Coin Rush* bunny add-ons, dated in-window but riding in set 3 — so the window's 79 NIKKE entries print as 77; the window's waves (the fairy-tale kit, Little Mermaid) land whole inside, no add-ons; the three Smol Pirate chibis (smol_anchor_pirate, smol_mast_pirate, smol_sin_pirate) and *Pirate Cafe* (piratecafe) — all 2025-01-30 — date in-window but print in no set.
 ⁵ the window's 70 NIKKE; the 2025-06-19 EVE/Raven wave (c850_01, c850_03, c851, c851_01, c851_02) and the *Memories Teller* marquee (Scarlet Racer's High, c222_01, 2025-06-12) land whole in-window; the four Faceless NPCs (c947, c948, c951, c952) date in-window but print in no set.
 ⁶ the window's 71 NIKKE; the 12-model `ce009` Persona/Kuroko's kit and the Guilty/Sin twins land whole in-window — *MARIA-n* (2026-10-29)'s event art is not in the dated dump (see Data notes), the cut-off holds on the event archive.
 
-The five event sets + tail carry 613 models; the 20 post-launch models curated out (8 bosses, 4 Faceless, 2 `*_old`, 3 story Ghosts, 3 Smol chibis) print in no set; with Base's 87 cards and the 20 launch models curated out of Base, that is the 740-model catalog.
+The five event sets + tail carry 609 models; the 24 post-launch models curated out (8 bosses, 4 Faceless, 2 `*_old`, 3 story Ghosts, 6 Smol chibis, 1 event model) print in no set; with Base's 87 cards and the 20 launch models curated out of Base, that is the 740-model catalog.
 
 ## Rosters
 
-Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), then the non-CG extras in release order, the event CGs (event art, story scenes, and the event models — the Favorites among them) closing the set — the Base precedent.
+Roster order for `cards/<NN>_<set>.toml`: NIKKEs in release order (date, then id), then the non-CG extras in release order, the event CGs (event art, story scenes, and the event models — the Favorites among them) closing the set — the Base precedent.
 
 ### 1 · Base — (—, 2022-11-04] — 66 NIKKE, 21 extras = 87 models
-*Built — the roster is `cards/Base.toml` (the 87 launch models in id order, Rapi leading as 0001, the story-scene CGs closing the set).*
+*Built — the roster is `cards/01_Base.toml` (the 87 launch models in id order, Rapi leading as 0001, the story-scene CGs closing the set).*
 
 ### 2 · Blue Water Island — (2022-11-04, 2023-08-03] — 72 NIKKE, 45 extras = 117 models
 *+ Helm: Aquamarine (c353, 2023-08-10).*
@@ -208,7 +208,7 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 
 *Curated out (6 extras — absent from the built `cards/03_GoldenCoinRush.toml`): Ghost - Lumi (c967), Ghost - Lua (c968), Ghost - Lena (c969) — the Neverland story Ghosts, all 2023-12-07; Smol Emilia (smol_emilia), Smol Ram (smol_ram), Smol Rem (smol_rem) — the Re: Cipe For You smol chibis, all 2024-03-21.*
 
-### 4 · Unbreakable Sphere — (2024-05-30, 2025-04-24] — 77 NIKKE, 48 extras = 125 models
+### 4 · Unbreakable Sphere — (2024-05-30, 2025-04-24] — 77 NIKKE, 44 extras = 121 models
 *Merges the former Old Tales and Memories Teller windows; cut at Unbreakable Sphere (2025-04-24) instead of Memories Teller (2025-06-12). − Folkwang Moist Rabbit (c242_01) and Alice: Wonderland Bunny (c195) — the Golden Coin Rush bunny add-ons, dated in-window but riding in set 3; the window's other waves (the fairy-tale kit, Little Mermaid) land whole inside.*
 
 | NIKKE | ID | Released |
@@ -295,9 +295,9 @@ Roster order for `cards/<set>.toml`: NIKKEs in release order (date, then id), th
 
 **Ghosts (1):** Jien (c9032, 2025-01-16).
 
-**Chibis (3):** Smol Anchor Pirate (smol_anchor_pirate, 2025-01-30); Smol Mast Pirate (smol_mast_pirate, 2025-01-30); Smol Sin Pirate (smol_sin_pirate, 2025-01-30).
+**Event CGs and event models (27):** Claymore (claymore, 2024-06-20); Aegis the Diver (aegisthediver, 2024-07-04); Beauty Full Shot (beautyfullshot, 2024-07-04); Favorite: Viper (favorite_c112, 2024-07-04); Juvenile Days (juveniledays, 2024-07-25); Colorless (colorless, 2024-08-08); Evangelion (evangelion, 2024-08-22); Jinx Player (jinxplayer, 2024-09-19); Phantom Thief (phantomthief, 2024-10-03); Life Again (lifeagain, 2024-10-17); Old Tales (oldtales, 2024-10-31); Secret Garden (secretgarden, 2024-11-21); Ice Dragon Saga (icedragonsaga, 2024-12-05); Footstep Walk Run (footstepwalkrun, 2024-12-26); Favorite: Miranda (favorite_c032, 2025-01-16); Favorite: Drake (favorite_c101, 2025-01-16); Favorite: Milk (favorite_c141, 2025-01-16); Favorite: Helm (favorite_c352, 2025-01-16); Wisdom Spring (wisdomspring, 2025-01-16); Romantic Valentine (romanticvalentine, 2025-01-30); Second Quest (secondquest1, 2025-02-20); Second Quest (secondquest2, 2025-02-20); For Rest (forrest, 2025-03-13); New Flavor (newflavor, 2025-03-27); Story 04-02 (CN) (story0401_3, 2025-04-01); True Flavor (trueflavor, 2025-04-10); Unbreakable Sphere (unbreakablesphere, 2025-04-24).
 
-**Event CGs and event models (28):** Claymore (claymore, 2024-06-20); Aegis the Diver (aegisthediver, 2024-07-04); Beauty Full Shot (beautyfullshot, 2024-07-04); Favorite: Viper (favorite_c112, 2024-07-04); Juvenile Days (juveniledays, 2024-07-25); Colorless (colorless, 2024-08-08); Evangelion (evangelion, 2024-08-22); Jinx Player (jinxplayer, 2024-09-19); Phantom Thief (phantomthief, 2024-10-03); Life Again (lifeagain, 2024-10-17); Old Tales (oldtales, 2024-10-31); Secret Garden (secretgarden, 2024-11-21); Ice Dragon Saga (icedragonsaga, 2024-12-05); Footstep Walk Run (footstepwalkrun, 2024-12-26); Favorite: Miranda (favorite_c032, 2025-01-16); Favorite: Drake (favorite_c101, 2025-01-16); Favorite: Milk (favorite_c141, 2025-01-16); Favorite: Helm (favorite_c352, 2025-01-16); Wisdom Spring (wisdomspring, 2025-01-16); Pirate Cafe (piratecafe, 2025-01-30); Romantic Valentine (romanticvalentine, 2025-01-30); Second Quest (secondquest1, 2025-02-20); Second Quest (secondquest2, 2025-02-20); For Rest (forrest, 2025-03-13); New Flavor (newflavor, 2025-03-27); Story 04-02 (CN) (story0401_3, 2025-04-01); True Flavor (trueflavor, 2025-04-10); Unbreakable Sphere (unbreakablesphere, 2025-04-24).
+*Curated out (4 extras — absent from the built `cards/04_UnbreakableSphere.toml`): Smol Anchor Pirate (smol_anchor_pirate), Smol Mast Pirate (smol_mast_pirate), Smol Sin Pirate (smol_sin_pirate) — the Pirate Cafe minigame's smol chibis; Pirate Cafe (piratecafe) — the minigame's event model; all 2025-01-30 (the Romantic Valentine event's minigame).*
 
 ### 5 · Terminus Ticket — (2025-04-24, 2025-12-04] — 70 NIKKE, 46 extras = 116 models
 *Cut at Terminus Ticket (2025-12-04); the 2025-06-19 EVE/Raven wave and the Memories Teller marquee (Scarlet Racer's High, c222_01) land whole in-window.*
@@ -502,7 +502,7 @@ The remainder's split is a midpoint choice (142 entries, midpoint 71):
 
 ## Naming and files
 
-- `cards/BlueWaterIsland.toml`, `cards/GoldenCoinRush.toml`, `cards/UnbreakableSphere.toml`, `cards/TerminusTicket.toml`, `cards/MariaN.toml` — the event-art model ids in CamelCase (the `cards/Base` single-word convention); `MariaN` is from the event name — the MARIA-n event art is not in the catalog.
+- `cards/01_Base.toml`, `cards/02_BlueWaterIsland.toml`, `cards/03_GoldenCoinRush.toml`, `cards/04_UnbreakableSphere.toml`, `cards/05_TerminusTicket.toml`, `cards/06_MariaN.toml` — `<NN>_<Name>.toml`: the set number as a two-digit prefix, the name the event-art model id in CamelCase (the `cards/Base` single-word convention); `MariaN` is from the event name — the MARIA-n event art is not in the catalog. Sets 1–4 are built; `05` and `06` take their numbers when drafted.
 - Roster order inside `cards`: per the Rosters section (NIKKEs in release order, then the non-CG extras, the event CGs closing the set).
 - `rarities`, `pack`, `logo` and `background` are per-set at build time; Base's values are the defaults to start from.
 
@@ -524,6 +524,10 @@ The remainder's split is a midpoint choice (142 entries, midpoint 71):
 - Card titles come from characters.json, the subtitle (skin) from the model name; the roster tables above show the characters.json name for base ids and the model name for sub-flavors.
 
 ## Changelog
+
+- 2026-12-06: *Naming and files* corrected to the built file names — the tomls carry the set number as a two-digit prefix (`cards/01_Base.toml`, `cards/02_BlueWaterIsland.toml`, `cards/03_GoldenCoinRush.toml`, `cards/04_UnbreakableSphere.toml`, with `cards/05_TerminusTicket.toml` and `cards/06_MariaN.toml` reserved for sets 5–6); the intro line, the Base roster line, and the Rosters order reference (`cards/<NN>_<set>.toml`) follow. The changelog entries keep the names of the day they were written.
+
+- 2026-12-06: *Unbreakable Sphere* corrected to match the built `cards/04_UnbreakableSphere.toml` — the roster's 125 models stand at 121: the 48 extras drop the three Pirate Cafe smol chibis (*Smol Anchor Pirate* smol_anchor_pirate, *Smol Mast Pirate* smol_mast_pirate, *Smol Sin Pirate* smol_sin_pirate) and the *Pirate Cafe* event model (piratecafe) — all 2025-01-30, the *Romantic Valentine* event's minigame — leaving 16 story characters, 1 Ghost, and 27 event CGs and event models. The four print in no set — the post-launch curated-out line stands at 24 (8 bosses, 4 Faceless, 2 `*_old`, 3 story Ghosts, 6 Smol chibis, 1 event model) and the five event sets + tail carry 609 (BWI 117, GCR 121, Unbreakable Sphere 121, Terminus Ticket 116, MARIA-n 133 + tail 1), so with Base's 87 cards and the 20 curated-out launch models the 740-model catalog identity holds; a *Curated out* note joins the set's section as sets 2, 3 and 5 carry, and the 77 NIKKE entries and every other roster are unchanged. The summary table, footnote ⁴, and the catalog-identity line follow; the set's *Chibis* line drops out entirely, as the Old Tales and Fatal Maid lines did on 2026-11-20.
 
 - 2026-11-28: the post-Golden Coin Rush line is re-cut from `database/` — the former *Old Tales* and *Memories Teller* sets merge into one ***Unbreakable Sphere*** set cut at *Unbreakable Sphere* (2025-04-24) instead of *Memories Teller* (2025-06-12), and the remainder splits at ***Terminus Ticket*** (2025-12-04) and ***MARIA-n*** (2026-10-29), dropping the old *Fatal Maid* (2026-01-29) cut, which folds into *MARIA-n*. *Unbreakable Sphere* carries 77 NIKKE (the window's 79 minus the two *Golden Coin Rush* bunny add-ons that ride in set 3) and 48 extras = 125 models; *Terminus Ticket* 70 / 46 = 116 (the four Faceless NPCs c947/c948/c951/c952 date in-window but print in no set); *MARIA-n* 71 / 62 = 133. The 2025-06-19 EVE/Raven wave and the *Memories Teller* marquee (Scarlet Racer's High, c222_01) now land whole in *Terminus Ticket*; the former wave add-ons *Cinderella Glass Princess* (c511_01) and *Velvet Sensual Rabbit* (c316_01) now sit in-window, so only set 2's *Helm: Aquamarine* and set 3's bunny add-ons still ride. *Terminus Ticket* is the remainder's midpoint (142 entries → 70 / 71 + tail 1), picked over *Ark Guardian* (2025-12-30 → 72 / 69) on the even split and a cut-off day carrying the AZX Service / Winter Sweets wave whole. Sets 1–3, the tail (1 model, *Scarlet: Goddeath*), and the curation rules are unchanged; the summary table, footnotes, "How a set is cut", "Why this line", the toml names (`cards/UnbreakableSphere.toml`, `cards/TerminusTicket.toml`), and the Build status / Data notes set cross-references follow. The line now runs five event sets (BWI 117, GCR 121, Unbreakable Sphere 125, Terminus Ticket 116, MARIA-n 133) + tail = 613 models.
 

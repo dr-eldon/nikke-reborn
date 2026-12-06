@@ -11,12 +11,19 @@ pub struct Poster {
     pub number: usize,
     pub file: String,
     pub name: String,
+    pub internal: Option<String>,
     pub price: usize,
     pub aspect: Aspect,
 }
 
 impl Poster {
-    pub fn new(number: usize, file: String, name: String, price: usize) -> io::Result<Self> {
+    pub fn new(
+        number: usize,
+        file: String,
+        name: String,
+        internal: Option<String>,
+        price: usize,
+    ) -> io::Result<Self> {
         let mut decoder = png::Decoder::new(BufReader::new(File::open(
             environment::gallery_dir().join(&file).with_extension("png"),
         )?));
@@ -37,6 +44,7 @@ impl Poster {
             number,
             file,
             name,
+            internal,
             price,
             aspect,
         })
@@ -46,7 +54,9 @@ impl Poster {
         format!(
             "Poster_{:<04}_{}_{}",
             self.number,
-            self.name
+            self.internal
+                .as_ref()
+                .unwrap_or(&self.name)
                 .chars()
                 .filter(|c| c.is_ascii_alphanumeric())
                 .collect::<String>(),

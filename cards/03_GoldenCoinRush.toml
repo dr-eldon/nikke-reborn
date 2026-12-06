@@ -351,17 +351,20 @@ file = "EventTitle_snowfalloasis_02"
 price = 1_000
 
 [[posters]]
-name = "Booms Day (Chapter 27)"
+name = "Booms Day"
+internal = "Booms Day (Chapter 27)"
 file = "EventScene_Chap_27_03"
 price = 1_400
 
 [[posters]]
-name = "Booms Day (Chapter 28)"
+name = "Booms Day - II"
+internal = "Booms Day (Chapter 28)"
 file = "EventScene_Chap_28_04"
 price = 1_000
 
 [[posters]]
-name = "Booms Day"
+name = "Booms Day - III"
+internal = "Booms Day"
 file = "EventTitle_BoomsDay_01"
 price = 700
 
@@ -406,18 +409,21 @@ file = "EventScene_Side_01_02"
 price = 1_800
 
 [[posters]]
-name = "Treasure (Chapter 30)"
+name = "Treasure"
+internal = "Last Kingdom (Chapter 30)"
 file = "EventScene_Chap_30_01"
 price = 2_200
 
 [[posters]]
-name = "Treasure (Chapter 30) - II"
+name = "Treasure - II"
+internal = "Last Kingdom (Chapter 30) - II"
 file = "EventScene_Chap_30_02"
 price = 1_300
 playmat = { offset = 250 }
 
 [[posters]]
-name = "Treasure (Chapter 30) - III"
+name = "Treasure - III"
+internal = "Last Kingdom (Chapter 30) - III"
 file = "EventScene_Chap_30_04_01"
 price = 1_600
 
