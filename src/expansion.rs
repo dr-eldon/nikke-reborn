@@ -129,8 +129,6 @@ impl Expansion {
         #[derive(Debug, Clone, PartialEq, Deserialize)]
         struct _Playmat {
             offset: f32,
-            #[serde(default, rename = "box")]
-            box_: serde_json::Value,
         }
 
         let path = path.as_ref();
@@ -203,7 +201,6 @@ impl Expansion {
                     art: format!("{file_stem}/{}", poster.file),
                     name: poster.name.clone(),
                     offset: poster.playmat.as_ref()?.offset,
-                    box_: poster.playmat.clone()?.box_,
                 })
             })
             .collect::<Vec<_>>();
@@ -1037,7 +1034,7 @@ fn playmat(expansion: &Expansion, playmat: &Playmat) -> serde_json::Value {
         "PhoneAppId": PHONE_APP_ID,
         "UsesBaseGameMesh": false,
         "MeshToUse": "",
-        "Mesh": "PlayMatBox_Mesh",
+        "Mesh": "PlayMatRolled_Label_Mesh",
         "MaterialList": [],
         "HasSmallBox": false,
         "HasBigBox": true,

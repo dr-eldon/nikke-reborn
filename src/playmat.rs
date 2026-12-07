@@ -4,7 +4,6 @@ pub struct Playmat {
     pub name: String,
     pub art: String,
     pub offset: f32,
-    pub box_: serde_json::Value,
 }
 
 impl Playmat {

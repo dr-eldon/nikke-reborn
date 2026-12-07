@@ -10,14 +10,12 @@ local rubber = image("../assets/images/designs/Rubber_Mask.png")
 rubber:resize({ width = width, height = height, filter = "nearest" })
 
 local art_region = mask:detect("#FF0000")()
-local front = mask:detect("#00FF00")()
-local sides = mask:detect("#FFFF00")()
+local border = mask:detect("#00FF00")()
 
 return {
-	arguments = { "art", "offset", "box" },
+	arguments = { "art", "offset" },
 	render = function(args)
 		local offset = args.offset or 0
-		local box = args.box or { offset = 0, scale = 1 }
 
 		local base = blank({ width = width, height = height })
 		base:blend(mask)
@@ -45,96 +43,26 @@ return {
 			:to_oklch()
 
 		color.l = color.l * 0.9
-
 		base:fill(rectangle({ size = { base.width, base.height } }), color)
 
-		-- TODO: Shadows?
+		color.l = color.l * 1.4
+		base:fill(border, color)
 
 		base:blend(rubber)
 		base:blend(cropped, { at = art_region })
 
-		local front_art = original:clone()
-		local front_scale = box.scale * front.width / cropped.height
-		front_art:rotate(-90)
-		front_art:resize({
-			height = art_region.width * front_scale,
+		local inset = 120
+
+		logo.glowing(base, {
+			width = art_region.height / 6,
+			flat = true,
+			position = function(width, height)
+				return {
+					art_region.x + art_region.width - width - inset,
+					art_region.y + art_region.height - height - inset * 0.45,
+				}
+			end,
 		})
-
-		local front_cropped =
-			blank({ width = front.width, height = front.height })
-
-		local x = (front.width - front_art.height) / 2 + offset * front_scale
-		local y = -box.offset - front_art.width / 2 + front.height / 2
-
-		front_cropped:blend(front_art, {
-			at = rectangle({
-				x = x,
-				y = y,
-				size = {
-					front.width - x,
-					front.height - y,
-				},
-			}),
-		})
-
-		base:blend(front_cropped, { at = front })
-
-		local side_art = original:clone()
-		local front_scale = box.scale * sides.height / cropped.height
-		side_art:resize({
-			width = art_region.width * front_scale,
-		})
-
-		local side = blank({ width = sides.width / 2, height = sides.height })
-		local side_scale = sides.height / front.width
-
-		-- Right
-		local x = (box.offset - front_art.height / 2 - front.height)
-				* side_scale
-			+ side.width / 2
-			+ 22
-
-		local y = (side.height - side_art.height) / 2 + offset * front_scale
-
-		side:blend(side_art, {
-			at = rectangle({
-				x = x,
-				y = y,
-				size = { side.width - x, side.height - y },
-			}),
-		})
-
-		base:blend(side, {
-			at = rectangle({
-				x = sides.x,
-				y = sides.y,
-				size = { sides.width / 2, sides.height },
-			}),
-		})
-
-		-- Left
-		local x = (box.offset - front_art.height / 2 + front.height)
-				* side_scale
-			+ side.width / 2
-			- 18
-
-		side:blend(side_art, {
-			at = rectangle({
-				x = x,
-				y = y,
-				size = { side.width - x, side.height - y },
-			}),
-		})
-
-		base:blend(side, {
-			at = rectangle({
-				x = sides.x + sides.width / 2,
-				y = sides.y,
-				size = { sides.width / 2, sides.height },
-			}),
-		})
-
-		-- TODO: Logos
 
 		yield(base)
 	end,
