@@ -3,6 +3,8 @@ local module = {}
 local aire_exterior = font("../../fonts/AireExterior.ttf")
 local chocolate = font("../../fonts/ChocolateClassicalSans-Regular.ttf")
 
+module.font = aire_exterior
+
 function module.render(output, args)
 	local title = text(args.title:upper(), {
 		font = aire_exterior,
@@ -48,7 +50,7 @@ function module.render(output, args)
 		foreground, background = background, foreground
 	end
 
-	output:fill(title_box, background)
+	output:fill(title_box:snap(scale), background)
 	output:fill(title, foreground)
 	output:fill(arrow, foreground)
 
@@ -77,10 +79,10 @@ function module.render(output, args)
 		y = title_bounds.y - 35,
 	})
 
-	output:fill(bar, background)
-	output:fill(square_1, background)
-	output:fill(square_2, background)
-	output:fill(square_3, background)
+	output:fill(bar:snap(scale), background)
+	output:fill(square_1:snap(scale), background)
+	output:fill(square_2:snap(scale), background)
+	output:fill(square_3:snap(scale), background)
 
 	if args.subtitle ~= nil then
 		local subtitle = text(args.subtitle:upper(), {
@@ -133,7 +135,7 @@ function module.render(output, args)
 			tint.l = math.min(tint.l, 0.7)
 		end
 
-		output:fill(subtitle_box, tint)
+		output:fill(subtitle_box:snap(scale), tint)
 		output:fill(subtitle, color)
 	end
 end
@@ -150,9 +152,15 @@ function parallelogram(width, height, tilt)
 	return p
 end
 
-function module.size(base, limit, text)
-	return math.floor(
-		math.max(base * math.min(limit / text:len(), 1) + 0.5, base * 0.7)
+function module.size(base, limit, text, min)
+	return math.max(
+		math.floor(
+			math.max(
+				base * math.min(limit / text:len(), 1) + 0.5,
+				min or (base * 0.7)
+			)
+		),
+		35
 	)
 end
 

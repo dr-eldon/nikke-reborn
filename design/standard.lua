@@ -96,18 +96,47 @@ function standard.render(args)
 			manufacturer.render(output, args.manufacturer, { x = -75, y = 75 })
 		end
 
+		do
+			local title = text(args.title:upper(), {
+				font = title.font,
+				size = title.size(220, 6, args.title),
+				weight = 700,
+			})
+
+			local title = affine.rotate(64.5)
+				* affine.translate(90, -135)
+				* title:to_path()
+
+			if args.inverted then
+				output:fill(title, "#000000")
+			else
+				output:fill(title, "#FFFFFF")
+			end
+		end
+
+		if args.subtitle ~= nil then
+			local subtitle = text(args.subtitle:upper(), {
+				font = title.font,
+				size = title.size(80, 17, args.subtitle, 45),
+				weight = 700,
+			})
+			local bounds = subtitle.bounds
+
+			local subtitle = affine.rotate(64.5)
+				* affine.translate(500, 210 - bounds.height)
+				* subtitle:to_path()
+
+			if args.inverted then
+				output:fill(subtitle, "#000000")
+			else
+				output:fill(subtitle, "#FFFFFF")
+			end
+		end
+
 		output:blend(frame)
 
 		logo.render(output, { x = -75, y = -75 })
 		copyright.render(output, { x = 50, y = height - 15 })
-
-		title.render(output, {
-			title = args.title,
-			subtitle = args.subtitle,
-			y = height * 0.72,
-			tint = tint,
-			inverted = args.inverted,
-		})
 
 		yield(output)
 	end
