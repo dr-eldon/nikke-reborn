@@ -151,7 +151,9 @@ function parallelogram(width, height, tilt)
 end
 
 function module.size(base, limit, text)
-	return math.floor(base * math.min(limit / text:len(), 1) + 0.5)
+	return math.floor(
+		math.max(base * math.min(limit / text:len(), 1) + 0.5, base * 0.7)
+	)
 end
 
 return module
