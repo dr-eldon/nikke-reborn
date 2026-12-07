@@ -163,6 +163,7 @@ pub async fn main() -> Result<()> {
                 json!({
                     "art": playmat.art,
                     "offset": playmat.offset,
+                    "box": playmat.box_,
                 }),
             )
         }));
@@ -197,6 +198,11 @@ pub async fn main() -> Result<()> {
 
         copy(environment::images_dir().join("Foilmask.png"), &output).await?;
         copy(environment::images_dir().join("Cardback.png"), &output).await?;
+        copy(
+            environment::meshes_dir().join("PlayMatBox_Mesh.obj"),
+            &output,
+        )
+        .await?;
 
         let bundle = expansion.bundle().await?;
 

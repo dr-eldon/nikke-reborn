@@ -126,9 +126,11 @@ impl Expansion {
             playmat: Option<_Playmat>,
         }
 
-        #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+        #[derive(Debug, Clone, PartialEq, Deserialize)]
         struct _Playmat {
             offset: f32,
+            #[serde(default, rename = "box")]
+            box_: serde_json::Value,
         }
 
         let path = path.as_ref();
@@ -200,7 +202,8 @@ impl Expansion {
                     number: i + 1,
                     art: format!("{file_stem}/{}", poster.file),
                     name: poster.name.clone(),
-                    offset: poster.playmat?.offset,
+                    offset: poster.playmat.as_ref()?.offset,
+                    box_: poster.playmat.clone()?.box_,
                 })
             })
             .collect::<Vec<_>>();
@@ -1032,9 +1035,9 @@ fn playmat(expansion: &Expansion, playmat: &Playmat) -> serde_json::Value {
         "AddItemAsFigurine": false,
         "AddItemAsBoardGame": false,
         "PhoneAppId": PHONE_APP_ID,
-        "UsesBaseGameMesh": true,
-        "MeshToUse": "Playmat1",
-        "Mesh": "",
+        "UsesBaseGameMesh": false,
+        "MeshToUse": "",
+        "Mesh": "PlayMatBox_Mesh",
         "MaterialList": [],
         "HasSmallBox": false,
         "HasBigBox": true,
@@ -1049,11 +1052,11 @@ fn playmat(expansion: &Expansion, playmat: &Playmat) -> serde_json::Value {
         "AutoSetBoxPrice": true,
         "IsTallItem": false,
         "InBoxOffsetY": 0,
-        "InBoxOffsetScale": 0,
+        "InBoxOffsetScale": -0.45,
         "ItemDeminsion": {
           "x": 1,
-          "y": 1,
-          "z": 1
+          "y": 2,
+          "z": 1.5
         },
         "CollidorPosOffset": {
           "x": 0,
@@ -1061,9 +1064,9 @@ fn playmat(expansion: &Expansion, playmat: &Playmat) -> serde_json::Value {
           "z": 0
         },
         "ColliderScale": {
-          "x": 1,
-          "y": 1,
-          "z": 1
+          "x": 0.1,
+          "y": 0.2,
+          "z": 0.1
         },
         "PriceAffectedBy": [],
         "IsCardPack": false,
