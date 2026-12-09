@@ -134,6 +134,18 @@ models = [
     { id = "unbreakablesphere" },
 ]
 
+figurines = [
+    { id = "c283" }, # Rosanna: Chic Ocean
+    { id = "c830" }, # Asuka
+    { id = "c831" }, # Rei
+    { id = "c833" }, # Misato
+    { id = "c470_01" }, # Red Hood: Non-sense Red
+    { id = "c225_01" }, # Scarlet: Black Shadow Longing Flower
+    { id = "c511" }, # Cinderella
+    { id = "c514" }, # Grave
+    { id = "c513" }, # Little Mermaid
+]
+
 [[sleeves]]
 id = "beautyfullshot"
 background = "sky-sunset"
