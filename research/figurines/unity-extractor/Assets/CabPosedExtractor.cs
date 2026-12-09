@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEditor;
@@ -37,6 +38,12 @@ public static class CabPosedExtractor
         foreach (var part in excludeRaw.Split(',', StringSplitOptions.RemoveEmptyEntries))
         {
             excluded.Add(part.Trim());
+        }
+        var timeRaw = Environment.GetEnvironmentVariable("CAB_TIME") ?? "";
+        var sampleTime = 0.01f;
+        if (timeRaw.Length > 0 && float.TryParse(timeRaw, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedTime))
+        {
+            sampleTime = parsedTime;
         }
         Func<SkinnedMeshRenderer, bool> includePart = null;
         if (excluded.Count > 0)
@@ -183,8 +190,8 @@ public static class CabPosedExtractor
                 {
                     UnityEngine.Object.DestroyImmediate(animComp);
                 }
-                clip.SampleAnimation(inst, 0.5f);
-                ChibiPosedExtractor.Log(log, "  SampleAnimation applied on " + inst.name);
+                clip.SampleAnimation(inst, sampleTime);
+                ChibiPosedExtractor.Log(log, "  SampleAnimation applied on " + inst.name + " at " + sampleTime + "s");
                 status = ChibiPosedExtractor.ProcessCharacter(id, null, inst, log, includePart, true, bindRef);
             }
         }

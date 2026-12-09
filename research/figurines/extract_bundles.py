@@ -72,7 +72,7 @@ def ensure_clip_variant(bundle_dir, clip_name, variant):
     return out
 
 
-def run_unity(bundle_dir, out_id, clip, exclude):
+def run_unity(bundle_dir, out_id, clip, exclude, time):
     environment = dict(os.environ)
     environment["ASSETS_DIR"] = assets_dir()
     environment["CHIBI_OUT_DIR"] = EXTRACTED_DIR
@@ -83,6 +83,8 @@ def run_unity(bundle_dir, out_id, clip, exclude):
         environment["CAB_CLIP"] = clip
     if exclude:
         environment["CAB_EXCLUDE"] = exclude
+    if time is not None:
+        environment["CAB_TIME"] = str(time)
     log_path = os.path.join(UNITY_EXTRACTOR, f"extract_{out_id}.log")
     command = [
         UNITY_EDITOR,
@@ -167,7 +169,7 @@ def repair_stale_bundles(bundle_dir):
             print(f"  {name}: repair failed: {exc}")
 
 
-def extract_character(char_id, bundle_dir, clip, exclude):
+def extract_character(char_id, bundle_dir, clip, exclude, time):
     if clip is None:
         clip_name = char_id + "_idle"
         variant = ensure_clip_variant(bundle_dir, clip_name, "idle")
@@ -180,7 +182,7 @@ def extract_character(char_id, bundle_dir, clip, exclude):
         print(f"{char_id}: no {clip_name} clip found, skipping")
         return False
     repair_stale_bundles(bundle_dir)
-    result, log_path = run_unity(bundle_dir, out_id, clip, exclude)
+    result, log_path = run_unity(bundle_dir, out_id, clip, exclude, time)
     if result.returncode != 0:
         print(f"{char_id}: unity exited {result.returncode}, see {log_path}")
         return False
@@ -210,6 +212,11 @@ def parse_args():
     parser.add_argument(
         "--exclude",
         help="comma-separated part names to leave out of the bake, e.g. weapon parts",
+    )
+    parser.add_argument(
+        "--time",
+        type=float,
+        help="sample time within the clip in seconds (default: 0.01)",
     )
     parser.add_argument(
         "--list-parts",
@@ -257,7 +264,7 @@ def main():
                 skipped.append(out_id)
                 continue
             print(f"=== {out_id} ===")
-            if extract_character(char_id, bundle_dir, clip, args.exclude):
+            if extract_character(char_id, bundle_dir, clip, args.exclude, args.time):
                 extracted.append(out_id)
             else:
                 failed.append(out_id)
