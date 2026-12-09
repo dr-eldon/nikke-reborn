@@ -22,7 +22,7 @@ public static class CabPosedExtractor
         return value;
     }
 
-    [MenuItem("NIKKE/Extract CAB (Idle Frame 0)")]
+    [MenuItem("NIKKE/Extract CAB (Clip Frame 0)")]
     static void Extract()
     {
         var log = new StringBuilder();
@@ -31,6 +31,22 @@ public static class CabPosedExtractor
         ChibiPosedExtractor.Log(log, "cab dir : " + CabDir);
         ChibiPosedExtractor.Log(log, "patched : " + PatchedDir);
         ChibiPosedExtractor.Log(log, "output  : " + OutDir);
+
+        var excludeRaw = Environment.GetEnvironmentVariable("CAB_EXCLUDE") ?? "";
+        var excluded = new HashSet<string>();
+        foreach (var part in excludeRaw.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            excluded.Add(part.Trim());
+        }
+        Func<SkinnedMeshRenderer, bool> includePart = null;
+        if (excluded.Count > 0)
+        {
+            includePart = smr =>
+            {
+                var mesh = smr.sharedMesh;
+                return !excluded.Contains(smr.gameObject.name) && (mesh == null || !excluded.Contains(mesh.name));
+            };
+        }
 
         var originals = new List<AssetBundle>();
         foreach (var file in Directory.GetFiles(CabDir, "CAB-*.bundle"))
@@ -49,19 +65,22 @@ public static class CabPosedExtractor
         }
         ChibiPosedExtractor.Log(log, "loaded " + originals.Count + " original bundles");
 
-        AssetBundle idleBundle = null;
-        var idleFiles = Directory.GetFiles(PatchedDir, "*.idle.bundle");
-        if (idleFiles.Length > 0)
+        var clipName = Environment.GetEnvironmentVariable("CAB_CLIP") ?? "";
+        AssetBundle clipBundle = null;
+        var clipFiles = clipName.Length > 0
+            ? Directory.GetFiles(PatchedDir, "*." + clipName + ".bundle")
+            : Directory.GetFiles(PatchedDir, "*.idle.bundle");
+        if (clipFiles.Length > 0)
         {
-            idleBundle = AssetBundle.LoadFromFile(idleFiles[0]);
-            if (idleBundle == null)
+            clipBundle = AssetBundle.LoadFromFile(clipFiles[0]);
+            if (clipBundle == null)
             {
-                ChibiPosedExtractor.Log(log, "  load FAIL " + idleFiles[0]);
+                ChibiPosedExtractor.Log(log, "  load FAIL " + clipFiles[0]);
             }
         }
         else
         {
-            ChibiPosedExtractor.Log(log, "  no idle variant in " + PatchedDir);
+            ChibiPosedExtractor.Log(log, "  no " + (clipName.Length > 0 ? clipName : "idle") + " variant in " + PatchedDir);
         }
 
         var webGl = AssetBundle.LoadFromFile(WebGlBundle);
@@ -78,14 +97,14 @@ public static class CabPosedExtractor
         ChibiPosedExtractor.Log(log, "webgl main inst=" + (webGlInst != null) + " base=" + (baseController != null ? baseController.name : "null"));
 
         var id = "";
-        AnimationClip idleClip = null;
-        if (idleBundle != null)
+        AnimationClip clip = null;
+        if (clipBundle != null)
         {
-            var names = idleBundle.GetAllAssetNames();
-            idleClip = idleBundle.LoadAsset(names[0]) as AnimationClip;
-            if (idleClip != null)
+            var names = clipBundle.GetAllAssetNames();
+            clip = clipBundle.LoadAsset(names[0]) as AnimationClip;
+            if (clip != null && clipName.Length == 0)
             {
-                id = idleClip.name.Substring(0, idleClip.name.Length - "_idle".Length);
+                id = clip.name.Substring(0, clip.name.Length - "_idle".Length);
             }
         }
         GameObject varGo = null;
@@ -105,22 +124,35 @@ public static class CabPosedExtractor
         {
             id = varGo.name.Substring(0, varGo.name.Length - "_var".Length);
         }
-        if (idleClip != null && idleClip.name != id + "_idle")
+        var outId = Environment.GetEnvironmentVariable("CAB_OUT_ID") ?? "";
+        if (outId.Length > 0)
         {
-            ChibiPosedExtractor.Log(log, "  idle clip " + idleClip.name + " does not match root " + id);
+            id = outId;
+        }
+        else if (clipName.Length > 0)
+        {
+            id = clipName;
+        }
+        if (clip != null)
+        {
+            var expected = clipName.Length > 0 ? clipName : id + "_idle";
+            if (clip.name != expected)
+            {
+                ChibiPosedExtractor.Log(log, "  clip " + clip.name + " does not match expected " + expected);
+            }
         }
 
         ChibiPosedExtractor.Log(log, "root   = " + (varGo != null ? varGo.name : "null"));
-        ChibiPosedExtractor.Log(log, "idle   = " + (idleClip != null ? idleClip.name + " len=" + idleClip.length : "null"));
+        ChibiPosedExtractor.Log(log, "clip   = " + (clip != null ? clip.name + " len=" + clip.length : "null"));
         ChibiPosedExtractor.Log(log, "base   = " + (baseController != null ? baseController.name : "null"));
 
         var status = ChibiPosedExtractor.Status.Skip;
         var inst = varGo != null ? UnityEngine.Object.Instantiate(varGo) : null;
         try
         {
-            if (inst == null || idleClip == null)
+            if (inst == null || clip == null)
             {
-                ChibiPosedExtractor.Log(log, "  " + id + ": missing root or idle clip, skip");
+                ChibiPosedExtractor.Log(log, "  " + id + ": missing root or clip, skip");
             }
             else
             {
@@ -151,9 +183,9 @@ public static class CabPosedExtractor
                 {
                     UnityEngine.Object.DestroyImmediate(animComp);
                 }
-                idleClip.SampleAnimation(inst, 0.5f);
+                clip.SampleAnimation(inst, 0.5f);
                 ChibiPosedExtractor.Log(log, "  SampleAnimation applied on " + inst.name);
-                status = ChibiPosedExtractor.ProcessCharacter(id, null, inst, log, null, true, bindRef);
+                status = ChibiPosedExtractor.ProcessCharacter(id, null, inst, log, includePart, true, bindRef);
             }
         }
         finally
@@ -163,7 +195,7 @@ public static class CabPosedExtractor
 
         if (webGlInst != null) UnityEngine.Object.DestroyImmediate(webGlInst);
         foreach (var ab in originals) ab.Unload(false);
-        if (idleBundle != null) idleBundle.Unload(false);
+        if (clipBundle != null) clipBundle.Unload(false);
         if (webGl != null) webGl.Unload(false);
 
         var logPath = Path.Combine(OutDir, "extract_cab.log.txt");
