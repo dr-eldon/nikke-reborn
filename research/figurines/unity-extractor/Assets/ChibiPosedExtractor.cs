@@ -245,12 +245,17 @@ public static class ChibiPosedExtractor
     static string AlbedoName(SkinnedMeshRenderer smr)
     {
         var mats = smr.sharedMaterials;
-        if (mats == null || mats.Length == 0) return "";
-        var mat = mats[0];
-        if (mat == null) return "";
-        var tex = mat.GetTexture("_MainTex");
-        if (tex == null) return "";
-        return tex.name.Replace('/', '_').Replace(' ', '_');
+        if (mats == null) return "";
+        foreach (var property in new[] { "_MainTex", "_BaseMap" })
+        {
+            foreach (var mat in mats)
+            {
+                if (mat == null) continue;
+                var tex = mat.GetTexture(property);
+                if (tex != null) return tex.name.Replace('/', '_').Replace(' ', '_');
+            }
+        }
+        return "";
     }
 
     static void BakeMeshWorld(Part part, out Vector3[] pos, out Vector3[] nor)
