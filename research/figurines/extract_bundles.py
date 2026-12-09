@@ -5,6 +5,7 @@ import subprocess
 import patch_cab
 import UnityPy
 from bake_materials import bake_character
+from repair_bundle import is_stale, repair
 from UnityPy.export.Texture2DConverter import get_image_from_texture2d
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -153,6 +154,19 @@ def list_parts(char_id, bundle_dir):
         print(f"  {go_name} (mesh {mesh_name})")
 
 
+def repair_stale_bundles(bundle_dir):
+    for name in sorted(os.listdir(bundle_dir)):
+        if not name.startswith("CAB-") or not name.endswith(".bundle"):
+            continue
+        path = os.path.join(bundle_dir, name)
+        if not is_stale(path):
+            continue
+        try:
+            repair(path)
+        except Exception as exc:
+            print(f"  {name}: repair failed: {exc}")
+
+
 def extract_character(char_id, bundle_dir, clip, exclude):
     if clip is None:
         clip_name = char_id + "_idle"
@@ -165,6 +179,7 @@ def extract_character(char_id, bundle_dir, clip, exclude):
     if variant is None:
         print(f"{char_id}: no {clip_name} clip found, skipping")
         return False
+    repair_stale_bundles(bundle_dir)
     result, log_path = run_unity(bundle_dir, out_id, clip, exclude)
     if result.returncode != 0:
         print(f"{char_id}: unity exited {result.returncode}, see {log_path}")
