@@ -1,3 +1,18 @@
+# 0.7.0
+
+- New expansion: Unbreakable Sphere
+- Content after Golden Coin Rush until Unbreakable Sphere (April 24, 2025)
+- 681 cards in total
+- 80 NIKKEs; 36 debuts with 42 animated skill cuts
+- 27 animated event CGs
+- 16 side characters
+- Includes the Neon Genesis Evangelion collab!
+- 3 new deckboxes and 3 new sleeves
+- 9 new chibi figurines: Cinderella and Little Mermaid included!
+- 164 new posters featuring art from the story
+- Playmats! 3 per expansion
+- New lettering in Cover and Aim cards; no longer occludes the art
+
 # 0.6.0
 
 - 27 chibi figurines!
@@ -21,7 +36,7 @@
 # 0.4.0
 
 - New expansion: Golden Coin Rush
-- Content between Sea, You, Again and Golden Coin Rush (May 30, 2024)
+- Content after Sea, You, Again until Golden Coin Rush (May 30, 2024)
 - 557 cards in total
 - 73 NIKKEs; 30 debuts with 25 animated skill cuts
 - 26 animated event CGs
