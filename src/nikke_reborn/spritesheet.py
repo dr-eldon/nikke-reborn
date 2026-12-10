@@ -106,7 +106,7 @@ LABEL_MAX_FRACTION = 0.30
 LABEL_WEIGHT = 500
 #: The label font sizes tried, largest first: the first whose longest
 #: prefix fits the label column's cap is used.
-LABEL_FONT_SIZES = (48, 44, 40, 36, 32, 28, 24, 20)
+LABEL_FONT_SIZES = (48, 44, 40, 36, 32, 28, 24, 20, 18, 16, 14, 12)
 #: The height of every grid row (px): the cell's width is derived from
 #: it, by the card's aspect.
 ROW_HEIGHT = 160
@@ -311,7 +311,7 @@ def _build(name: str, draft: bool, force: bool) -> list[_Part]:
         )
     toml = _expansion_toml(name)
     background, background_path = _expansion_background(name, toml)
-    logo, logo_path = _expansion_logo(name, toml)
+    logo, logo_path, scale = _expansion_logo(name, toml)
     aspect = _card_aspect()
     # The label column is sized from the full roster's labels, so every
     # image carries the same geometry (the same width, the same font)
@@ -337,7 +337,7 @@ def _build(name: str, draft: bool, force: bool) -> list[_Part]:
     summary_rows, summary_cols = _summary_dimensions(len(ordered), logo_box, keep_out)
     summary_path = base / f"{name}.png"
     summary_hash = _summary_source_hash(
-        bundle_path.read_bytes(), logo_path, background_path, ordered, paths
+        bundle_path.read_bytes(), logo_path, scale, background_path, ordered, paths
     )
     if not force and _stored_hash(summary_path) == summary_hash:
         parts.append((summary_path, summary_rows, summary_cols, None, True))
@@ -352,6 +352,7 @@ def _build(name: str, draft: bool, force: bool) -> list[_Part]:
             missing,
             background,
             logo,
+            scale,
             summary_path,
             summary_hash,
             summary_rows,
@@ -367,7 +368,7 @@ def _build(name: str, draft: bool, force: bool) -> list[_Part]:
         part_paths = {key: paths[key] for key in grid.cells if key[0] in part_rows}
         out_path = base / f"{name}_{n}.png"
         source_hash = _source_hash(
-            bundle_path.read_bytes(), logo_path, background_path, part_paths
+            bundle_path.read_bytes(), logo_path, scale, background_path, part_paths
         )
         if not force and _stored_hash(out_path) == source_hash:
             parts.append((out_path, len(part_rows), len(columns), None, True))
@@ -377,6 +378,7 @@ def _build(name: str, draft: bool, force: bool) -> list[_Part]:
             columns,
             part_paths,
             logo,
+            scale,
             background,
             out_path,
             source_hash,
@@ -509,23 +511,52 @@ def _expansion_background(name: str, toml: dict) -> tuple[Image.Image, Path]:
     return Image.open(path).convert("RGBA"), path
 
 
-def _expansion_logo(name: str, toml: dict) -> tuple[Image.Image, Path]:
-    """The expansion's logo (RGBA) and its file: its ``logo`` (a name of
-    ``assets/images/logos/``) when the file exists, else the NIKKE mark
-    (the white one — the way the box's and pack's materials draw the
-    logo-less sets)."""
+def _expansion_logo(name: str, toml: dict) -> tuple[Image.Image, Path, float]:
+    """The expansion's logo (RGBA), its file and its ``scale``: its
+    ``logo`` — a name of ``assets/images/logos/``, or the ``id`` of the
+    table form the pack's and box's materials read, whose ``scale`` is
+    the same multiplier the pack's and box's fronts apply — when the
+    file exists, else the NIKKE mark (the white one — the way the box's
+    and pack's materials draw the logo-less sets). The sheet scales the
+    mark by ``scale`` and draws it where the box puts it; the box — and
+    the layout derived from it — does not move."""
     logo = toml.get("logo")
-    path = (
-        LOGOS_DIR / f"{logo}.png"
-        if isinstance(logo, str)
-        else IMAGES_DIR / "Logo_White.png"
-    )
+    scale = 1.0
+
+    if logo is None:
+        path = IMAGES_DIR / "Logo_White.png"
+    else:
+        if isinstance(logo, dict):
+            scale = _logo_scale(name, logo)
+            logo = logo.get("id")
+        if not isinstance(logo, str):
+            raise GenerationError(
+                f"{name}: the expansion's 'logo' must name a logo "
+                f"({LOGOS_DIR.relative_to(REPO_ROOT)}/<name>.png)"
+            )
+        path = LOGOS_DIR / f"{logo}.png"
+
     if not path.is_file():
         raise GenerationError(
             f"no logo for expansion {name!r}: {path.relative_to(REPO_ROOT)} "
             "is not a file"
         )
-    return Image.open(path).convert("RGBA"), path
+    return Image.open(path).convert("RGBA"), path, scale
+
+
+def _logo_scale(name: str, logo: dict) -> float:
+    """The logo table's ``scale`` (1.0 when it carries none): the
+    multiplier the pack's and box's fronts apply to the mark's size in
+    their slot, applied here inside the sheet's box — the mark scales,
+    the box does not."""
+    scale = logo.get("scale", 1.0)
+
+    if isinstance(scale, bool) or not isinstance(scale, int | float) or scale <= 0:
+        raise GenerationError(
+            f"{name}: the expansion's logo 'scale' must be a positive "
+            f"number (got {scale!r})"
+        )
+    return float(scale)
 
 
 # --- the source hash --------------------------------------------------------
@@ -534,20 +565,23 @@ def _expansion_logo(name: str, toml: dict) -> tuple[Image.Image, Path]:
 def _source_hash(
     bundle: bytes,
     logo_path: Path,
+    logo_scale: float,
     background_path: Path,
     paths: dict[tuple[str, str], Path],
 ) -> str:
     """SHA-256 of the sheet image's inputs: the expansion's bundle (the
     roster — the image's label column is sized from the full roster's
-    labels, so a roster change re-composes every image), its logo, its
-    background and the image's own first frames (a missing card hashes
-    a sentinel, so the image re-composes when it appears) and each
-    cell's animated state (an ``.mp4`` next to the first frame; it
-    drives the ▶ markers) — embedded under :data:`SOURCE_HASH_KEY` so
-    an unchanged image is skipped instead of re-composed."""
+    labels, so a roster change re-composes every image), its logo and
+    its scale, its background and the image's own first frames (a
+    missing card hashes a sentinel, so the image re-composes when it
+    appears) and each cell's animated state (an ``.mp4`` next to the
+    first frame; it drives the ▶ markers) — embedded under
+    :data:`SOURCE_HASH_KEY` so an unchanged image is skipped instead of
+    re-composed."""
     digest = hashlib.sha256()
     hash_term(digest, bundle)
     hash_term(digest, logo_path.read_bytes())
+    hash_term(digest, str(logo_scale).encode())
     hash_term(digest, background_path.read_bytes())
     for key in sorted(paths):
         path = paths[key]
@@ -563,20 +597,22 @@ def _source_hash(
 def _summary_source_hash(
     bundle: bytes,
     logo_path: Path,
+    logo_scale: float,
     background_path: Path,
     ordered: list[tuple[str, str]],
     paths: dict[tuple[str, str], Path],
 ) -> str:
     """SHA-256 of the summary grid's inputs — everything it draws: the
-    expansion's bundle, its logo and background and the ordered cells'
-    first frames (a missing card hashes a sentinel, so the grid
-    re-composes when the card appears; the labels and the animated
-    state do not enter it — the grid draws neither). Embedded under
-    :data:`SOURCE_HASH_KEY` so an unchanged grid is
-    skipped instead of re-composed."""
+    expansion's bundle, its logo and its scale, its background and the
+    ordered cells' first frames (a missing card hashes a sentinel, so
+    the grid re-composes when the card appears; the labels and the
+    animated state do not enter it — the grid draws neither). Embedded
+    under :data:`SOURCE_HASH_KEY` so an unchanged grid is skipped
+    instead of re-composed."""
     digest = hashlib.sha256()
     hash_term(digest, bundle)
     hash_term(digest, logo_path.read_bytes())
+    hash_term(digest, str(logo_scale).encode())
     hash_term(digest, background_path.read_bytes())
     for stem, column in ordered:
         hash_term(digest, stem.encode())
@@ -745,6 +781,7 @@ def _compose(
     columns: list[str],
     paths: dict[tuple[str, str], Path],
     logo: Image.Image,
+    logo_scale: float,
     background: Image.Image,
     out_path: Path,
     source_hash: str,
@@ -755,8 +792,11 @@ def _compose(
     label_w: int,
 ) -> tuple[int, int]:
     """Draw one sheet image — the logo header (the logo with the pack's
-    and box's glow and trail treatment, see :func:`_draw_logo`), the
-    column labels and the label column (each label with a black trail —
+    and box's glow and trail treatment, see :func:`_draw_logo`, scaled
+    by *logo_scale* — the header band is sized from the unscaled fit, so
+    the page's geometry does not move — the column labels and the label
+    column (each
+    label with a black trail —
     see :data:`LABEL_TRAIL_FRACTION`) and the rows of first frames (the
     animated cards' cells marked with a white ▶ in a black circle, a
     black *MISSING_TEXT* placeholder box for the cells in *missing*,
@@ -786,12 +826,13 @@ def _compose(
 
     # --- the header: the expansion's logo, centered ---------------------
     box_w = round(HEADER_LOGO_FRACTION_W * width)
-    scale = min(box_w / logo.width, LOGO_MAX_HEIGHT / logo.height)
+    fit = min(box_w / logo.width, LOGO_MAX_HEIGHT / logo.height)
+    header = max(1, round(logo.height * fit)) + HEADER_PADDING + HEADER_GRID_GAP
+    scale = fit * logo_scale
     logo = logo.resize(
         (max(1, round(logo.width * scale)), max(1, round(logo.height * scale))),
         Image.Resampling.LANCZOS,
     )
-    header = logo.height + HEADER_PADDING + HEADER_GRID_GAP
 
     # --- the column labels (above the grid) -----------------------------
     col_labels = [_column_label(column) for column in columns]
@@ -1203,6 +1244,7 @@ def _summary_grid(
     missing: set[tuple[str, str]],
     background: Image.Image,
     logo: Image.Image,
+    logo_scale: float,
     out_path: Path,
     source_hash: str,
     rows: int,
@@ -1221,10 +1263,11 @@ def _summary_grid(
     centered) — over the dimmed *background* (fitted to the canvas and
     dimmed toward black, showing between the cards, at the corners,
     in the void and in the cells of *missing*), with *logo* over the
-    void, at the sheet's center (at :data:`SUMMARY_LOGO_FRACTION` of
-    the sheet's height, the pack's and box's fronts' treatment — see
-    :func:`_draw_logo` — plus a soft drop shadow behind the
-    mark) — and write it to *out_path*
+    void, at the sheet's center (scaled by *logo_scale* from the box
+    :func:`_summary_logo_box` gives it; the void and the tiling do not
+    move — the pack's and box's fronts' treatment — see
+    :func:`_draw_logo` — plus a soft drop
+    shadow behind the mark) — and write it to *out_path*
     (atomically, the *source_hash* embedded). The cells' frames are
     decoded and cropped in parallel threads; the finished canvas is
     assembled on the main thread. Returns the canvas's size."""
@@ -1252,9 +1295,11 @@ def _summary_grid(
     # The logo's drop shadow, behind the mark: a darkened, blurred
     # copy offset down-right, drawn before the mark so the glow and the
     # mark composite over it. The shadow uses the mark's box (the one
-    # :func:`_draw_logo` draws at, at :data:`SUMMARY_LOGO_FRACTION` of
-    # the sheet's height), so the mark is pre-scaled to it.
-    logo_h = round(SUMMARY_LOGO_FRACTION * SHEET_TARGET[1])
+    # :func:`_draw_logo` draws at), so the mark is pre-scaled to it:
+    # the box's height times the logo's own scale. The box itself — and
+    # the void and the tiling derived from it — stay as they are.
+    box_h = logo_box[3] - logo_box[1]
+    logo_h = round(box_h * logo_scale)
     mark = logo.resize(
         (round(logo_h * logo.width / logo.height), logo_h),
         Image.Resampling.LANCZOS,
