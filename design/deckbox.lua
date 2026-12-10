@@ -132,15 +132,26 @@ return {
 		-- 	focus = "full-body",
 		-- 	zoom = 1.0,
 		-- }
-		-- Rei
+		-- Viper
 		-- args = {
-		-- 	id = "c831",
+		-- 	id = "c112_02",
+		-- 	variant = "sc",
+		-- 	animation = "idle",
+		-- 	time = 0,
+		-- 	focus = "full-body",
+		-- 	zoom = 1.08,
+		-- 	offset_y = -35,
+		-- 	color = "#333333",
+		-- }
+		-- Frima
+		-- args = {
+		-- 	id = "c142",
 		-- 	variant = "sc",
 		-- 	animation = "main",
-		-- 	time = 2.3,
+		-- 	time = 3.0,
 		-- 	focus = "full-body",
-		-- 	zoom = 1.1,
-		-- 	color = "#222222",
+		-- 	zoom = 1.05,
+		-- 	offset_x = 25,
 		-- }
 
 		local render = stream("nikke-viewer", {
@@ -233,7 +244,7 @@ return {
 		})()
 
 		local monochrome = tint:clone()
-		monochrome.c = math.min(monochrome.c, 0.1)
+		monochrome.c = math.min(monochrome.c, 0.07)
 
 		cover:monochrome(monochrome)
 		material:blend(cover, { at = left })

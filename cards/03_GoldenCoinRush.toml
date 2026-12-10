@@ -226,7 +226,7 @@ price = 1_600
 name = "OuteR: Automata - II"
 file = "EventScene_ce_02_02"
 price = 1_400
-playmat = { offset = 400 }
+# playmat = { offset = 400 }
 
 [[posters]]
 name = "OuteR: Automata - III"
@@ -262,7 +262,7 @@ price = 1_100
 name = "Red Ash - VI"
 file = "EventScene_redash_07"
 price = 1_500
-playmat = { offset = 300 }
+# playmat = { offset = 300 }
 
 [[posters]]
 name = "Red Ash - VII"
@@ -419,7 +419,7 @@ name = "Treasure - II"
 internal = "Last Kingdom (Chapter 30) - II"
 file = "EventScene_Chap_30_02"
 price = 1_300
-playmat = { offset = 250 }
+# playmat = { offset = 250 }
 
 [[posters]]
 name = "Treasure - III"

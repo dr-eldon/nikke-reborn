@@ -22,7 +22,12 @@ return {
 
 		local original = image("../assets/gallery/" .. args.art .. ".png")
 		local art = original:clone()
-		art:resize({ width = art_region.width })
+
+		if art_region.width / art_region.height >= art.width / art.height then
+			art:resize({ width = art_region.width })
+		else
+			art:resize({ height = art_region.height })
+		end
 
 		local cropped =
 			blank({ width = art_region.width, height = art_region.height })

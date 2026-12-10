@@ -16,12 +16,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from nikke_reborn import bundler
-from nikke_reborn.config import BUNDLES_DIR, MOD_NAME, OUTPUT_DIR, SHOP_DIR
+from nikke_reborn.config import (
+    BUNDLES_DIR,
+    MAX_STAGE_THREADS,
+    MOD_NAME,
+    OUTPUT_DIR,
+    SHOP_DIR,
+)
 from nikke_reborn.file import copy
 from nikke_reborn.preset import Preset, spaced
 
@@ -52,74 +60,97 @@ def run() -> None:
 
     BUNDLES_DIR.mkdir(exist_ok=True)
 
-    for target in sorted(OUTPUT_DIR.iterdir()):
-        if not target.is_dir():
-            continue
+    workers = min(os.cpu_count() or 1, MAX_STAGE_THREADS)
+    futures = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for target in sorted(OUTPUT_DIR.iterdir()):
+            if not target.is_dir():
+                continue
 
-        if args.expansion and target.name != args.expansion:
-            continue
+            if args.expansion and target.name != args.expansion:
+                continue
 
-        # The set the bundle's identity is named after: the output
-        # folder's own name, minus its run-mode's twin suffix (the
-        # twins carry the set's own internal names).
-        number, variant = target.name.split("_", 1)
-        set_name = Preset.strip_suffix(variant)
+            # The set the bundle's identity is named after: the output
+            # folder's own name, minus its run-mode's twin suffix (the
+            # twins carry the set's own internal names).
+            number, variant = target.name.split("_", 1)
+            set_name = Preset.strip_suffix(variant)
 
-        # The bundle's identity comes from the set's metadata bundle
-        # (the JSON copied in below): its asset-bundle name (the game
-        # resolves the assets by it) and the phone app's id (the shop
-        # images' folder).
-        bundle_json = json.loads(
-            target.with_name(f"{number}_{set_name}.json").read_text(encoding="utf-8")
-        )
-        bundle_id = bundle_json["BundleId"]
-        app_id = bundle_json["CustomShops"][0]["PhoneAppId"]
+            # The bundle's identity comes from the set's metadata bundle
+            # (the JSON copied in below): its asset-bundle name (the game
+            # resolves the assets by it) and the phone app's id (the shop
+            # images' folder).
+            bundle_json = json.loads(
+                target.with_name(f"{number}_{set_name}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            bundle_id = bundle_json["BundleId"]
+            app_id = bundle_json["CustomShops"][0]["PhoneAppId"]
 
-        bundle = BUNDLES_DIR / f"{MOD_NAME} - {spaced(variant)}"
+            bundle = BUNDLES_DIR / f"{MOD_NAME} - {spaced(variant)}"
 
-        if bundle.is_dir() or bundle.with_suffix(".zip").is_file():
-            print(f"{bundle.name} already bundled. Skipping...")
-            continue
+            if bundle.is_dir() or bundle.with_suffix(".zip").is_file():
+                print(f"{bundle.name} already bundled. Skipping...")
+                continue
 
-        shutil.rmtree(bundle, ignore_errors=True)
-        bundle.mkdir(parents=True)
+            shutil.rmtree(bundle, ignore_errors=True)
+            bundle.mkdir(parents=True)
 
-        plugins = bundle / "BepInEx" / "plugins"
+            plugins = bundle / "BepInEx" / "plugins"
 
-        for file in ["Shop_Icon.png", "Shop_IBG.png", "Shop_OBG.png"]:
+            for file in ["Shop_Icon.png", "Shop_IBG.png", "Shop_OBG.png"]:
+                copy(
+                    SHOP_DIR / file,
+                    plugins / "Phone - Overhaul" / "App Images" / app_id / file,
+                )
+
+            prefab = plugins / MOD_NAME / f"{set_name}_prefabloader"
+            plugin = prefab / set_name
+            animator = plugins / "EPLCardAnimator" / "animated"
+
+            videos = [
+                file
+                for file in (OUTPUT_DIR / target.name).iterdir()
+                if file.name.endswith(".mp4")
+            ]
+
+            videos_dir = animator / bundle_id
+
+            if videos:
+                videos_dir.mkdir(parents=True)
+
+            for video in videos:
+                copy(video, videos_dir / video.name)
+
             copy(
-                SHOP_DIR / file,
-                plugins / "Phone - Overhaul" / "App Images" / app_id / file,
+                target.with_name(f"{number}_{set_name}.json"),
+                plugin.with_suffix(".json"),
+            )
+            asset_bundle, texture_count, mesh_count = bundler.build(
+                assets_dir=target, name=bundle_id, set_name=set_name
+            )
+            futures.append(
+                pool.submit(
+                    _save_bundle,
+                    asset_bundle,
+                    plugin,
+                    bundle_id,
+                    texture_count,
+                    mesh_count,
+                )
             )
 
-        prefab = plugins / MOD_NAME / f"{set_name}_prefabloader"
-        plugin = prefab / set_name
-        animator = plugins / "EPLCardAnimator" / "animated"
+        for future in futures:
+            future.result()
 
-        videos = [
-            file
-            for file in (OUTPUT_DIR / target.name).iterdir()
-            if file.name.endswith(".mp4")
-        ]
 
-        videos_dir = animator / bundle_id
-
-        if videos:
-            videos_dir.mkdir(parents=True)
-
-        for video in videos:
-            copy(video, videos_dir / video.name)
-
-        copy(
-            target.with_name(f"{number}_{set_name}.json"),
-            plugin.with_suffix(".json"),
-        )
-        bundler.build(
-            assets_dir=target,
-            name=bundle_id,
-            output=plugin,
-            set_name=set_name,
-        )
+def _save_bundle(asset_bundle, output, name, texture_count, mesh_count):
+    asset_bundle.save(output)
+    print(
+        f"  {name}: {texture_count} textures, {mesh_count} meshes, "
+        f"{output.stat().st_size / 1e6:.1f} MB"
+    )
 
 
 def zip():

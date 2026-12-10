@@ -222,7 +222,7 @@ playmat = { offset = 400 }
 name = "Brand New Year"
 file = "EventScene_BrandNewYear_01"
 price = 2_800
-playmat = { offset = -400 }
+# playmat = { offset = -400 }
 
 [[posters]]
 name = "D-Outsiders"
@@ -247,7 +247,7 @@ name = "D-Outsiders - IV"
 internal = "D-Outsiders"
 file = "EventScene_Doutsiders"
 price = 2_400
-playmat = { offset = 220 }
+# playmat = { offset = 220 }
 
 [[posters]]
 name = "Full Fool Day"
@@ -375,7 +375,7 @@ price = 1_000
 name = "Blue Water Island - III"
 file = "EventScene_BluewaterIsland_04"
 price = 1_900
-playmat = { offset = 0 }
+# playmat = { offset = 0 }
 
 [[posters]]
 name = "Nya Nya Paradise"

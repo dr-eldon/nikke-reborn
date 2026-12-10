@@ -32,37 +32,34 @@ standard.arguments = {
 }
 
 function standard.render(args)
-	local key = { args.background, args.monochrome and args.id, args.inverted }
-
-	if cache[key] == nil then
+	if cache[args.background] == nil then
 		local base =
 			image("../assets/images/backgrounds/" .. args.background .. ".png")
 
 		base:autocontrast()
 		base:resize({ width = width, height = height, mode = "cover" })
 
-		local tint = character.accent(args.id, args.skin)
-
-		if args.monochrome then
-			local tint = tint:clone()
-			tint.c = math.min(tint.c, 0.14)
-
-			base:monochrome(tint)
-		end
-
-		if args.inverted then
-			base:blend(mask_inverted)
-		else
-			base:blend(mask)
-		end
-
-		base:convert("srgb")
-
-		cache[key] = { base, tint }
+		cache[args.background] = base
 	end
 
+	local base = cache[args.background]:clone()
 	local variant = args.variant or "fb"
-	local base, tint = table.unpack(cache[key])
+	local tint = character.accent(args.id, args.skin)
+
+	if args.monochrome then
+		local tint = character.accent(args.id, args.skin)
+		tint.c = math.min(tint.c, 0.14)
+
+		base:monochrome(tint)
+	end
+
+	if args.inverted then
+		base:blend(mask_inverted)
+	else
+		base:blend(mask)
+	end
+
+	base:convert("srgb")
 
 	local frames = stream("nikke-viewer", {
 		width = base.width,
@@ -96,40 +93,42 @@ function standard.render(args)
 			manufacturer.render(output, args.manufacturer, { x = -75, y = 75 })
 		end
 
-		do
-			local title = text(args.title:upper(), {
-				font = title.font,
-				size = title.size(220, 6, args.title),
-				weight = 700,
-			})
+		if args.focus ~= "half-body" then
+			do
+				local title = text(args.title:upper(), {
+					font = title.font,
+					size = title.size(180, 6, args.title),
+					weight = 700,
+				})
 
-			local title = affine.rotate(64.5)
-				* affine.translate(90, -135)
-				* title:to_path()
+				local title = affine.rotate(65)
+					* affine.translate(90, -135)
+					* title:to_path()
 
-			if args.inverted then
-				output:fill(title, "#000000")
-			else
-				output:fill(title, "#FFFFFF")
+				if args.inverted then
+					output:fill(title, "#000000")
+				else
+					output:fill(title, "#FFFFFF")
+				end
 			end
-		end
 
-		if args.subtitle ~= nil then
-			local subtitle = text(args.subtitle:upper(), {
-				font = title.font,
-				size = title.size(80, 17, args.subtitle, 45),
-				weight = 700,
-			})
-			local bounds = subtitle.bounds
+			if args.subtitle ~= nil then
+				local subtitle = text(args.subtitle:upper(), {
+					font = title.font,
+					size = title.size(80, 17, args.subtitle, 45),
+					weight = 700,
+				})
+				local bounds = subtitle.bounds
 
-			local subtitle = affine.rotate(64.5)
-				* affine.translate(500, 210 - bounds.height)
-				* subtitle:to_path()
+				local subtitle = affine.rotate(65)
+					* affine.translate(500, 210 - bounds.height)
+					* subtitle:to_path()
 
-			if args.inverted then
-				output:fill(subtitle, "#000000")
-			else
-				output:fill(subtitle, "#FFFFFF")
+				if args.inverted then
+					output:fill(subtitle, "#000000")
+				else
+					output:fill(subtitle, "#FFFFFF")
+				end
 			end
 		end
 
@@ -137,6 +136,16 @@ function standard.render(args)
 
 		logo.render(output, { x = -75, y = -75 })
 		copyright.render(output, { x = 50, y = height - 15 })
+
+		if args.focus == "half-body" then
+			title.render(output, {
+				title = args.title,
+				subtitle = args.subtitle,
+				y = height * 0.72,
+				tint = tint,
+				inverted = args.inverted,
+			})
+		end
 
 		yield(output)
 	end

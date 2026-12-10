@@ -85,6 +85,9 @@ models = [
     { id = "c514_01" },
     { id = "c561" },
     { id = "c590" },
+    { id = "c162" },
+    { id = "c162_01" },
+    { id = "c511_02" },
     # the side characters in release order
     { id = "c983" },
     { id = "c985" },
@@ -176,13 +179,14 @@ time = 0.0
 portrait = "delight"
 
 [[deckboxes]]
-id = "c831"
+id = "c112_02"
 variant = "sc"
-animation = "main"
-time = 2.3
+animation = "idle"
+time = 0
 focus = "full-body"
-zoom = 1.1
-color = "#222222"
+zoom = 1.08
+offset_y = -35
+color = "#333333"
 
 [[deckboxes]]
 id = "c403"
@@ -363,7 +367,7 @@ name = "Old Tales - III"
 internal = "Old Tales (Chapter 33) - III"
 file = "EventScene_Chap_33_02"
 price = 2_100
-playmat = { offset = 100 }
+# playmat = { offset = 100 } # Grave
 
 [[posters]]
 name = "Old Tales - IV"
@@ -792,7 +796,7 @@ price = 1_200
 name = "Footstep, Walk, Run - XIII"
 file = "footstepwalkrun_part2_bg_list_hard"
 price = 2_300
-playmat = { offset = 0 }
+# playmat = { offset = 0 } # Rapi: Red Hood
 
 [[posters]]
 name = "Second Quest"
@@ -880,7 +884,7 @@ price = 2_100
 name = "Second Quest - XV"
 file = "EventScene_ce005_03"
 price = 1_300
-playmat = { offset = 150 }
+# playmat = { offset = 150 } # Rei, Asuka and co.
 
 [[posters]]
 name = "Second Quest - XVI"

@@ -241,11 +241,11 @@ class Prototypes:
 
     texture: ObjectReader
     sprite: ObjectReader
-    material: ObjectReader  # the seed's material bound to display_texture (`defaultMat`)
-    shader_path_id: int  # the game's display_texture shader
-    poster_shader_path_id: (
-        int  # the placement-preview shader; the guides shader comes off poster_material_guides
+    material: (
+        ObjectReader  # the seed's material bound to display_texture (`defaultMat`)
     )
+    shader_path_id: int  # the game's display_texture shader
+    poster_shader_path_id: int  # the placement-preview shader; the guides shader comes off poster_material_guides
     # A figurine model: root GameObject -> child GameObject (MeshFilter + MeshRenderer),
     # a Transform each, and the Mesh.
     mesh: ObjectReader
@@ -568,13 +568,15 @@ class Bundle:
         data.save()
         return obj
 
-    def add_texture_array(self, name: str, images: list[Image.Image]):
-        """Pack `images` (one per slice, in `m_SpecialIndex` order) into a
-        `Texture2DArray`, the game's poster atlas. The bytes are laid out
+    def add_texture_array(
+        self, name: str, slices: list[tuple[int, int, int, int, list[bytes]]]
+    ):
+        """Pack `slices` (one per poster, in `m_SpecialIndex` order) into a
+        `Texture2DArray`, the game's poster atlas; each slice is a
+        :func:`compress_mip_levels` result. The bytes are laid out
         slice-major — each slice's full mip chain (mip 0 first) is one
         contiguous block, `m_DataSize // m_Depth` bytes long — the order
         Unity derives from the stored width/height/depth."""
-        slices = [compress_mip_levels(image) for image in images]
         fmt, width, height, mip_count, _ = slices[0]
         depth = len(slices)
         data = b"".join(level for slice_data in slices for level in slice_data[4])
@@ -1136,7 +1138,9 @@ class Bundle:
         if not has_material:
             self._sf.objects.pop(self._protos.shader_path_id, None)
 
-        has_poster = any(o.type.name == "Texture2DArray" for o in self._sf.objects.values())
+        has_poster = any(
+            o.type.name == "Texture2DArray" for o in self._sf.objects.values()
+        )
         if not has_poster:
             for shader_id in self._array_shader_ids():
                 self._sf.objects.pop(shader_id, None)
@@ -1274,13 +1278,21 @@ def _texture_payload(asset: pathlib.Path) -> tuple[int, int, int, int, bytes]:
     return texture_format, width, height, 1, data
 
 
+def _poster_slice(asset: pathlib.Path) -> tuple[int, int, int, int, list[bytes]]:
+    """The poster slice `asset` contributes to the atlas: its full mip
+    chain encoded per level, exactly as :func:`compress_mip_levels`
+    returns it. Runs in a worker process (picklable, fresh per-call
+    state)."""
+    image = Image.open(asset).convert("RGBA")
+    return compress_mip_levels(image)
+
+
 def build(
     assets_dir: pathlib.Path,
     name: str,
-    output: pathlib.Path,
     set_name: str | None = None,
     jobs: int | None = None,
-) -> None:
+) -> tuple[Bundle, int, int]:
     """Build one AssetBundle named `name` from the PNGs under
     `assets_dir`.
 
@@ -1294,7 +1306,10 @@ def build(
     folder differs from the set's identity (the ultra run's twin keeps
     the base set's names and container paths).
 
-    `jobs` is the process-pool size for the texture compression."""
+    `jobs` is the process-pool size for the texture compression.
+
+    The constructed bundle is returned with its texture and mesh counts;
+    the final save is left to the caller."""
     bundle = Bundle(name)
     set_name = set_name or assets_dir.name
     assets = sorted(p for p in assets_dir.rglob("*") if p.is_file())
@@ -1349,9 +1364,13 @@ def build(
     if poster_assets:
         # The poster atlas: one slice per poster, packed in add order (the
         # order `m_SpecialIndex` is assigned), behind one shared material.
-        poster_images = [Image.open(asset).convert("RGBA") for asset in poster_assets]
-        bundle._poster_array = bundle.add_texture_array("Posters", poster_images)
-        poster_material = bundle.add_array_material("PosterMaterial", bundle._poster_array)
+        poster_slices = parallel_map(
+            poster_assets, _poster_slice, f"{name} posters", jobs
+        )
+        bundle._poster_array = bundle.add_texture_array("Posters", poster_slices)
+        poster_material = bundle.add_array_material(
+            "PosterMaterial", bundle._poster_array
+        )
         bundle.register(
             f"assets/{set_name}/posters.texarray".lower(),
             bundle._poster_array,
@@ -1390,8 +1409,4 @@ def build(
                 ],
             )
 
-    bundle.save(output)
-    print(
-        f"  {name}: {len(textures)} textures, {len(meshes)} meshes, "
-        f"{output.stat().st_size / 1e6:.1f} MB"
-    )
+    return bundle, len(textures), len(meshes)
